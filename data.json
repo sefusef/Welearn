@@ -1,0 +1,251 @@
+{
+  "updated_at": "2026-12-04T21:58:30.336577+00:00",
+  "sources": [
+    {
+      "id": "necta",
+      "name": "NECTA (Announcements & Results)",
+      "siteUrl": "https://www.necta.go.tz/",
+      "items": [
+        {
+          "title": "Organization Structure",
+          "link": "https://www.necta.go.tz/pages/organization_structure"
+        },
+        {
+          "title": "3 Tue Nov MATOKEO YA MTIHANI WA KUMALIZA ELIMU YA MSINGI (PSLE) 2026",
+          "link": "https://matokeo.necta.go.tz/results/2026/psle/psle.htm"
+        },
+        {
+          "title": "25 Fri Sep STNA 2026 EXAM TIMETABLE",
+          "link": "https://www.necta.go.tz/news/read/78"
+        },
+        {
+          "title": "25 Fri Sep FTNA 2026 EXAM TIMETABLE",
+          "link": "https://www.necta.go.tz/news/read/77"
+        },
+        {
+          "title": "25 Fri Sep CSEE 2026 EXAM TIMETABLE",
+          "link": "https://www.necta.go.tz/news/read/76"
+        },
+        {
+          "title": "25 Fri Sep SFNA 2026 EXAM TIMETABLE",
+          "link": "https://www.necta.go.tz/news/read/75"
+        },
+        {
+          "title": "16 Thu Jul USAJILI WA WATAHINIWA WA KUJITEGEMEA ACSEE 2027",
+          "link": "https://www.necta.go.tz/news/read/73"
+        },
+        {
+          "title": "Private Candidate registration",
+          "link": "https://ores.necta.go.tz/ores/"
+        },
+        {
+          "title": "Teachers' Registration",
+          "link": "https://ualimu.necta.go.tz/ualimu"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "tcu",
+      "name": "TCU (Universities Commission)",
+      "siteUrl": "https://tcu.go.tz/",
+      "items": [
+        {
+          "title": "Organisational Structure",
+          "link": "https://tcu.go.tz/about-us/governance-and-organisation-structure"
+        },
+        {
+          "title": "Almanac for Commission Meetings",
+          "link": "https://tcu.go.tz/about-us/almanac-meetings-commission-and-its-committees"
+        },
+        {
+          "title": "Executive Management Team",
+          "link": "https://tcu.go.tz/about-us/executive-management-team"
+        },
+        {
+          "title": "Client Service Charter",
+          "link": "https://tcu.go.tz/abous-us/client-service-charter"
+        },
+        {
+          "title": "Corporate Social Responsibility",
+          "link": "https://tcu.go.tz/about-us/corporate-social-responsibility"
+        },
+        {
+          "title": "Programme Accreditation",
+          "link": "https://tcu.go.tz/services/accreditation-of-universities-and-programmes/programme-accreditation"
+        },
+        {
+          "title": "Universities Registered in Tanzania",
+          "link": "https://tcu.go.tz/services/accreditation/universities-registered-tanzania"
+        },
+        {
+          "title": "Academic Programmes Offered in Universities in Tanzania",
+          "link": "https://tcu.go.tz/services/accreditation/academic-programmes-offered-universities-tanzania"
+        },
+        {
+          "title": "Quality Assurance Forms",
+          "link": "https://tcu.go.tz/forms/quality-assurance-forms"
+        },
+        {
+          "title": "Financial Reporting Formats",
+          "link": "https://tcu.go.tz/forms/financial-reporting-formats"
+        },
+        {
+          "title": "Establishment of Universities",
+          "link": "https://tcu.go.tz/services/accreditation-of-universities-and-programmes/establishment-universities"
+        },
+        {
+          "title": "Undergraduate Admissions",
+          "link": "https://tcu.go.tz/services/students-admissions-and-transfers/undergraduate-admissions"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "heslb",
+      "name": "HESLB (Loans Board)",
+      "siteUrl": "https://www.heslb.go.tz/",
+      "items": [
+        {
+          "title": "Employer Repayment Portal",
+          "link": "https://olas.heslb.go.tz/olams/account/employer-login"
+        },
+        {
+          "title": "Current Application Guidelines: APPLICATION GUIDELINES",
+          "link": "https://www.heslb.go.tz/loanapplication/application-guideline"
+        },
+        {
+          "title": "Online Applications OLAMS",
+          "link": "https://olas.heslb.go.tz/olams/pre-applicant"
+        },
+        {
+          "title": "SHIMMUTA 2026 YAFIKIA TAMATI, TAASISI 96 ZASHIRIKI",
+          "link": "https://www.heslb.go.tz/news/81"
+        },
+        {
+          "title": "BoT NA HESLB ZAZINDUA ELIMU YA FEDHA KWA WANAFUNZI",
+          "link": "https://www.heslb.go.tz/news/79"
+        },
+        {
+          "title": "WANAFUNZI 14 WAFADHILIWA KWA USHIRIKIANO WA NCAA NA HESLB",
+          "link": "https://www.heslb.go.tz/news/78"
+        },
+        {
+          "title": "HESLB YAPOKEA CHETI CHA ITHIBATI YA MFUMO WA USIMAMIZI WA MIFUMO KUTOKA TBS",
+          "link": "https://www.heslb.go.tz/news/76"
+        },
+        {
+          "title": "HESLB Yatumia ‘Orientation’ Kuimarisha Uelewa Mikopo kwa Wanafunzi 7,970",
+          "link": "https://www.heslb.go.tz/news/75"
+        },
+        {
+          "title": "WAHARIRI WAKUTANA NA HESLB",
+          "link": "https://www.heslb.go.tz/news/74"
+        },
+        {
+          "title": "Upangaji mikopo unategemea takwimu sahihi – Dkt. Kiwia",
+          "link": "https://www.heslb.go.tz/news/72"
+        },
+        {
+          "title": "Mwl. Julius K. Nyerere Memorial Masters’ Degree Scholarship Guidelines",
+          "link": "https://www.heslb.go.tz/images/storage/downloads/1787304184_mwl-nyerere-memorial-masters-degree-guidelines-fnl.pdf"
+        },
+        {
+          "title": "Samia Scholarship Application Guidelines for 2026-2027",
+          "link": "https://www.heslb.go.tz/images/storage/downloads/1781871141_4-samia-scholarship-guidelines-for-2026-2027.pdf"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "nactvet",
+      "name": "NACTVET (formerly NACTE)",
+      "siteUrl": "https://nactvet.go.tz/",
+      "items": [],
+      "error": null
+    },
+    {
+      "id": "bbc",
+      "name": "BBC News Swahili",
+      "siteUrl": "https://www.bbc.com/swahili",
+      "items": [
+        {
+          "title": "Trump hana ujasiri wa kukubali kushindwa - Iran",
+          "link": "https://www.bbc.co.uk/swahili/live/c63dgmmrg8p5t?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Mbwa wa Jeshi la Soviet  walivyofunzwa kushambulia vifaru vya adui",
+          "link": "https://www.bbc.com/swahili/articles/c3vg2n1r2x17o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Mtawa wa Kibudha aliyewafundisha panya maarufu duniani kutambua mabomu ya kutegwa ardhini",
+          "link": "https://www.bbc.com/swahili/articles/cmwy819wzg21o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Kwa nini China yataka kudhibiti mahusiano ya kimapenzi kati ya binadamu na roboti?",
+          "link": "https://www.bbc.com/swahili/articles/c9rkgrrvpn63o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Kwa nini ubongo wa mwanamke hubadilika baada ya ujauzito, na kuna faida gani?",
+          "link": "https://www.bbc.com/swahili/articles/cv0l3xx6048zo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Njiwa walivyotumiwa kulipua mabomu katika Vita Kuu ya II ya Dunia",
+          "link": "https://www.bbc.com/swahili/articles/c69vwxm70m2go?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Changamoto za 'ustaa' zilizomkabili Jose Chameleone",
+          "link": "https://www.bbc.com/swahili/articles/cm0jxv8z83j9o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Marekani haihitaji makubaliano na Iran ili kumaliza vita - Trump",
+          "link": "https://www.bbc.co.uk/swahili/live/cmn0dkl3694pt?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Mahakama ya Romania yamwambia mwanaume kuwa amefariki dunia licha ya kuwa hai",
+          "link": "https://www.bbc.com/swahili/articles/crpdwyl4d12po?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Siku 127 za mateso zilivyomfanya mpanda milima huyu kujikata mkono ili kujiokoa",
+          "link": "https://www.bbc.com/swahili/articles/cqkg599rzd01o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Hakimi na Chawinga waibuka vinara wa soka la Afrika 2026",
+          "link": "https://www.bbc.com/swahili/articles/c6r7gl7x7vr3o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "title": "Warren Buffett: Bilionea aliyehaidi kugawa utajiri wake",
+          "link": "https://www.bbc.com/swahili/articles/c3vg2kln7ey8o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "tbc",
+      "name": "TBC (Tanzania Broadcasting)",
+      "siteUrl": "https://www.tbc.go.tz/",
+      "items": [
+        {
+          "title": "Kutoka kwa Mkurugenzi Mkuu",
+          "link": "https://www.tbc.go.tz/page.html?key=mkurugenzi"
+        },
+        {
+          "title": "Tanzania Safari Channel",
+          "link": "https://www.tanzaniasafarichannel.go.tz/"
+        },
+        {
+          "title": "Tovuti Kuu ya Serikali",
+          "link": "https://www.tanzania.go.tz/"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "dw",
+      "name": "DW Kiswahili",
+      "siteUrl": "https://www.dw.com/sw",
+      "items": [],
+      "error": "syntax error: line 1, column 0"
+    }
+  ]
+}
