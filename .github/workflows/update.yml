@@ -21,7 +21,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install beautifulsoup4 trafilatura
+        run: pip install beautifulsoup4 trafilatura youtube-transcript-api
 
       - name: Run scraper
         run: python scraper.py
