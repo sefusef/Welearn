@@ -15,90 +15,42 @@
       --border: #334155;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--bg);
-      color: var(--text);
-    }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
     header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px; padding-bottom: 16px;
+      border-bottom: 1px solid var(--border); margin-bottom: 20px;
     }
     h1 { margin: 0; font-size: 1.35rem; }
     .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     button {
-      background: var(--accent);
-      color: #0f172a;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--accent); color: #0f172a; border: none;
+      padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;
     }
-    button.secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .status { font-size: 0.85rem; color: var(--muted); }
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      max-height: 440px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; display: flex; flex-direction: column; max-height: 440px;
     }
     .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
     }
     .card-header h2 { margin: 0; font-size: 1.05rem; }
     .card-header a { color: var(--accent); text-decoration: none; font-size: 0.8rem; white-space: nowrap; }
     .badge {
-      background: var(--new-bg);
-      color: white;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
-      text-transform: uppercase;
+      background: var(--new-bg); color: white; font-size: 0.7rem; font-weight: 700;
+      padding: 2px 6px; border-radius: 4px; margin-right: 6px; text-transform: uppercase;
     }
     ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      list-style: none; padding: 0; margin: 0; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
     }
-    li {
-      font-size: 0.9rem;
-      line-height: 1.35;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
-    }
+    li { font-size: 0.9rem; line-height: 1.35; padding-bottom: 8px; border-bottom: 1px solid rgba(51, 65, 85, 0.5); }
     li a { color: var(--text); text-decoration: none; }
     li a:hover { color: var(--accent); text-decoration: underline; }
     .error { color: #f87171; font-size: 0.85rem; }
@@ -109,10 +61,10 @@
   <header>
     <div>
       <h1>Live Update & Breaking News Monitor</h1>
-      <div class="status" id="statusText">Ready to scan sources...</div>
+      <div class="status" id="statusText">Loading feed data...</div>
     </div>
     <div class="controls">
-      <button id="scanBtn" onclick="scanAll()">Scan Now</button>
+      <button onclick="loadData()">Refresh</button>
       <button class="secondary" onclick="enableNotifications()">Enable Alerts</button>
       <button class="secondary" onclick="markAllSeen()">Mark All Seen</button>
     </div>
@@ -121,190 +73,87 @@
   <div class="grid" id="grid"></div>
 
   <script>
-    const SOURCES = [
-      { id: 'necta', name: 'NECTA (Announcements & Results)', url: 'https://www.necta.go.tz/', type: 'html' },
-      { id: 'tcu', name: 'TCU (Universities Commission)', url: 'https://tcu.go.tz/', type: 'html' },
-      { id: 'heslb', name: 'HESLB (Loans Board)', url: 'https://www.heslb.go.tz/', type: 'html' },
-      { id: 'nactvet', name: 'NACTVET (formerly NACTE)', url: 'https://nactvet.go.tz/', type: 'html' },
-      { id: 'bbc', name: 'BBC News Swahili', url: 'https://feeds.bbci.co.uk/swahili/rss.xml', siteUrl: 'https://www.bbc.com/swahili', type: 'rss' },
-      { id: 'tbc', name: 'TBC (Tanzania Broadcasting)', url: 'https://www.tbc.go.tz/', type: 'html' },
-      { id: 'dw', name: 'DW Kiswahili', url: 'https://rss.dw.com/xml/rss-swa-all', siteUrl: 'https://www.dw.com/sw', type: 'rss' }
-    ];
-
     const STORAGE_KEY = 'seen_links_v1';
-    const AUTO_REFRESH_MINUTES = 5;
-    const FETCH_TIMEOUT_MS = 12000;
 
     function getSeenLinks() {
-      try {
-        return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
-      } catch {
-        return new Set();
-      }
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []); }
+      catch { return new Set(); }
     }
 
     function saveSeenLinks(set) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
-      } catch {
-        // Ignore storage errors in restricted environments (e.g., content://)
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...set])); }
+      catch {}
     }
 
-    async function fetchWithTimeout(url, timeoutMs) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        return await fetch(url, { signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    // Try multiple public CORS proxies in sequence until one succeeds
-    async function fetchWithProxy(targetUrl) {
-      const proxies = [
-        (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}&_=${Date.now()}`,
-        (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
-        (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`
-      ];
-
-      let lastError;
-      for (const makeProxy of proxies) {
-        try {
-          const res = await fetchWithTimeout(makeProxy(targetUrl), FETCH_TIMEOUT_MS);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const text = await res.text();
-          if (!text || text.trim().length < 50) throw new Error('Empty response');
-          return text;
-        } catch (err) {
-          lastError = err;
-        }
-      }
-      throw lastError || new Error('All proxies failed');
-    }
-
-    function parseRSS(xmlText) {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(xmlText, 'text/xml');
-      const items = [...doc.querySelectorAll('item')];
-      return items.slice(0, 12).map(item => ({
-        title: item.querySelector('title')?.textContent?.trim() || 'Untitled',
-        link: item.querySelector('link')?.textContent?.trim() || '#'
-      }));
-    }
-
-    function parseHTML(htmlText, baseUrl) {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(htmlText, 'text/html');
-      const anchors = [...doc.querySelectorAll('a[href]')];
-      const results = [];
-      const seenInPage = new Set();
-
-      for (const a of anchors) {
-        const text = a.textContent.replace(/\s+/g, ' ').trim();
-        let href = a.getAttribute('href');
-
-        if (!href || href.startsWith('#') || href.startsWith('javascript:') || text.length < 22) continue;
-
-        try {
-          href = new URL(href, baseUrl).href;
-        } catch {
-          continue;
-        }
-
-        if (seenInPage.has(href)) continue;
-        seenInPage.add(href);
-        results.push({ title: text, link: href });
-
-        if (results.length >= 12) break;
-      }
-      return results;
-    }
-
-    function renderInitialCards() {
-      const grid = document.getElementById('grid');
-      grid.innerHTML = SOURCES.map(src => `
-        <div class="card" id="card-${src.id}">
-          <div class="card-header">
-            <h2>${src.name}</h2>
-            <a href="${src.siteUrl || src.url}" target="_blank" rel="noopener">Open Site ↗</a>
-          </div>
-          <ul id="list-${src.id}">
-            <li class="status">Loading updates...</li>
-          </ul>
-        </div>
-      `).join('');
-    }
-
-    async function scanAll() {
-      const btn = document.getElementById('scanBtn');
+    async function loadData() {
       const statusText = document.getElementById('statusText');
-      btn.disabled = true;
-      statusText.textContent = 'Scanning all 7 sources...';
+      const grid = document.getElementById('grid');
 
-      const seen = getSeenLinks();
-      const isFirstRun = seen.size === 0;
-      let totalNewFound = 0;
+      try {
+        const res = await fetch(`./data.json?_=${Date.now()}`);
+        if (!res.ok) throw new Error('data.json not generated yet — run the GitHub Action once.');
+        const data = await res.json();
 
-      await Promise.all(SOURCES.map(async (src) => {
-        const listEl = document.getElementById(`list-${src.id}`);
-        try {
-          const raw = await fetchWithProxy(src.url);
-          const items = src.type === 'rss' ? parseRSS(raw) : parseHTML(raw, src.url);
+        const seen = getSeenLinks();
+        const isFirstRun = seen.size === 0;
+        let totalNewFound = 0;
 
-          if (!items.length) {
-            listEl.innerHTML = `<li class="status">No recent links parsed (site may require direct visit).</li>`;
-            return;
+        grid.innerHTML = data.sources.map(src => {
+          let bodyHtml = '';
+          if (src.error) {
+            bodyHtml = `<li class="error">Source unreachable: ${src.error}</li>`;
+          } else if (!src.items.length) {
+            bodyHtml = `<li class="status">No recent links parsed.</li>`;
+          } else {
+            bodyHtml = src.items.map(item => {
+              const isNew = !isFirstRun && !seen.has(item.link);
+              if (isNew) totalNewFound++;
+              seen.add(item.link);
+              return `
+                <li>
+                  ${isNew ? '<span class="badge">NEW</span>' : ''}
+                  <a href="${item.link}" target="_blank" rel="noopener">${item.title}</a>
+                </li>
+              `;
+            }).join('');
           }
 
-          listEl.innerHTML = items.map(item => {
-            const isNew = !isFirstRun && !seen.has(item.link);
-            if (isNew) totalNewFound++;
-            seen.add(item.link);
+          return `
+            <div class="card">
+              <div class="card-header">
+                <h2>${src.name}</h2>
+                <a href="${src.siteUrl}" target="_blank" rel="noopener">Open Site ↗</a>
+              </div>
+              <ul>${bodyHtml}</ul>
+            </div>
+          `;
+        }).join('');
 
-            return `
-              <li>
-                ${isNew ? '<span class="badge">NEW</span>' : ''}
-                <a href="${item.link}" target="_blank" rel="noopener">${item.title}</a>
-              </li>
-            `;
-          }).join('');
-        } catch (err) {
-          const msg = err.name === 'AbortError' ? 'Request timed out' : err.message;
-          listEl.innerHTML = `<li class="error">Failed to fetch (${msg}). Try opening the site directly or serving via HTTP/HTTPS.</li>`;
+        saveSeenLinks(seen);
+        const updatedTime = new Date(data.updated_at).toLocaleString();
+        statusText.textContent = `Server data updated: ${updatedTime}`;
+
+        if (totalNewFound > 0 && 'Notification' in window && Notification.permission === 'granted') {
+          new Notification('New Updates Detected!', {
+            body: `${totalNewFound} new link(s) or news posts found.`
+          });
         }
-      }));
-
-      saveSeenLinks(seen);
-      btn.disabled = false;
-      const now = new Date().toLocaleTimeString();
-      statusText.textContent = `Last checked: ${now} • Auto-checks every ${AUTO_REFRESH_MINUTES} mins`;
-
-      if (totalNewFound > 0 && 'Notification' in window && Notification.permission === 'granted') {
-        new Notification('New Updates Detected!', {
-          body: `${totalNewFound} new link(s) or news posts found across your monitored sites.`
-        });
+      } catch (err) {
+        statusText.textContent = err.message;
       }
     }
 
     function enableNotifications() {
-      if (!('Notification' in window)) {
-        alert('This browser does not support notifications.');
-        return;
-      }
-      Notification.requestPermission().then(perm => {
-        if (perm === 'granted') alert('Alerts enabled!');
-      });
+      if (!('Notification' in window)) return alert('Notifications not supported.');
+      Notification.requestPermission().then(p => { if (p === 'granted') alert('Alerts enabled!'); });
     }
 
     function markAllSeen() {
       document.querySelectorAll('.badge').forEach(b => b.remove());
     }
 
-    renderInitialCards();
-    scanAll();
-    setInterval(scanAll, AUTO_REFRESH_MINUTES * 60 * 1000);
+    loadData();
+    setInterval(loadData, 5 * 60 * 1000);
   </script>
 </body>
 </html>
