@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TZ Education & News Monitor</title>
+  <title>New Updates Blog</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -14,138 +14,153 @@
       --new-bg: #ef4444;
       --border: #334155;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+    * { box-sizing: border-box; font-family: Georgia, 'Times New Roman', serif; }
+    body { margin: 0; padding: 20px 16px; background: var(--bg); color: var(--text); }
+    .container { max-width: 780px; margin: 0 auto; }
+    header, .filters, .meta, button, .citation { font-family: system-ui, -apple-system, sans-serif; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between;
       align-items: center; gap: 12px; padding-bottom: 16px;
-      border-bottom: 1px solid var(--border); margin-bottom: 20px;
+      border-bottom: 1px solid var(--border); margin-bottom: 16px;
     }
-    h1 { margin: 0; font-size: 1.35rem; }
-    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .status { font-size: 0.85rem; color: var(--muted); }
+    .controls, .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters { margin-bottom: 20px; }
     button {
       background: var(--accent); color: #0f172a; border: none;
-      padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;
+      padding: 8px 13px; border-radius: 6px; font-weight: 600; cursor: pointer;
     }
     button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .status { font-size: 0.85rem; color: var(--muted); }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;
+    button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    article.post {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 22px; margin-bottom: 18px;
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 16px; display: flex; flex-direction: column; max-height: 440px;
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 10px;
     }
-    .card-header {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    .pill {
+      background: #0f172a; border: 1px solid var(--border);
+      padding: 2px 9px; border-radius: 999px; color: var(--accent); font-weight: 600;
     }
-    .card-header h2 { margin: 0; font-size: 1.05rem; }
-    .card-header a { color: var(--accent); text-decoration: none; font-size: 0.8rem; white-space: nowrap; }
     .badge {
       background: var(--new-bg); color: white; font-size: 0.7rem; font-weight: 700;
-      padding: 2px 6px; border-radius: 4px; margin-right: 6px; text-transform: uppercase;
+      padding: 2px 6px; border-radius: 4px;
     }
-    ul {
-      list-style: none; padding: 0; margin: 0; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 10px;
+    .post h2 { margin: 0 0 12px 0; font-size: 1.3rem; line-height: 1.35; color: #ffffff; }
+    .post-body p {
+      margin: 0 0 12px 0; font-size: 1rem; line-height: 1.65; color: #e2e8f0;
     }
-    li { font-size: 0.9rem; line-height: 1.35; padding-bottom: 8px; border-bottom: 1px solid rgba(51, 65, 85, 0.5); }
-    li a { color: var(--text); text-decoration: none; }
-    li a:hover { color: var(--accent); text-decoration: underline; }
-    .error { color: #f87171; font-size: 0.85rem; }
+    .citation {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; font-size: 0.82rem; color: var(--muted);
+    }
+    .citation a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .citation a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>New Updates</h1>
+        <div class="status" id="statusText">Loading posts...</div>
+      </div>
+      <div class="controls">
+        <button onclick="loadData()">Refresh</button>
+        <button class="secondary" onclick="markAllSeen()">Mark All Seen</button>
+      </div>
+    </header>
 
-  <header>
-    <div>
-      <h1>Live Update & Breaking News Monitor</h1>
-      <div class="status" id="statusText">Loading feed data...</div>
+    <div class="filters" id="filterBar">
+      <button class="secondary active" onclick="setFilter('ALL', this)">All New Updates</button>
+      <button class="secondary" onclick="setFilter('Education', this)">Education</button>
+      <button class="secondary" onclick="setFilter('News', this)">News</button>
+      <button class="secondary" onclick="setFilter('Social / Trending', this)">Social / Trending</button>
     </div>
-    <div class="controls">
-      <button onclick="loadData()">Refresh</button>
-      <button class="secondary" onclick="enableNotifications()">Enable Alerts</button>
-      <button class="secondary" onclick="markAllSeen()">Mark All Seen</button>
-    </div>
-  </header>
 
-  <div class="grid" id="grid"></div>
+    <main id="blogFeed"></main>
+  </div>
 
   <script>
-    const STORAGE_KEY = 'seen_links_v1';
+    const STORAGE_KEY = 'seen_blog_posts_v1';
+    let currentData = null;
+    let activeFilter = 'ALL';
 
-    function getSeenLinks() {
+    function getSeen() {
       try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []); }
       catch { return new Set(); }
     }
 
-    function saveSeenLinks(set) {
+    function saveSeen(set) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...set])); }
       catch {}
     }
 
-    async function loadData() {
-      const statusText = document.getElementById('statusText');
-      const grid = document.getElementById('grid');
-
-      try {
-        const res = await fetch(`./data.json?_=${Date.now()}`);
-        if (!res.ok) throw new Error('data.json not generated yet — run the GitHub Action once.');
-        const data = await res.json();
-
-        const seen = getSeenLinks();
-        const isFirstRun = seen.size === 0;
-        let totalNewFound = 0;
-
-        grid.innerHTML = data.sources.map(src => {
-          let bodyHtml = '';
-          if (src.error) {
-            bodyHtml = `<li class="error">Source unreachable: ${src.error}</li>`;
-          } else if (!src.items.length) {
-            bodyHtml = `<li class="status">No recent links parsed.</li>`;
-          } else {
-            bodyHtml = src.items.map(item => {
-              const isNew = !isFirstRun && !seen.has(item.link);
-              if (isNew) totalNewFound++;
-              seen.add(item.link);
-              return `
-                <li>
-                  ${isNew ? '<span class="badge">NEW</span>' : ''}
-                  <a href="${item.link}" target="_blank" rel="noopener">${item.title}</a>
-                </li>
-              `;
-            }).join('');
-          }
-
-          return `
-            <div class="card">
-              <div class="card-header">
-                <h2>${src.name}</h2>
-                <a href="${src.siteUrl}" target="_blank" rel="noopener">Open Site ↗</a>
-              </div>
-              <ul>${bodyHtml}</ul>
-            </div>
-          `;
-        }).join('');
-
-        saveSeenLinks(seen);
-        const updatedTime = new Date(data.updated_at).toLocaleString();
-        statusText.textContent = `Server data updated: ${updatedTime}`;
-
-        if (totalNewFound > 0 && 'Notification' in window && Notification.permission === 'granted') {
-          new Notification('New Updates Detected!', {
-            body: `${totalNewFound} new link(s) or news posts found.`
-          });
-        }
-      } catch (err) {
-        statusText.textContent = err.message;
-      }
+    function setFilter(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll('#filterBar button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
     }
 
-    function enableNotifications() {
-      if (!('Notification' in window)) return alert('Notifications not supported.');
-      Notification.requestPermission().then(p => { if (p === 'granted') alert('Alerts enabled!'); });
+    function render() {
+      if (!currentData) return;
+      const feed = document.getElementById('blogFeed');
+      const seen = getSeen();
+      const firstRun = seen.size === 0;
+
+      const posts = (currentData.new_updates || []).filter(p =>
+        activeFilter === 'ALL' || p.category === activeFilter
+      );
+
+      feed.innerHTML = posts.map(post => {
+        const isNew = !firstRun && !seen.has(post.link);
+        seen.add(post.link);
+        const dateStr = post.published_at
+          ? new Date(post.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : 'Recent Notice';
+
+        const paragraphs = (post.body || '')
+          .split(/\n\n+/)
+          .filter(Boolean)
+          .map(p => `<p>${p}</p>`)
+          .join('');
+
+        return `
+          <article class="post">
+            <div class="meta">
+              ${isNew ? '<span class="badge">NEW</span>' : ''}
+              <span class="pill">${post.category}</span>
+              <span>Published: ${dateStr}</span>
+            </div>
+            <h2>${post.heading}</h2>
+            <div class="post-body">${paragraphs || '<p>Open the original notice below for full details.</p>'}</div>
+            <div class="citation">
+              <span>Source: <strong>${post.source}</strong> • ${dateStr}</span>
+              <a href="${post.link}" target="_blank" rel="noopener">Read Full Article at ${post.source} ↗</a>
+            </div>
+          </article>
+        `;
+      }).join('') || '<p class="status">No updates found for this filter in the last 5 days.</p>';
+
+      saveSeen(seen);
+    }
+
+    async function loadData() {
+      const status = document.getElementById('statusText');
+      try {
+        const res = await fetch(`./data.json?_=${Date.now()}`);
+        if (!res.ok) throw new Error('data.json not ready yet — run the GitHub Action once.');
+        currentData = await res.json();
+        status.textContent = `Updated ${new Date(currentData.updated_at).toLocaleString()} • Last ${currentData.window_days || 5} days`;
+        render();
+      } catch (e) {
+        status.textContent = e.message;
+      }
     }
 
     function markAllSeen() {
@@ -153,7 +168,6 @@
     }
 
     loadData();
-    setInterval(loadData, 5 * 60 * 1000);
   </script>
 </body>
 </html>
