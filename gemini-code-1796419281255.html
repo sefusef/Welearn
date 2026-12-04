@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TZ Education & News Monitor</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --new-bg: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { font-size: 0.85rem; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      max-height: 440px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 { margin: 0; font-size: 1.05rem; }
+    .card-header a { color: var(--accent); text-decoration: none; font-size: 0.8rem; white-space: nowrap; }
+    .badge {
+      background: var(--new-bg);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      text-transform: uppercase;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    li {
+      font-size: 0.9rem;
+      line-height: 1.35;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
+    li a { color: var(--text); text-decoration: none; }
+    li a:hover { color: var(--accent); text-decoration: underline; }
+    .error { color: #f87171; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Live Update & Breaking News Monitor</h1>
+      <div class="status" id="statusText">Ready to scan sources...</div>
+    </div>
+    <div class="controls">
+      <button id="scanBtn" onclick="scanAll()">Scan Now</button>
+      <button class="secondary" onclick="enableNotifications()">Enable Alerts</button>
+      <button class="secondary" onclick="markAllSeen()">Mark All Seen</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const SOURCES = [
+      { id: 'necta', name: 'NECTA (Announcements & Results)', url: 'https://www.necta.go.tz/', type: 'html' },
+      { id: 'tcu', name: 'TCU (Universities Commission)', url: 'https://tcu.go.tz/', type: 'html' },
+      { id: 'heslb', name: 'HESLB (Loans Board)', url: 'https://www.heslb.go.tz/', type: 'html' },
+      { id: 'nactvet', name: 'NACTVET (formerly NACTE)', url: 'https://nactvet.go.tz/', type: 'html' },
+      { id: 'bbc', name: 'BBC News Swahili', url: 'https://feeds.bbci.co.uk/swahili/rss.xml', siteUrl: 'https://www.bbc.com/swahili', type: 'rss' },
+      { id: 'tbc', name: 'TBC (Tanzania Broadcasting)', url: 'https://www.tbc.go.tz/', type: 'html' },
+      { id: 'dw', name: 'DW Kiswahili', url: 'https://rss.dw.com/xml/rss-swa-all', siteUrl: 'https://www.dw.com/sw', type: 'rss' }
+    ];
+
+    const STORAGE_KEY = 'seen_links_v1';
+    const AUTO_REFRESH_MINUTES = 5;
+    const FETCH_TIMEOUT_MS = 12000;
+
+    function getSeenLinks() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveSeenLinks(set) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+      } catch {
+        // Ignore storage errors in restricted environments (e.g., content://)
+      }
+    }
+
+    async function fetchWithTimeout(url, timeoutMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // Try multiple public CORS proxies in sequence until one succeeds
+    async function fetchWithProxy(targetUrl) {
+      const proxies = [
+        (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}&_=${Date.now()}`,
+        (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+        (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`
+      ];
+
+      let lastError;
+      for (const makeProxy of proxies) {
+        try {
+          const res = await fetchWithTimeout(makeProxy(targetUrl), FETCH_TIMEOUT_MS);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          if (!text || text.trim().length < 50) throw new Error('Empty response');
+          return text;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError || new Error('All proxies failed');
+    }
+
+    function parseRSS(xmlText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, 'text/xml');
+      const items = [...doc.querySelectorAll('item')];
+      return items.slice(0, 12).map(item => ({
+        title: item.querySelector('title')?.textContent?.trim() || 'Untitled',
+        link: item.querySelector('link')?.textContent?.trim() || '#'
+      }));
+    }
+
+    function parseHTML(htmlText, baseUrl) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, 'text/html');
+      const anchors = [...doc.querySelectorAll('a[href]')];
+      const results = [];
+      const seenInPage = new Set();
+
+      for (const a of anchors) {
+        const text = a.textContent.replace(/\s+/g, ' ').trim();
+        let href = a.getAttribute('href');
+
+        if (!href || href.startsWith('#') || href.startsWith('javascript:') || text.length < 22) continue;
+
+        try {
+          href = new URL(href, baseUrl).href;
+        } catch {
+          continue;
+        }
+
+        if (seenInPage.has(href)) continue;
+        seenInPage.add(href);
+        results.push({ title: text, link: href });
+
+        if (results.length >= 12) break;
+      }
+      return results;
+    }
+
+    function renderInitialCards() {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = SOURCES.map(src => `
+        <div class="card" id="card-${src.id}">
+          <div class="card-header">
+            <h2>${src.name}</h2>
+            <a href="${src.siteUrl || src.url}" target="_blank" rel="noopener">Open Site ↗</a>
+          </div>
+          <ul id="list-${src.id}">
+            <li class="status">Loading updates...</li>
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    async function scanAll() {
+      const btn = document.getElementById('scanBtn');
+      const statusText = document.getElementById('statusText');
+      btn.disabled = true;
+      statusText.textContent = 'Scanning all 7 sources...';
+
+      const seen = getSeenLinks();
+      const isFirstRun = seen.size === 0;
+      let totalNewFound = 0;
+
+      await Promise.all(SOURCES.map(async (src) => {
+        const listEl = document.getElementById(`list-${src.id}`);
+        try {
+          const raw = await fetchWithProxy(src.url);
+          const items = src.type === 'rss' ? parseRSS(raw) : parseHTML(raw, src.url);
+
+          if (!items.length) {
+            listEl.innerHTML = `<li class="status">No recent links parsed (site may require direct visit).</li>`;
+            return;
+          }
+
+          listEl.innerHTML = items.map(item => {
+            const isNew = !isFirstRun && !seen.has(item.link);
+            if (isNew) totalNewFound++;
+            seen.add(item.link);
+
+            return `
+              <li>
+                ${isNew ? '<span class="badge">NEW</span>' : ''}
+                <a href="${item.link}" target="_blank" rel="noopener">${item.title}</a>
+              </li>
+            `;
+          }).join('');
+        } catch (err) {
+          const msg = err.name === 'AbortError' ? 'Request timed out' : err.message;
+          listEl.innerHTML = `<li class="error">Failed to fetch (${msg}). Try opening the site directly or serving via HTTP/HTTPS.</li>`;
+        }
+      }));
+
+      saveSeenLinks(seen);
+      btn.disabled = false;
+      const now = new Date().toLocaleTimeString();
+      statusText.textContent = `Last checked: ${now} • Auto-checks every ${AUTO_REFRESH_MINUTES} mins`;
+
+      if (totalNewFound > 0 && 'Notification' in window && Notification.permission === 'granted') {
+        new Notification('New Updates Detected!', {
+          body: `${totalNewFound} new link(s) or news posts found across your monitored sites.`
+        });
+      }
+    }
+
+    function enableNotifications() {
+      if (!('Notification' in window)) {
+        alert('This browser does not support notifications.');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') alert('Alerts enabled!');
+      });
+    }
+
+    function markAllSeen() {
+      document.querySelectorAll('.badge').forEach(b => b.remove());
+    }
+
+    renderInitialCards();
+    scanAll();
+    setInterval(scanAll, AUTO_REFRESH_MINUTES * 60 * 1000);
+  </script>
+</body>
+</html>
