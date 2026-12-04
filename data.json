@@ -1,251 +1,326 @@
 {
-  "updated_at": "2026-12-04T21:58:30.336577+00:00",
+  "updated_at": "2026-12-04T22:44:53.649393+00:00",
+  "window_days": 5,
+  "new_updates": [
+    {
+      "heading": "🔴#TBCLIVE: DIRA YA MCHANA, DISEMBA 4, 2026 | SAA 7:00 MCHANA",
+      "body": "🔴#TBCLIVE: DIRA YA MCHANA, DISEMBA 4, 2026 | SAA 7:00 MCHANA",
+      "link": "https://www.youtube.com/watch?v=SmrQJNHx7CI",
+      "source": "TBC Official YouTube",
+      "category": "Social / Trending",
+      "published_at": "2026-12-04T22:31:24+00:00",
+      "dated": true
+    },
+    {
+      "heading": "🔴#TBCLIVE: TBC NEWS, DECEMBER 4, 2026 | FROM 10:00 PM - 10:30 PM",
+      "body": "",
+      "link": "https://www.youtube.com/watch?v=Xyr5MYkf1Fo",
+      "source": "TBC Official YouTube",
+      "category": "Social / Trending",
+      "published_at": "2026-12-04T19:30:58+00:00",
+      "dated": true
+    },
+    {
+      "heading": "#TBC: MSHIKAKI WA DAR : TRAILER",
+      "body": "BOFYA HII LINK KUATAZAMA\n\nhttps://youtu.be/QKecDe5Tu-Y?si=gDs4L2I-lqGy58zR",
+      "link": "https://www.youtube.com/watch?v=kE8KI-U-y_c",
+      "source": "TBC Official YouTube",
+      "category": "Social / Trending",
+      "published_at": "2026-12-04T19:15:01+00:00",
+      "dated": true
+    },
+    {
+      "heading": "🔴#TBCTAIFALIVE: ASUBUHI HII DISEMBA 4, 2026 | SAA 12:00 - 3:00 ASUBUHI",
+      "body": "",
+      "link": "https://www.youtube.com/watch?v=Lb-lcpjaDZg",
+      "source": "TBC Official YouTube",
+      "category": "Social / Trending",
+      "published_at": "2026-12-04T19:09:50+00:00",
+      "dated": true
+    },
+    {
+      "heading": "🔴#TBCLIVE: TBC NEWS, DECEMBER 4, 2026 | FROM 10:00 PM - 10:30 PM",
+      "body": "",
+      "link": "https://www.youtube.com/watch?v=uWpa_XN5_l4",
+      "source": "TBC Official YouTube",
+      "category": "Social / Trending",
+      "published_at": "2026-12-04T18:58:44+00:00",
+      "dated": true
+    },
+    {
+      "heading": "🔴#TBCLIVE: USIKU WA KUJITOA KUCHANGIA GHARAMA ZA MATIBABU YA MAGONJWA YA MOYO KWA WATOTO",
+      "body": "",
+      "link": "https://www.youtube.com/watch?v=SMabWBFiST0",
+      "source": "TBC Official YouTube",
+      "category": "Social / Trending",
+      "published_at": "2026-12-04T17:59:22+00:00",
+      "dated": true
+    },
+    {
+      "heading": "Mbwa wa Jeshi la Soviet walivyofunzwa kushambulia vifaru vya adui",
+      "body": "Mbwa wa Jeshi la Soviet walivyofunzwa kushambulia vifaru vya adui\n\nKatika Vita vya Kwanza vya Dunia, kulikuwa na silaha moja bunifu na yenye ufanisi mkubwa: kifaru. Ilikuwa imetumika tu kuelekea mwisho wa vita, lakini uwezo wake ulikuwa dhahiri.\n\nKatika miaka ya kati ya vita, gari hilo lilitengenezwa zaidi, huku muundo wa mnara ukiwa mojawapo ya magari yaliyopendwa zaidi. Kifaru hicho kilitengenezwa katika aina na idadi tofauti zaidi na kila taifa kubwa duniani likiwa na bunduki bora zaidi, silaha nzito, na silaha za kisasa zaidi.\n\nKama mataifa mengi mwanzoni mwa Vita vya Pili vya Dunia, Muungano wa Usovieti ulikuwa ukijaribu kufikiria jinsi...",
+      "link": "https://www.bbc.com/swahili/articles/c3vg2n1r2x17o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News Swahili",
+      "category": "News",
+      "published_at": "2026-12-04T10:39:43+00:00",
+      "dated": true
+    },
+    {
+      "heading": "Mtawa wa Kibudha aliyewafundisha panya maarufu duniani kutambua mabomu ya kutegwa ardhini",
+      "body": "Mtawa wa Kibudha aliyewafundisha panya maarufu duniani kutambua mabomu ya kutegwa ardhini\n\nKwa vizazi vingi, panya wamekuwa wakichukuliwa kama wanyama waharibifu, wanaohusika na kusambaza magonjwa na kuvamia makazi ya watu.\n\nLakini mtu mmoja alitambua kuwa, panya hao wanaweza kuwa mashujaa.\n\nKatika miaka ya 1990, wakati wataalamu mbalimbali duniani wakitafuta teknolojia za kisasa za kukabiliana na tatizo la mabomu ya kutegwa ardhini, mbunifu wa bidhaa kutoka Ubelgiji, Bart Weetjens, alikumbuka jinsi alivyovutiwa na panya tangu utotoni na kuibuka na wazo la kipekee.\n\nYote yalianza pale Weetjens alipopewa hamster aina ya Syrian golden kama...",
+      "link": "https://www.bbc.com/swahili/articles/cmwy819wzg21o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News Swahili",
+      "category": "News",
+      "published_at": "2026-12-04T09:52:57+00:00",
+      "dated": true
+    },
+    {
+      "heading": "Kwa nini China yataka kudhibiti mahusiano ya kimapenzi kati ya binadamu na roboti?",
+      "body": "Kwa nini China yataka kudhibiti mahusiano ya kimapenzi kati ya binadamu na roboti?\n\nChina imependekeza sheria mpya zinazolenga kuzuia watu kuingia katika mahusiano ya kimapenzi na roboti.\n\nChini ya mipango ya Wizara ya Viwanda na Teknolojia ya Habari (MIIT) ya kudhibiti kile ilichokiita \"ukaribu wa kihisia uliopitiliza\", roboti zinazofanana na binadamu zitatakiwa kuwakumbusha watumiaji mara kwa mara kwamba nazo si binadamu.\n\nWatumiaji pia watalazimika kutoa ridhaa kabla ya kuanzishwa kwa mawasiliano ya kimwili kati yao na roboti hizo.\n\n\"Sekta hii kwa muda mrefu imekuwa ikikosa viwango vya pamoja na madhubuti vya maadili,\" ilisema...",
+      "link": "https://www.bbc.com/swahili/articles/c9rkgrrvpn63o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News Swahili",
+      "category": "News",
+      "published_at": "2026-12-04T04:27:29+00:00",
+      "dated": true
+    },
+    {
+      "heading": "Kwa nini ubongo wa mwanamke hubadilika baada ya ujauzito, na kuna faida gani?",
+      "body": "Kwa nini ubongo wa mwanamke hubadilika baada ya ujauzito, na kuna faida gani?\n\nAkina mama hupitia mabadiliko makubwa katika ubongo wao wakati wa ujauzito na baada ya kujifungua. Mabadiliko hayo hupunguza baadhi ya miunganiko ya seli za ubongo ili kuandaa akili zao kwa ajili ya malezi ya watoto.\n\nTangu nilipojifungua mtoto wangu wa pili, nimejikuta mara kwa mara nikiingia chumbani na kusahau nilikuwa nimefuata nini. Ninaweza kuwa katikati ya shughuli fulani, lakini ghafla nisikumbuke nilichokuwa nikifanya.\n\nNina hakika akina mama wengi wapya wanaweza kuelewa hali hii. Kukosa usingizi usiku pamoja na kujaribu kutekeleza majukumu mengine ya...",
+      "link": "https://www.bbc.com/swahili/articles/cv0l3xx6048zo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News Swahili",
+      "category": "News",
+      "published_at": "2026-12-04T03:43:31+00:00",
+      "dated": true
+    },
+    {
+      "heading": "Njiwa walivyotumiwa kulipua mabomu katika Vita Kuu ya II ya Dunia",
+      "body": "Njiwa walivyotumiwa kulipua mabomu katika Vita Kuu ya II ya Dunia\n\nHebu fikiria kombora likielekea kwenye meli ya adui. Ndani ya sehemu yake ya mbele kuna njiwa watatu. Kila ndege anatazama skrini inayoonyesha shabaha. Wakati kombora linapokengeuka kutoka kwenye mkondo wake, njiwa hao hudonoa picha hiyo, jambo linalosaidia kulielekeza kombora kwenye meli.\n\nWakati wa Vita vya Pili vya Dunia, Jeshi la majini la Marekani, NIST (wakati huo likiitwa Ofisi ya Kitaifa ya Viwango au NBS), ilikuwa miongoni mwa wale waliofanya kazi kwa bidii kutengeneza silaha zinazoongozwa ili kuwasaidia washirika kushinda vita. Lakini kabla ya ujio wa setilaiti na...",
+      "link": "https://www.bbc.com/swahili/articles/c69vwxm70m2go?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News Swahili",
+      "category": "News",
+      "published_at": "2026-12-04T02:50:29+00:00",
+      "dated": true
+    },
+    {
+      "heading": "Organization Structure",
+      "body": "The Council consists of the following committees:\n\n- The Appointment, Disciplinary and Staff Development Committee\n\n- The Executive Secretary, who is the Chief Executive Officer of NECTA.\n\n- The Deputy Executive Secretary, who is the Chief Assistant to the Executive Secretary in leading and directing the day to day operations of the Institution. The Deputy Executive Secretary coordinates the functions of all departments.\n\n- Directors who are responsible for implementation of NECTA’s goals and objectives of their respective directorates.\n\n- Heads of Section who are responsible for the successful implementation of the day-to-day running of...",
+      "link": "https://www.necta.go.tz/pages/organization_structure",
+      "source": "NECTA",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "3 Tue Nov MATOKEO YA MTIHANI WA KUMALIZA ELIMU YA MSINGI (PSLE) 2026",
+      "body": "",
+      "link": "https://matokeo.necta.go.tz/results/2026/psle/psle.htm",
+      "source": "NECTA",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "25 Fri Sep STNA 2026 EXAM TIMETABLE",
+      "body": "THE NATIONAL EXAMINATIONS COUNCIL OF TANZANIA",
+      "link": "https://www.necta.go.tz/news/read/78",
+      "source": "NECTA",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "25 Fri Sep FTNA 2026 EXAM TIMETABLE",
+      "body": "THE NATIONAL EXAMINATIONS COUNCIL OF TANZANIA",
+      "link": "https://www.necta.go.tz/news/read/77",
+      "source": "NECTA",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "25 Fri Sep CSEE 2026 EXAM TIMETABLE",
+      "body": "THE NATIONAL EXAMINATIONS COUNCIL OF TANZANIA",
+      "link": "https://www.necta.go.tz/news/read/76",
+      "source": "NECTA",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Organisational Structure",
+      "body": "The Tanzania Commission for Universities (TCU) operates under a structured framework with the Commission as its supreme decision-making body. This governing board sets policies and strategic directions for higher education in Tanzania, while the Secretariat, led by the Executive Secretary (ES) who is Chief Executive Officer (CEO), is responsible for executing decisions of the Commission and managing daily operations of the institution.\n\nTo support its functions, the Executive Secretary is assisted by three Directors, each leading a specific directorate. The Directorate of Accreditation ensures universities meet the required academic and...",
+      "link": "https://tcu.go.tz/about-us/governance-and-organisation-structure",
+      "source": "TCU",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Almanac for Commission Meetings",
+      "body": "The Governance and Organisation Structure of the Tanzania Commission for Universities is comprised of the Commission, Committees of the Commission and the Secretariat.\n\nThe Commission is the highest decision-making organ which provides an oversight role on all matters related to university education in Tanzania. The Commission operates through the Committees established under Section 9 of the Universities Act, Cap. 346 which provide technical advice to the Commission.\n\nGuided by the appropriate government instruments, the Commission holds its meetings on quarterly basis (4 meetings per year). Matters which require the decision of the...",
+      "link": "https://tcu.go.tz/about-us/almanac-meetings-commission-and-its-committees",
+      "source": "TCU",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Executive Management Team",
+      "body": "Director of Admissions Coordination and Database Management",
+      "link": "https://tcu.go.tz/about-us/executive-management-team",
+      "source": "TCU",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Client Service Charter",
+      "body": "The Clients Service Charter is a social pact between the Tanzania Commission for Universities(TCU) and its clients and stakeholders. It specifies services and standards for service delivery, which TCU believes that her users have the right to expect, and sets out standards, feedback and complaint handling mechanisms.\n\nOur clients comprise, but are not limited to, the following:\n\n- Higher Education Institutions;\n\n- Ministries, Independent Departments and Agencies (MDAs);\n\n- Professional Registration and Association Bodies;\n\nWe are committed to providing quality services to all our clients and stakeholders equally and equitably. We welcome...",
+      "link": "https://tcu.go.tz/abous-us/client-service-charter",
+      "source": "TCU",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Corporate Social Responsibility",
+      "body": "Driving Positive Change through Corporate Social Responsibility: TCU’s Commitment to Societal Impact\n\nThe pursuit of higher education is not just about academic excellence; it is also about making a meaningful impact on society. At the Tanzania Commission for Universities (TCU), this ethos is ingrained in the organisation's core values, driving its commitment to Corporate Social Responsibility (CSR) initiatives that extend beyond the realm of academia.\n\nTCU's CSR activities are guided by a deep sense of responsibility towards the community and a firm belief in the power of education to effect positive change. One of the flagship CSR...",
+      "link": "https://tcu.go.tz/about-us/corporate-social-responsibility",
+      "source": "TCU",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Employer Repayment Portal",
+      "body": "",
+      "link": "https://olas.heslb.go.tz/olams/account/employer-login",
+      "source": "HESLB",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Current Application Guidelines: APPLICATION GUIDELINES",
+      "body": "GUIDELINES FOR MWL. JULIUS K. NYERERE MEMORIAL MASTERS’ DEGREE SCHOLARSHIP\n\nGUIDELINES AND CRITERIA FOR NGORONGORO SCHOLARSHIP\n\nPost Graduate Diploma in Legal Practice Application Guidelines\n\nSamia Scholarship Application Guideline\n\nBachelor Degree Application Guideline",
+      "link": "https://www.heslb.go.tz/loanapplication/application-guideline",
+      "source": "HESLB",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Online Applications OLAMS",
+      "body": "",
+      "link": "https://olas.heslb.go.tz/olams/pre-applicant",
+      "source": "HESLB",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "SHIMMUTA 2026 YAFIKIA TAMATI, TAASISI 96 ZASHIRIKI",
+      "body": "Naibu Waziri wa Nchi, Ofisi ya Rais, Mipango na Uwekezaji, Mhe. Dkt. Pius Stephen Chaya, (Jumamosi, Novemba 21, 2026) amefunga rasmi Mashindano ya Shirikisho la Michezo ya Mashirika ya Umma, Taasisi na Makampuni Binafsi (SHIMMUTA 2026), katika Uwanja wa Jamhuri, mjini Morogoro, yakishirikisha taasisi 96 kutoka maeneo mbalimbali nchini.\n\nMiongoni mwa taasisi zilizofanya vizuri ni Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB), ambayo imehitimisha ushiriki wake kwa mafanikio baada ya kutwaa nafasi ya pili katika mchezo wa mpira wa kikapu kwa wanawake, pamoja na kushinda nafasi ya tatu katika mchezo wa riadha wa kukimbia kwa...",
+      "link": "https://www.heslb.go.tz/news/81",
+      "source": "HESLB",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "BoT NA HESLB ZAZINDUA ELIMU YA FEDHA KWA WANAFUNZI",
+      "body": "Benki Kuu ya Tanzania (BoT) kwa kushirikiana na Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB), zimezindua Programu ya Utoaji Elimu kwa Umma kuhusu masuala ya fedha, inayolenga kuwajengea wanafunzi, wanufaika wa mikopo na jamii kwa ujumla uelewa na ujuzi wa kusimamia na kufanya maamuzi sahihi ya kifedha.\n\nUzinduzi wa programu hiyo umefanyika leo, Novemba 09, 2026, katika ofisi za Benki Kuu ya Tanzania, jijini Dar es Salaam, ikiwa ni sehemu ya utekelezaji wa Hati ya Makubaliano ya Ushirikiano kati ya taasisi hizo mbili iliyosainiwa mwezi Mei mwaka huu.\n\nAwali, akizungumza katika hafla hiyo, Mkurugenzi Mtendaji wa HESLB, Dkt. Bill Kiwia,...",
+      "link": "https://www.heslb.go.tz/news/79",
+      "source": "HESLB",
+      "category": "Education",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Trump hana ujasiri wa kukubali kushindwa - Iran",
+      "body": "Trump hana ujasiri wa kukubali kushindwa - Iran\n\nMkuu wa Baraza Kuu la Usalama wa Taifa la Iran, Mohsen Rezaei, amemkosoa Rais wa Marekani Donald Trump, akisema kuwa hana ujasiri wa kukubali kushindwa.\n\n- Watu watano wafariki katika ajali kwenye kituo cha utafiti wa nyuklia Urusi\n\n- Somalia yakumbwa na ongezeko la visa vya kipindupindu\n\n- Gambia yaelekea uchaguzi huku Rais Barrow akiwania muhula mwingine wa urais\n\n- Trump hana ujasiri wa kukubali kushindwa - Iran\n\n- China ni taifa linalopendelewa kwa sasa na vijana wanaotaka kuhama Afrika\n\n- Idadi ya mabilionea duniani yaongezeka na kufikia rekodi ya juu zaidi\n\n- El Salvador yaanza kesi ya...",
+      "link": "https://www.bbc.co.uk/swahili/live/c63dgmmrg8p5t?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News Swahili",
+      "category": "News",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Kutoka kwa Mkurugenzi Mkuu",
+      "body": "Jamhuri ya Muungano wa Tanzania\n\nShirika la Utangazaji Tanzania (TBC)",
+      "link": "https://www.tbc.go.tz/page.html?key=mkurugenzi",
+      "source": "TBC",
+      "category": "News",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Tanzania Safari Channel",
+      "body": "Tanzania Safari Channel is a channel under the Tanzania Broadcasting Corporation (TBC) established with the aim of promoting parks and tourist attractions in Tanzania.\n\nA channel under Tanzania Broadcasting Corporation(TBC) promoting parks and tourist attractions across Tanzania...\n\nScientists document the largest elephant migration in decades...\n\nGovernment and NGOs partner to protect endangered species...\n\nVisitor numbers surge as safari destinations gain popularity...\n\nWatch previews of our popular shows on YouTube\n\nExplore the breathtaking wildlife and landscapes of Tanzania's national parks in this exciting program preview.\n\nDiscover...",
+      "link": "https://www.tanzaniasafarichannel.go.tz/",
+      "source": "TBC",
+      "category": "News",
+      "published_at": null,
+      "dated": false
+    },
+    {
+      "heading": "Tovuti Kuu ya Serikali",
+      "body": "Sehemu hii inajumuisha huduma mtandao zote zinazotolewa na Serikali kwa makundi. Serikali ya Jamhuri ya Muungano wa Tanzania imekusudia kusogeza huduma karibu kwa umma kwa kuweka huduma mtandao wazi kwa ajili ya kuomba Pasipoti, Vibali, Leseni na kulipia huduma kwa njia mtandao. Huduma hizi zinaihamasisha Serikali kutoa huduma kwa saa 24/7.\n\nMpiga Chapa wa Serikali ya Tanzania huchapisha Gazeti Rasmi la serikali. Gazeti Rasmi huchapisha miswada, sheria za sheria - kabla na baada ya kuidhinishwa - sheria ndogo, tangazo la uteuzi wote rasmi wa serikali na tarehe za kuanza kutumika kwa sheria zote.",
+      "link": "https://www.tanzania.go.tz/",
+      "source": "TBC",
+      "category": "News",
+      "published_at": null,
+      "dated": false
+    }
+  ],
   "sources": [
     {
       "id": "necta",
-      "name": "NECTA (Announcements & Results)",
-      "siteUrl": "https://www.necta.go.tz/",
-      "items": [
-        {
-          "title": "Organization Structure",
-          "link": "https://www.necta.go.tz/pages/organization_structure"
-        },
-        {
-          "title": "3 Tue Nov MATOKEO YA MTIHANI WA KUMALIZA ELIMU YA MSINGI (PSLE) 2026",
-          "link": "https://matokeo.necta.go.tz/results/2026/psle/psle.htm"
-        },
-        {
-          "title": "25 Fri Sep STNA 2026 EXAM TIMETABLE",
-          "link": "https://www.necta.go.tz/news/read/78"
-        },
-        {
-          "title": "25 Fri Sep FTNA 2026 EXAM TIMETABLE",
-          "link": "https://www.necta.go.tz/news/read/77"
-        },
-        {
-          "title": "25 Fri Sep CSEE 2026 EXAM TIMETABLE",
-          "link": "https://www.necta.go.tz/news/read/76"
-        },
-        {
-          "title": "25 Fri Sep SFNA 2026 EXAM TIMETABLE",
-          "link": "https://www.necta.go.tz/news/read/75"
-        },
-        {
-          "title": "16 Thu Jul USAJILI WA WATAHINIWA WA KUJITEGEMEA ACSEE 2027",
-          "link": "https://www.necta.go.tz/news/read/73"
-        },
-        {
-          "title": "Private Candidate registration",
-          "link": "https://ores.necta.go.tz/ores/"
-        },
-        {
-          "title": "Teachers' Registration",
-          "link": "https://ualimu.necta.go.tz/ualimu"
-        }
-      ],
+      "name": "NECTA",
+      "category": "Education",
       "error": null
     },
     {
       "id": "tcu",
-      "name": "TCU (Universities Commission)",
-      "siteUrl": "https://tcu.go.tz/",
-      "items": [
-        {
-          "title": "Organisational Structure",
-          "link": "https://tcu.go.tz/about-us/governance-and-organisation-structure"
-        },
-        {
-          "title": "Almanac for Commission Meetings",
-          "link": "https://tcu.go.tz/about-us/almanac-meetings-commission-and-its-committees"
-        },
-        {
-          "title": "Executive Management Team",
-          "link": "https://tcu.go.tz/about-us/executive-management-team"
-        },
-        {
-          "title": "Client Service Charter",
-          "link": "https://tcu.go.tz/abous-us/client-service-charter"
-        },
-        {
-          "title": "Corporate Social Responsibility",
-          "link": "https://tcu.go.tz/about-us/corporate-social-responsibility"
-        },
-        {
-          "title": "Programme Accreditation",
-          "link": "https://tcu.go.tz/services/accreditation-of-universities-and-programmes/programme-accreditation"
-        },
-        {
-          "title": "Universities Registered in Tanzania",
-          "link": "https://tcu.go.tz/services/accreditation/universities-registered-tanzania"
-        },
-        {
-          "title": "Academic Programmes Offered in Universities in Tanzania",
-          "link": "https://tcu.go.tz/services/accreditation/academic-programmes-offered-universities-tanzania"
-        },
-        {
-          "title": "Quality Assurance Forms",
-          "link": "https://tcu.go.tz/forms/quality-assurance-forms"
-        },
-        {
-          "title": "Financial Reporting Formats",
-          "link": "https://tcu.go.tz/forms/financial-reporting-formats"
-        },
-        {
-          "title": "Establishment of Universities",
-          "link": "https://tcu.go.tz/services/accreditation-of-universities-and-programmes/establishment-universities"
-        },
-        {
-          "title": "Undergraduate Admissions",
-          "link": "https://tcu.go.tz/services/students-admissions-and-transfers/undergraduate-admissions"
-        }
-      ],
+      "name": "TCU",
+      "category": "Education",
       "error": null
     },
     {
       "id": "heslb",
-      "name": "HESLB (Loans Board)",
-      "siteUrl": "https://www.heslb.go.tz/",
-      "items": [
-        {
-          "title": "Employer Repayment Portal",
-          "link": "https://olas.heslb.go.tz/olams/account/employer-login"
-        },
-        {
-          "title": "Current Application Guidelines: APPLICATION GUIDELINES",
-          "link": "https://www.heslb.go.tz/loanapplication/application-guideline"
-        },
-        {
-          "title": "Online Applications OLAMS",
-          "link": "https://olas.heslb.go.tz/olams/pre-applicant"
-        },
-        {
-          "title": "SHIMMUTA 2026 YAFIKIA TAMATI, TAASISI 96 ZASHIRIKI",
-          "link": "https://www.heslb.go.tz/news/81"
-        },
-        {
-          "title": "BoT NA HESLB ZAZINDUA ELIMU YA FEDHA KWA WANAFUNZI",
-          "link": "https://www.heslb.go.tz/news/79"
-        },
-        {
-          "title": "WANAFUNZI 14 WAFADHILIWA KWA USHIRIKIANO WA NCAA NA HESLB",
-          "link": "https://www.heslb.go.tz/news/78"
-        },
-        {
-          "title": "HESLB YAPOKEA CHETI CHA ITHIBATI YA MFUMO WA USIMAMIZI WA MIFUMO KUTOKA TBS",
-          "link": "https://www.heslb.go.tz/news/76"
-        },
-        {
-          "title": "HESLB Yatumia ‘Orientation’ Kuimarisha Uelewa Mikopo kwa Wanafunzi 7,970",
-          "link": "https://www.heslb.go.tz/news/75"
-        },
-        {
-          "title": "WAHARIRI WAKUTANA NA HESLB",
-          "link": "https://www.heslb.go.tz/news/74"
-        },
-        {
-          "title": "Upangaji mikopo unategemea takwimu sahihi – Dkt. Kiwia",
-          "link": "https://www.heslb.go.tz/news/72"
-        },
-        {
-          "title": "Mwl. Julius K. Nyerere Memorial Masters’ Degree Scholarship Guidelines",
-          "link": "https://www.heslb.go.tz/images/storage/downloads/1787304184_mwl-nyerere-memorial-masters-degree-guidelines-fnl.pdf"
-        },
-        {
-          "title": "Samia Scholarship Application Guidelines for 2026-2027",
-          "link": "https://www.heslb.go.tz/images/storage/downloads/1781871141_4-samia-scholarship-guidelines-for-2026-2027.pdf"
-        }
-      ],
+      "name": "HESLB",
+      "category": "Education",
       "error": null
     },
     {
       "id": "nactvet",
-      "name": "NACTVET (formerly NACTE)",
-      "siteUrl": "https://nactvet.go.tz/",
-      "items": [],
+      "name": "NACTVET",
+      "category": "Education",
       "error": null
     },
     {
       "id": "bbc",
       "name": "BBC News Swahili",
-      "siteUrl": "https://www.bbc.com/swahili",
-      "items": [
-        {
-          "title": "Trump hana ujasiri wa kukubali kushindwa - Iran",
-          "link": "https://www.bbc.co.uk/swahili/live/c63dgmmrg8p5t?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Mbwa wa Jeshi la Soviet  walivyofunzwa kushambulia vifaru vya adui",
-          "link": "https://www.bbc.com/swahili/articles/c3vg2n1r2x17o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Mtawa wa Kibudha aliyewafundisha panya maarufu duniani kutambua mabomu ya kutegwa ardhini",
-          "link": "https://www.bbc.com/swahili/articles/cmwy819wzg21o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Kwa nini China yataka kudhibiti mahusiano ya kimapenzi kati ya binadamu na roboti?",
-          "link": "https://www.bbc.com/swahili/articles/c9rkgrrvpn63o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Kwa nini ubongo wa mwanamke hubadilika baada ya ujauzito, na kuna faida gani?",
-          "link": "https://www.bbc.com/swahili/articles/cv0l3xx6048zo?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Njiwa walivyotumiwa kulipua mabomu katika Vita Kuu ya II ya Dunia",
-          "link": "https://www.bbc.com/swahili/articles/c69vwxm70m2go?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Changamoto za 'ustaa' zilizomkabili Jose Chameleone",
-          "link": "https://www.bbc.com/swahili/articles/cm0jxv8z83j9o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Marekani haihitaji makubaliano na Iran ili kumaliza vita - Trump",
-          "link": "https://www.bbc.co.uk/swahili/live/cmn0dkl3694pt?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Mahakama ya Romania yamwambia mwanaume kuwa amefariki dunia licha ya kuwa hai",
-          "link": "https://www.bbc.com/swahili/articles/crpdwyl4d12po?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Siku 127 za mateso zilivyomfanya mpanda milima huyu kujikata mkono ili kujiokoa",
-          "link": "https://www.bbc.com/swahili/articles/cqkg599rzd01o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Hakimi na Chawinga waibuka vinara wa soka la Afrika 2026",
-          "link": "https://www.bbc.com/swahili/articles/c6r7gl7x7vr3o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "title": "Warren Buffett: Bilionea aliyehaidi kugawa utajiri wake",
-          "link": "https://www.bbc.com/swahili/articles/c3vg2kln7ey8o?at_medium=RSS&at_campaign=rss"
-        }
-      ],
+      "category": "News",
       "error": null
     },
     {
       "id": "tbc",
-      "name": "TBC (Tanzania Broadcasting)",
-      "siteUrl": "https://www.tbc.go.tz/",
-      "items": [
-        {
-          "title": "Kutoka kwa Mkurugenzi Mkuu",
-          "link": "https://www.tbc.go.tz/page.html?key=mkurugenzi"
-        },
-        {
-          "title": "Tanzania Safari Channel",
-          "link": "https://www.tanzaniasafarichannel.go.tz/"
-        },
-        {
-          "title": "Tovuti Kuu ya Serikali",
-          "link": "https://www.tanzania.go.tz/"
-        }
-      ],
+      "name": "TBC",
+      "category": "News",
       "error": null
     },
     {
-      "id": "dw",
-      "name": "DW Kiswahili",
-      "siteUrl": "https://www.dw.com/sw",
-      "items": [],
-      "error": "syntax error: line 1, column 0"
+      "id": "tbc_social",
+      "name": "TBC Official YouTube",
+      "category": "Social / Trending",
+      "error": null
+    },
+    {
+      "id": "reddit_tz",
+      "name": "r/Tanzania Trending",
+      "category": "Social / Trending",
+      "error": "HTTP Error 403: Blocked"
     }
   ]
 }
