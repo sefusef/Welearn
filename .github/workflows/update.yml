@@ -21,9 +21,11 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install beautifulsoup4 trafilatura youtube-transcript-api
+        run: pip install beautifulsoup4 trafilatura youtube-transcript-api google-genai
 
       - name: Run scraper
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scraper.py
 
       - name: Commit and push updated data.json
@@ -31,4 +33,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update links" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update news blog" && git push)
