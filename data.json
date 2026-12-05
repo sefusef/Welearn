@@ -1,8 +1,39 @@
 {
-  "updated_at": "2026-12-05T19:41:10.318787+00:00",
+  "updated_at": "2026-12-05T20:46:52.266827+00:00",
   "window_days": 5,
   "gemini_enabled": true,
   "new_updates": [
+    {
+      "heading": "🔴#TBCLIVE: TUZO KWA WAANDISHI WA HABARI SAMIA KALAMU AWARDS 2026",
+      "body": "Video overview (TBC Official YouTube): 🔴#TBCLIVE: TUZO KWA WAANDISHI WA HABARI SAMIA KALAMU AWARDS 2026",
+      "link": "https://www.youtube.com/watch?v=PROUTyZgPFY",
+      "image": "https://i.ytimg.com/vi/PROUTyZgPFY/hqdefault.jpg",
+      "source": "TBC Official YouTube",
+      "category": "Videos",
+      "published_at": "2026-12-05T20:46:11+00:00",
+      "dated": true,
+      "order_index": 0,
+      "priority_score": 0,
+      "is_priority": false,
+      "tags": []
+    },
+    {
+      "heading": "#TBC: UTANI WA MZEE SHAYO KUHUSU YANGA WAMFANYA RAIS SAMIA NA MAKONDA KUCHEKA...",
+      "body": "Video overview (TBC Official YouTube): #TBC: UTANI WA MZEE SHAYO KUHUSU YANGA WAMFANYA RAIS SAMIA NA MAKONDA KUCHEKA...",
+      "link": "https://www.youtube.com/watch?v=O6DTmz_y0jI",
+      "image": "https://i.ytimg.com/vi/O6DTmz_y0jI/hqdefault.jpg",
+      "source": "TBC Official YouTube",
+      "category": "Videos",
+      "published_at": "2026-12-05T19:50:02+00:00",
+      "dated": true,
+      "order_index": 2,
+      "priority_score": 20,
+      "is_priority": true,
+      "tags": [
+        "yanga",
+        "rais"
+      ]
+    },
     {
       "heading": "🔴#TBCTAIFALIVE: ASUBUHI HII DISEMBA 5, 2026 | SAA 12:00 - 3:00 ASUBUHI",
       "body": "Video clip from TBC Official YouTube titled \"🔴#TBCTAIFALIVE: ASUBUHI HII DISEMBA 5, 2026 | SAA 12:00 - 3:00 ASUBUHI\". Open the link to watch the full broadcast or clip directly on YouTube.",
@@ -12,7 +43,7 @@
       "category": "Videos",
       "published_at": "2026-12-05T17:17:27+00:00",
       "dated": true,
-      "order_index": 0,
+      "order_index": 3,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
@@ -26,26 +57,10 @@
       "category": "Videos",
       "published_at": "2026-12-05T17:11:34+00:00",
       "dated": true,
-      "order_index": 1,
+      "order_index": 4,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
-    },
-    {
-      "heading": "#TBC: VIDEO YA RAIS SAMIA AKIWASILI USIKU MLIMANI CITY KWENYE TUZO ZA SAMIA KALAMU 2026",
-      "body": "Video overview (TBC Official YouTube): #TBC: VIDEO YA RAIS SAMIA AKIWASILI USIKU MLIMANI CITY KWENYE TUZO ZA SAMIA KALAMU 2026",
-      "link": "https://www.youtube.com/watch?v=lmzts5teDhQ",
-      "image": "https://i.ytimg.com/vi/lmzts5teDhQ/hqdefault.jpg",
-      "source": "TBC Official YouTube",
-      "category": "Videos",
-      "published_at": "2026-12-05T16:53:02+00:00",
-      "dated": true,
-      "order_index": 2,
-      "priority_score": 10,
-      "is_priority": true,
-      "tags": [
-        "rais"
-      ]
     },
     {
       "heading": "🔴#TBCLIVE: TUZO KWA WAANDISHI WA HABARI SAMIA KALAMU AWARDS 2026",
@@ -56,21 +71,7 @@
       "category": "Videos",
       "published_at": "2026-12-05T16:11:22+00:00",
       "dated": true,
-      "order_index": 3,
-      "priority_score": 0,
-      "is_priority": false,
-      "tags": []
-    },
-    {
-      "heading": "🔴#TBCLIVE: HADUBINI DESEMBA 5, 2026 | SAA 12:00- 1:00 USIKU",
-      "body": "Video overview (TBC Official YouTube): 🔴#TBCLIVE: HADUBINI DESEMBA 5, 2026 | SAA 12:00- 1:00 USIKU",
-      "link": "https://www.youtube.com/watch?v=1aohlemQyPM",
-      "image": "https://i.ytimg.com/vi/1aohlemQyPM/hqdefault.jpg",
-      "source": "TBC Official YouTube",
-      "category": "Videos",
-      "published_at": "2026-12-05T12:59:14+00:00",
-      "dated": true,
-      "order_index": 4,
+      "order_index": 1,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
