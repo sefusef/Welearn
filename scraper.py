@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -10,10 +11,24 @@ import trafilatura
 from bs4 import BeautifulSoup
 from youtube_transcript_api import YouTubeTranscriptApi
 
+try:
+    from google import genai
+except ImportError:
+    genai = None
+
 MAX_AGE_DAYS = 5
-MAX_CHARS = 700
+MAX_CHARS = 750
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = "gemini-2.5-flash"
 
 SOURCES = [
+    {
+        "id": "ajira",
+        "name": "PSRS / Ajira Portal",
+        "category": "Jobs & Career",
+        "url": "https://www.ajira.go.tz/",
+        "type": "html",
+    },
     {
         "id": "necta",
         "name": "NECTA",
@@ -43,6 +58,20 @@ SOURCES = [
         "type": "html",
     },
     {
+        "id": "mesp_brainmaster",
+        "name": "Brain Master / MESP Exams",
+        "category": "Exams",
+        "url": "https://darasahuru.ac.tz/mesp-tz-exam-sets-and-series-2026/",
+        "type": "html",
+    },
+    {
+        "id": "maswa_yetu",
+        "name": "Maswa Yetu",
+        "category": "Regional News",
+        "url": "https://maswadc.go.tz/",
+        "type": "html",
+    },
+    {
         "id": "bbc",
         "name": "BBC News Swahili",
         "category": "News",
@@ -58,28 +87,21 @@ SOURCES = [
         "type": "html",
     },
     {
-        "id": "tbc_social",
+        "id": "tbc_yt",
         "name": "TBC Official YouTube",
-        "category": "Social / Trending",
+        "category": "Videos",
         "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEz71zXmApKBYiH1fReemeA",
         "siteUrl": "https://www.youtube.com/@tbc_online",
         "type": "rss",
     },
-    {
-        "id": "reddit_tz",
-        "name": "r/Tanzania Trending",
-        "category": "Social / Trending",
-        "url": "https://www.reddit.com/r/tanzania/hot.json?limit=15",
-        "siteUrl": "https://www.reddit.com/r/tanzania/",
-        "type": "reddit_json",
-    },
 ]
 
 PRIORITY_KEYWORDS = [
-    # Exam results & student selections
-    "matokeo", "mtihani", "necta", "psle", "csee", "acsee", "ftna",
+    # Exam results, exams & student selections
+    "matokeo", "mtihani", "mitihani", "necta", "psle", "csee", "acsee", "ftna",
+    "mock", "pre-necta", "mesp", "brain master", "brainmaster",
     "uchaguzi", "selection", "udahili", "admission", "tcu", "nactvet",
-    "heslb", "mkopo", "loan", "nafasi", "chuo", "kidato",
+    "heslb", "mkopo", "loan", "nafasi", "chuo", "kidato", "ajira", "usaili",
     # Sports results & big matches
     "simba", "yanga", "young africans", "azam", "taifa stars", "mpira",
     "ligi", "nbc premier", "caf", "champions league", "goli", "bao",
@@ -95,6 +117,17 @@ HEADERS = {
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     )
 }
+
+_gemini_client = None
+
+
+def get_gemini_client():
+    global _gemini_client
+    if not GEMINI_API_KEY or genai is None:
+        return None
+    if _gemini_client is None:
+        _gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+    return _gemini_client
 
 
 def fetch_url(url):
@@ -116,7 +149,17 @@ def parse_date(date_str):
         dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except Exception:
-        return None
+        pass
+
+    # Match DD/MM/YYYY or DD-MM-YYYY dates common in Tanzanian portals (e.g., 02/12/2026)
+    m = re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2})\b", s)
+    if m:
+        day, month, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        try:
+            return datetime(year, month, day, tzinfo=timezone.utc)
+        except ValueError:
+            pass
+    return None
 
 
 def is_within_days(dt, days=MAX_AGE_DAYS):
@@ -184,7 +227,95 @@ def build_video_summary(title, channel_name, transcript="", raw_description=""):
     )
 
 
-def score_priority(heading, body, category, engagement_score=0):
+def pick_best_image(soup, base_url):
+    if not soup:
+        return ""
+    # 1. OpenGraph / Twitter image
+    for meta_key in ("og:image", "twitter:image"):
+        tag = soup.find("meta", property=meta_key) or soup.find("meta", attrs={"name": meta_key})
+        if tag and tag.get("content"):
+            img_url = urljoin(base_url, tag["content"].strip())
+            if img_url.startswith("http"):
+                return img_url
+
+    # 2. Largest/relevant content image
+    bad_tokens = ("logo", "icon", "sprite", "avatar", "banner-ad", "flag", "svg")
+    for img in soup.find_all("img", src=True):
+        src = img.get("src", "").strip()
+        if not src or src.startswith("data:"):
+            continue
+        full_src = urljoin(base_url, src)
+        lower = full_src.lower()
+        if any(tok in lower for tok in bad_tokens):
+            continue
+        if full_src.startswith("http"):
+            return full_src
+    return ""
+
+
+def extract_article_details(url, title="", source_name="", fallback_desc="", fallback_image=""):
+    vid = extract_youtube_id(url)
+    if vid:
+        yt_thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+        transcript = transcribe_youtube(vid)
+        body = build_video_summary(title, source_name, transcript, fallback_desc)
+        return body, yt_thumb
+
+    if url.lower().endswith(".pdf"):
+        return summarize_text_short(fallback_desc, max_len=450), fallback_image
+
+    try:
+        html_raw = fetch_url(url)
+        soup = BeautifulSoup(html_raw, "html.parser")
+        image_url = pick_best_image(soup, url) or fallback_image
+
+        extracted = trafilatura.extract(html_raw, include_comments=False, include_tables=False) or ""
+        paragraphs = [p.strip() for p in extracted.splitlines() if len(p.strip()) > 30]
+        joined = "\n\n".join(paragraphs)
+        if not joined:
+            joined = summarize_text_short(fallback_desc, max_len=450)
+        elif len(joined) > MAX_CHARS:
+            joined = joined[:MAX_CHARS].rsplit(" ", 1)[0].strip() + "..."
+        return joined, image_url
+    except Exception:
+        return summarize_text_short(fallback_desc, max_len=450), fallback_image
+
+
+def rewrite_with_gemini(heading, raw_body, source_name, category):
+    client = get_gemini_client()
+    if not client or not raw_body:
+        return heading, raw_body
+
+    prompt = (
+        "Rewrite the following news/announcement item for a clean blog feed.\n"
+        "Rules:\n"
+        "- Keep facts accurate; do not invent details not present in the text.\n"
+        "- Write a clear, engaging heading and 1-2 short paragraphs in the same language as the source (Swahili or English).\n"
+        "- Do not include meta-talk or disclaimers.\n"
+        "- Return STRICT JSON with keys \"rewritten_heading\" and \"rewritten_body\".\n\n"
+        f"Source: {source_name} ({category})\n"
+        f"Original Heading: {heading}\n"
+        f"Original Text: {raw_body}\n"
+    )
+    try:
+        resp = client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=prompt,
+        )
+        txt = (resp.text or "").strip()
+        match = re.search(r"\{.*\}", txt, re.DOTALL)
+        if match:
+            parsed = json.loads(match.group(0))
+            new_h = (parsed.get("rewritten_heading") or heading).strip()
+            new_b = (parsed.get("rewritten_body") or raw_body).strip()
+            return new_h, new_b
+    except Exception:
+        pass
+
+    return heading, raw_body
+
+
+def score_priority(heading, body, category):
     text_blob = f"{heading} {body}".lower()
     score = 0
     matched_tags = []
@@ -194,51 +325,25 @@ def score_priority(heading, body, category, engagement_score=0):
             score += 10
             matched_tags.append(kw)
 
-    if category == "Education":
-        score += 5
-    if engagement_score >= 100:
-        score += 8
-    elif engagement_score >= 25:
+    if category in ("Education", "Exams", "Jobs & Career"):
         score += 4
 
     return score, matched_tags[:4]
 
 
-def extract_article_body(url, title="", source_name="", fallback_desc=""):
-    vid = extract_youtube_id(url)
-    if vid:
-        transcript = transcribe_youtube(vid)
-        return build_video_summary(title, source_name, transcript, fallback_desc)
-
-    if url.lower().endswith(".pdf"):
-        return summarize_text_short(fallback_desc, max_len=450)
-
-    try:
-        downloaded = trafilatura.fetch_url(url)
-        if not downloaded:
-            return summarize_text_short(fallback_desc, max_len=450)
-        text = trafilatura.extract(downloaded, include_comments=False, include_tables=False) or ""
-        paragraphs = [p.strip() for p in text.splitlines() if len(p.strip()) > 30]
-        joined = "\n\n".join(paragraphs)
-        if not joined:
-            return summarize_text_short(fallback_desc, max_len=450)
-        if len(joined) > MAX_CHARS:
-            return joined[:MAX_CHARS].rsplit(" ", 1)[0] + "..."
-        return joined
-    except Exception:
-        return summarize_text_short(fallback_desc, max_len=450)
-
-
-def build_post(heading, body, link, source_name, category, dt, engagement_score=0):
-    prio_score, tags = score_priority(heading, body, category, engagement_score)
+def build_post(heading, body, link, source_name, category, dt, image_url="", order_index=0):
+    final_heading, final_body = rewrite_with_gemini(heading, body, source_name, category)
+    prio_score, tags = score_priority(final_heading, final_body, category)
     return {
-        "heading": heading,
-        "body": body,
+        "heading": final_heading,
+        "body": final_body,
         "link": link,
+        "image": image_url or "",
         "source": source_name,
         "category": category,
         "published_at": dt.isoformat() if dt else None,
         "dated": dt is not None,
+        "order_index": order_index,
         "priority_score": prio_score,
         "is_priority": prio_score >= 10,
         "tags": tags,
@@ -258,7 +363,7 @@ def parse_rss(xml_text, source_name, category):
     entries = root.findall(".//item") or root.findall(".//atom:entry", ns)
     items = []
 
-    for entry in entries[:12]:
+    for idx, entry in enumerate(entries[:12]):
         title_el = entry.find("title") if entry.find("title") is not None else entry.find("atom:title", ns)
         title = " ".join((title_el.text or "").split()).strip() if title_el is not None else "Untitled"
 
@@ -293,52 +398,15 @@ def parse_rss(xml_text, source_name, category):
             else ""
         )
 
-        body = extract_article_body(link, title=title, source_name=source_name, fallback_desc=fallback_desc)
-        items.append(build_post(title, body, link, source_name, category, dt))
+        media_thumb = entry.find("media:thumbnail", ns)
+        thumb_url = media_thumb.attrib.get("url", "").strip() if media_thumb is not None else ""
 
-        if len(items) >= 6:
-            break
+        body, image_url = extract_article_details(
+            link, title=title, source_name=source_name, fallback_desc=fallback_desc, fallback_image=thumb_url
+        )
+        items.append(build_post(title, body, link, source_name, category, dt, image_url=image_url, order_index=idx))
 
-    return items
-
-
-def parse_reddit_json(raw_text, source_name, category):
-    data = json.loads(raw_text)
-    posts = data.get("data", {}).get("children", [])
-    items = []
-
-    for child in posts:
-        post = child.get("data", {})
-        if post.get("stickied"):
-            continue
-
-        created_utc = post.get("created_utc")
-        dt = datetime.fromtimestamp(created_utc, tz=timezone.utc) if created_utc else None
-        if dt and not is_within_days(dt):
-            continue
-
-        title = " ".join((post.get("title") or "Untitled").split()).strip()
-        permalink = post.get("permalink", "")
-        link = f"https://www.reddit.com{permalink}" if permalink else (post.get("url") or "#")
-        score = post.get("score", 0)
-        comments = post.get("num_comments", 0)
-        selftext = (post.get("selftext") or "").strip()
-
-        ext_url = post.get("url") or ""
-        vid = extract_youtube_id(ext_url)
-        video_summary = ""
-        if vid:
-            transcript = transcribe_youtube(vid)
-            video_summary = build_video_summary(title, "YouTube (shared on Reddit)", transcript, selftext)
-
-        stats = f"Trending on Reddit ({score} upvotes, {comments} comments)"
-        body_parts = [
-            p for p in (video_summary, summarize_text_short(selftext, MAX_CHARS) if selftext else "", stats) if p
-        ]
-        body = "\n\n".join(body_parts)
-
-        items.append(build_post(title, body, link, source_name, category, dt, engagement_score=score))
-        if len(items) >= 6:
+        if len(items) >= 5:
             break
 
     return items
@@ -346,13 +414,14 @@ def parse_reddit_json(raw_text, source_name, category):
 
 def parse_html(html_text, base_url, source_name, category):
     soup = BeautifulSoup(html_text, "html.parser")
+    page_fallback_img = pick_best_image(soup, base_url)
     results = []
     seen = set()
 
     for a in soup.find_all("a", href=True):
         heading = " ".join(a.get_text().split()).strip()
         href = a["href"].strip()
-        if not href or href.startswith("#") or href.startswith("javascript:") or len(heading) < 22:
+        if not href or href.startswith("#") or href.startswith("javascript:") or len(heading) < 20:
             continue
 
         full_url = urljoin(base_url, href)
@@ -364,10 +433,27 @@ def parse_html(html_text, base_url, source_name, category):
         parent_text = " ".join(parent.get_text(" ", strip=True).split()) if parent else ""
         fallback_desc = parent_text.replace(heading, "", 1).strip(" :-|")
 
-        body = extract_article_body(full_url, title=heading, source_name=source_name, fallback_desc=fallback_desc)
-        results.append(build_post(heading, body, full_url, source_name, category, None))
+        # Try to extract a date if present in the heading or parent block (e.g. 02/12/2026)
+        dt = parse_date(f"{heading} {parent_text}")
+        if dt is not None and not is_within_days(dt):
+            continue
 
-        if len(results) >= 5:
+        local_img = ""
+        if parent:
+            local_img = pick_best_image(parent, base_url)
+
+        body, image_url = extract_article_details(
+            full_url,
+            title=heading,
+            source_name=source_name,
+            fallback_desc=fallback_desc,
+            fallback_image=local_img or page_fallback_img,
+        )
+        results.append(
+            build_post(heading, body, full_url, source_name, category, dt, image_url=image_url, order_index=len(results))
+        )
+
+        if len(results) >= 4:
             break
 
     return results
@@ -389,8 +475,6 @@ def main():
             raw = fetch_url(src["url"])
             if src["type"] == "rss":
                 items = parse_rss(raw, src["name"], src["category"])
-            elif src["type"] == "reddit_json":
-                items = parse_reddit_json(raw, src["name"], src["category"])
             else:
                 items = parse_html(raw, src["url"], src["name"], src["category"])
             all_posts.extend(items)
@@ -398,19 +482,21 @@ def main():
             entry["error"] = str(e)
         sources_out.append(entry)
 
+    # Strictly put the most recent news at the top; older items follow below
     all_posts.sort(
         key=lambda x: (
-            -x.get("priority_score", 0),
             0 if x["dated"] else 1,
             -(parse_date(x["published_at"]).timestamp())
             if x["published_at"] and parse_date(x["published_at"])
             else 0,
+            x.get("order_index", 0),
         )
     )
 
     output = {
         "updated_at": now_utc.isoformat(),
         "window_days": MAX_AGE_DAYS,
+        "gemini_enabled": bool(get_gemini_client()),
         "new_updates": all_posts[:35],
         "sources": sources_out,
     }
