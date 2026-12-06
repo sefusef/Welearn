@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Latest Public Announcements & Updates</title>
+  <title>Latest Public Announcements, News & Live Scores</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -11,6 +11,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --live: #22c55e;
       --prio: #fbbf24;
       --prio-border: #b45309;
       --new-bg: #ef4444;
@@ -18,8 +19,8 @@
     }
     * { box-sizing: border-box; font-family: Georgia, 'Times New Roman', serif; }
     body { margin: 0; padding: 20px 16px; background: var(--bg); color: var(--text); }
-    .container { max-width: 820px; margin: 0 auto; }
-    header, .filters, .meta, button, .citation, .tags, .alert-banner, .errors-box {
+    .container { max-width: 860px; margin: 0 auto; }
+    header, .filters, .meta, button, .citation, .tags, .alert-banner, .errors-box, .scores-strip, .score-card {
       font-family: system-ui, -apple-system, sans-serif;
     }
     header {
@@ -30,7 +31,7 @@
     h1 { margin: 0; font-size: 1.5rem; }
     .status { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
     .controls, .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filters { margin-bottom: 20px; }
+    .filters { margin-bottom: 18px; }
     button {
       background: var(--accent); color: #0f172a; border: none;
       padding: 8px 13px; border-radius: 6px; font-weight: 600; cursor: pointer;
@@ -51,6 +52,63 @@
       margin-bottom: 16px;
       font-size: 0.9rem;
     }
+
+    /* Live Football Ticker Strip */
+    .scores-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .scores-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;
+    }
+    .live-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--live); margin-right: 6px;
+      box-shadow: 0 0 8px var(--live);
+    }
+    .scores-row {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .mini-match {
+      min-width: 195px; background: #0f172a; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; flex-shrink: 0; font-size: 0.8rem;
+    }
+    .mini-match.is-live { border-color: var(--live); }
+    .mini-league {
+      font-size: 0.7rem; color: var(--muted); display: flex;
+      justify-content: space-between; margin-bottom: 5px;
+    }
+    .mini-team {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 2px 0; font-weight: 600;
+    }
+    .live-status-text { color: var(--live); font-weight: 700; }
+
+    /* Full Scoreboard Grid */
+    .scores-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .score-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .score-card.is-live { border-color: var(--live); }
+    .score-card-top {
+      display: flex; justify-content: space-between; font-size: 0.75rem;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .score-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 6px 0; font-size: 0.95rem; font-weight: 600;
+    }
+    .score-team-info { display: flex; align-items: center; gap: 8px; }
+    .score-team-info img { width: 20px; height: 20px; object-fit: contain; }
+
     article.post {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 20px 22px; margin-bottom: 18px;
@@ -115,11 +173,11 @@
   <div class="container">
     <header>
       <div>
-        <h1>Latest Public Updates</h1>
+        <h1>Latest Public Updates & Live Scores</h1>
         <div class="status" id="statusText">Loading latest updates...</div>
       </div>
       <div class="controls">
-        <button onclick="loadData()">Refresh</button>
+        <button onclick="loadData(); loadLiveScores();">Refresh</button>
         <button class="secondary" onclick="enableNotifications()">Enable Alerts</button>
         <button class="secondary" onclick="markAllSeen()">Mark All Seen</button>
       </div>
@@ -127,13 +185,22 @@
 
     <div class="alert-banner" id="alertBanner"></div>
 
+    <section class="scores-strip" id="scoresStrip" style="display:none;">
+      <div class="scores-header">
+        <span><span class="live-dot"></span><strong>Live Football Scoreboard</strong></span>
+        <span id="scoresUpdated">Updating...</span>
+      </div>
+      <div class="scores-row" id="scoresStripRow"></div>
+    </section>
+
     <div class="filters" id="filterBar">
       <button class="secondary active" onclick="setFilter('ALL', this)">Newest First (All)</button>
       <button class="secondary" onclick="setFilter('NEW_ONLY', this)">New Only</button>
       <button class="secondary" onclick="setFilter('PRIORITY', this)">Key Events</button>
       <button class="secondary" onclick="setFilter('Jobs & Career', this)">PSRS (Ajira)</button>
       <button class="secondary" onclick="setFilter('Education', this)">Education (NECTA/TCU/HESLB)</button>
-      <button class="secondary" onclick="setFilter('Trending & Discussions', this)">JamiiForums</button>
+      <button class="secondary" onclick="setFilter('News & Media', this)">BBC / TBC / Al Jazeera</button>
+      <button class="secondary" onclick="setFilter('FOOTBALL', this)">Live Football</button>
     </div>
 
     <main id="blogFeed"></main>
@@ -141,9 +208,21 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'seen_blog_links_v6';
+    const STORAGE_KEY = 'seen_blog_links_v7';
     const AUTO_REFRESH_MS = 5 * 60 * 1000;
+    const LIVE_SCORE_REFRESH_MS = 60 * 1000;
+    const LEAGUES = [
+      { code: 'eng.1', name: 'Premier League' },
+      { code: 'uefa.champions', name: 'UEFA Champions League' },
+      { code: 'esp.1', name: 'LaLiga' },
+      { code: 'ita.1', name: 'Serie A' },
+      { code: 'ger.1', name: 'Bundesliga' },
+      { code: 'fra.1', name: 'Ligue 1' },
+      { code: 'caf.champions', name: 'CAF Champions League' }
+    ];
+
     let currentData = null;
+    let liveMatches = [];
     let activeFilter = 'ALL';
 
     function getSeen() {
@@ -183,9 +262,117 @@
       render();
     }
 
+    function renderScoresStrip() {
+      const strip = document.getElementById('scoresStrip');
+      const row = document.getElementById('scoresStripRow');
+      if (!liveMatches.length) {
+        strip.style.display = 'none';
+        return;
+      }
+      strip.style.display = 'block';
+      row.innerHTML = liveMatches.slice(0, 12).map(m => {
+        const isLive = m.state === 'in';
+        return `
+          <div class="mini-match ${isLive ? 'is-live' : ''}">
+            <div class="mini-league">
+              <span>${escapeHtml(m.league)}</span>
+              <span class="${isLive ? 'live-status-text' : ''}">${escapeHtml(m.status_text)}</span>
+            </div>
+            <div class="mini-team">
+              <span>${escapeHtml(m.home_team)}</span>
+              <span>${m.state === 'pre' ? '-' : escapeHtml(m.home_score)}</span>
+            </div>
+            <div class="mini-team">
+              <span>${escapeHtml(m.away_team)}</span>
+              <span>${m.state === 'pre' ? '-' : escapeHtml(m.away_score)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFootballTab(feed) {
+      if (!liveMatches.length) {
+        feed.innerHTML = `<p class="status">No live or scheduled football matches found right now.</p>`;
+        return;
+      }
+      feed.innerHTML = `
+        <div class="scores-grid">
+          ${liveMatches.map(m => {
+            const isLive = m.state === 'in';
+            const homeImg = m.home_logo ? `<img src="${escapeHtml(m.home_logo)}" alt="" />` : '';
+            const awayImg = m.away_logo ? `<img src="${escapeHtml(m.away_logo)}" alt="" />` : '';
+            return `
+              <div class="score-card ${isLive ? 'is-live' : ''}">
+                <div class="score-card-top">
+                  <span>${escapeHtml(m.league)}</span>
+                  <span class="${isLive ? 'live-status-text' : ''}">${escapeHtml(m.status_text)}</span>
+                </div>
+                <div class="score-row">
+                  <span class="score-team-info">${homeImg}${escapeHtml(m.home_team)}</span>
+                  <span>${m.state === 'pre' ? '-' : escapeHtml(m.home_score)}</span>
+                </div>
+                <div class="score-row">
+                  <span class="score-team-info">${awayImg}${escapeHtml(m.away_team)}</span>
+                  <span>${m.state === 'pre' ? '-' : escapeHtml(m.away_score)}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    async function loadLiveScores() {
+      const results = [];
+      await Promise.all(LEAGUES.map(async league => {
+        try {
+          const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league.code}/scoreboard`);
+          if (!res.ok) return;
+          const data = await res.json();
+          for (const ev of (data.events || [])) {
+            const comp = (ev.competitions || [])[0] || {};
+            const competitors = comp.competitors || [];
+            if (competitors.length < 2) continue;
+            const home = competitors.find(c => c.homeAway === 'home') || competitors[0];
+            const away = competitors.find(c => c.homeAway === 'away') || competitors[1];
+            const statusObj = (ev.status || {}).type || {};
+            results.push({
+              id: ev.id || '',
+              league: league.name,
+              home_team: home.team?.shortDisplayName || home.team?.displayName || '',
+              home_logo: home.team?.logo || '',
+              home_score: String(home.score ?? '0'),
+              away_team: away.team?.shortDisplayName || away.team?.displayName || '',
+              away_logo: away.team?.logo || '',
+              away_score: String(away.score ?? '0'),
+              state: statusObj.state || 'pre',
+              status_text: statusObj.shortDetail || statusObj.description || '',
+              kickoff: ev.date || ''
+            });
+          }
+        } catch {}
+      }));
+
+      if (results.length) {
+        const rank = { in: 0, pre: 1, post: 2 };
+        results.sort((a, b) => (rank[a.state] ?? 3) - (rank[b.state] ?? 3) || a.kickoff.localeCompare(b.kickoff));
+        liveMatches = results;
+        const stamp = document.getElementById('scoresUpdated');
+        if (stamp) stamp.textContent = `Live • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        renderScoresStrip();
+        if (activeFilter === 'FOOTBALL') render();
+      }
+    }
+
     function render() {
-      if (!currentData) return;
       const feed = document.getElementById('blogFeed');
+      if (activeFilter === 'FOOTBALL') {
+        renderFootballTab(feed);
+        return;
+      }
+
+      if (!currentData) return;
       const seen = getSeen();
       const firstBrowserLoad = seen.size === 0;
 
@@ -286,6 +473,11 @@
         if (!res.ok) throw new Error('data.json not ready yet — trigger the GitHub Action once.');
         currentData = await res.json();
 
+        if (!liveMatches.length && Array.isArray(currentData.live_football)) {
+          liveMatches = currentData.live_football;
+          renderScoresStrip();
+        }
+
         const updated = new Date(currentData.updated_at).toLocaleString();
         const rewritten = currentData.gemini_rewritten_count ?? 0;
         const aiTag = currentData.gemini_enabled
@@ -335,7 +527,9 @@
     }
 
     loadData();
+    loadLiveScores();
     setInterval(loadData, AUTO_REFRESH_MS);
+    setInterval(loadLiveScores, LIVE_SCORE_REFRESH_MS);
   </script>
 </body>
 </html>
