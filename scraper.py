@@ -3,7 +3,7 @@ import os
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import parse_qs, urljoin, urlparse
 
@@ -16,8 +16,7 @@ try:
 except ImportError:
     genai = None
 
-MAX_AGE_DAYS = 5
-MAX_CHARS = 750
+MAX_CHARS = 900
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = "gemini-2.5-flash"
 
@@ -76,7 +75,6 @@ SOURCES = [
         "name": "BBC News Swahili",
         "category": "News",
         "url": "https://feeds.bbci.co.uk/swahili/rss.xml",
-        "siteUrl": "https://www.bbc.com/swahili",
         "type": "rss",
     },
     {
@@ -91,25 +89,39 @@ SOURCES = [
         "name": "TBC Official YouTube",
         "category": "Videos",
         "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEz71zXmApKBYiH1fReemeA",
-        "siteUrl": "https://www.youtube.com/@tbc_online",
         "type": "rss",
     },
 ]
 
 PRIORITY_KEYWORDS = [
-    # Exam results, exams & student selections
     "matokeo", "mtihani", "mitihani", "necta", "psle", "csee", "acsee", "ftna",
     "mock", "pre-necta", "mesp", "brain master", "brainmaster",
     "uchaguzi", "selection", "udahili", "admission", "tcu", "nactvet",
     "heslb", "mkopo", "loan", "nafasi", "chuo", "kidato", "ajira", "usaili",
-    # Sports results & big matches
     "simba", "yanga", "young africans", "azam", "taifa stars", "mpira",
     "ligi", "nbc premier", "caf", "champions league", "goli", "bao",
     "ushindi", "sare", "kipigo", "mechi", "sports", "football", "soka",
-    # Leaders & major speeches
     "rais", "hotuba", "waziri", "waziri mkuu", "makamu wa rais",
     "bunge", "ikulu", "tamko", "maagizo", "uzinduzi", "speech", "president",
 ]
+
+# Reject static/structural/navigation pages and homepages
+EXCLUDED_URL_PATTERNS = re.compile(
+    r"(?:/$|/index\.html?$|/home(?:/|$)|/about(?:-us)?(?:/|$)|/kuhusu(?:/|$)|"
+    r"/leadership(?:/|$)|/management(?:/|$)|/structure(?:/|$)|/muundo(?:/|$)|"
+    r"/almanac(?:/|$)|/contact(?:-us)?(?:/|$)|/mawasiliano(?:/|$)|"
+    r"/login(?:/|$)|/register(?:/|$)|/privacy(?:-policy)?(?:/|$)|"
+    r"/terms(?:-and-conditions)?(?:/|$)|/faq(?:/|$)|/gallery(?:/|$)|"
+    r"/sitemap|feed\.xml|rss\.xml|/#|javascript:|mailto:|tel:)",
+    re.IGNORECASE,
+)
+
+EXCLUDED_TITLE_EXACT = {
+    "home", "nyumbani", "about", "about us", "kuhusu sisi", "contact", "contact us",
+    "mawasiliano", "leadership", "management", "organization structure", "muundo",
+    "almanac", "login", "sign in", "privacy policy", "terms and conditions",
+    "read more", "soma zaidi", "view more", "more",
+}
 
 HEADERS = {
     "User-Agent": (
@@ -130,10 +142,50 @@ def get_gemini_client():
     return _gemini_client
 
 
+def load_previous_data():
+    if not os.path.exists("data.json"):
+        return {"new_updates": []}
+    try:
+        with open("data.json", "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {"new_updates": []}
+
+
 def fetch_url(url):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", errors="ignore")
+
+
+def normalize_url(url):
+    parsed = urlparse(url)
+    clean_path = parsed.path.rstrip("/") or "/"
+    return parsed._replace(path=clean_path, fragment="").geturl()
+
+
+def is_specific_news_url(full_url, source_root_url, link_text):
+    norm_full = normalize_url(full_url)
+    norm_root = normalize_url(source_root_url)
+
+    # Never link to the source homepage or root
+    if norm_full == norm_root:
+        return False
+
+    if EXCLUDED_URL_PATTERNS.search(full_url):
+        return False
+
+    cleaned_text = " ".join((link_text or "").split()).strip()
+    if len(cleaned_text) < 22 or cleaned_text.lower() in EXCLUDED_TITLE_EXACT:
+        return False
+
+    parsed = urlparse(full_url)
+    path_segments = [seg for seg in parsed.path.strip("/").split("/") if seg]
+    # Require at least one meaningful slug/segment beyond root
+    if not path_segments:
+        return False
+
+    return True
 
 
 def parse_date(date_str):
@@ -150,8 +202,6 @@ def parse_date(date_str):
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except Exception:
         pass
-
-    # Match DD/MM/YYYY or DD-MM-YYYY dates common in Tanzanian portals (e.g., 02/12/2026)
     m = re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2})\b", s)
     if m:
         day, month, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -162,13 +212,7 @@ def parse_date(date_str):
     return None
 
 
-def is_within_days(dt, days=MAX_AGE_DAYS):
-    if not dt:
-        return False
-    return dt >= (datetime.now(timezone.utc) - timedelta(days=days))
-
-
-def summarize_text_short(text, max_len=280):
+def summarize_text_short(text, max_len=300):
     cleaned = " ".join((text or "").split()).strip()
     if not cleaned:
         return ""
@@ -212,25 +256,17 @@ def transcribe_youtube(video_id):
         return ""
 
 
-def build_video_summary(title, channel_name, transcript="", raw_description=""):
+def build_video_context(title, channel_name, transcript="", raw_description=""):
     if transcript:
-        short_t = summarize_text_short(transcript, max_len=320)
-        return f"Video summary (from captions): {short_t}"
-
-    desc_clean = summarize_text_short(raw_description, max_len=240)
-    if desc_clean:
-        return f"Video overview ({channel_name}): {desc_clean}"
-
-    return (
-        f"Video clip from {channel_name} titled \"{title}\". "
-        f"Open the link to watch the full broadcast or clip directly on YouTube."
-    )
+        return f"Video captions from {channel_name} (topic: {title}): {summarize_text_short(transcript, max_len=650)}"
+    if raw_description:
+        return f"Video details from {channel_name} (topic: {title}): {summarize_text_short(raw_description, max_len=400)}"
+    return f"Video release on {channel_name} covering: {title}"
 
 
 def pick_best_image(soup, base_url):
     if not soup:
         return ""
-    # 1. OpenGraph / Twitter image
     for meta_key in ("og:image", "twitter:image"):
         tag = soup.find("meta", property=meta_key) or soup.find("meta", attrs={"name": meta_key})
         if tag and tag.get("content"):
@@ -238,7 +274,6 @@ def pick_best_image(soup, base_url):
             if img_url.startswith("http"):
                 return img_url
 
-    # 2. Largest/relevant content image
     bad_tokens = ("logo", "icon", "sprite", "avatar", "banner-ad", "flag", "svg")
     for img in soup.find_all("img", src=True):
         src = img.get("src", "").strip()
@@ -258,11 +293,11 @@ def extract_article_details(url, title="", source_name="", fallback_desc="", fal
     if vid:
         yt_thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
         transcript = transcribe_youtube(vid)
-        body = build_video_summary(title, source_name, transcript, fallback_desc)
-        return body, yt_thumb
+        context = build_video_context(title, source_name, transcript, fallback_desc)
+        return context, yt_thumb
 
     if url.lower().endswith(".pdf"):
-        return summarize_text_short(fallback_desc, max_len=450), fallback_image
+        return f"Document/announcement ({title}) from {source_name}. {summarize_text_short(fallback_desc, max_len=400)}".strip(), fallback_image
 
     try:
         html_raw = fetch_url(url)
@@ -273,29 +308,33 @@ def extract_article_details(url, title="", source_name="", fallback_desc="", fal
         paragraphs = [p.strip() for p in extracted.splitlines() if len(p.strip()) > 30]
         joined = "\n\n".join(paragraphs)
         if not joined:
-            joined = summarize_text_short(fallback_desc, max_len=450)
+            joined = fallback_desc or title
         elif len(joined) > MAX_CHARS:
             joined = joined[:MAX_CHARS].rsplit(" ", 1)[0].strip() + "..."
         return joined, image_url
     except Exception:
-        return summarize_text_short(fallback_desc, max_len=450), fallback_image
+        return fallback_desc or title, fallback_image
 
 
-def rewrite_with_gemini(heading, raw_body, source_name, category):
+def replan_with_gemini(raw_title, raw_content, source_name, category):
     client = get_gemini_client()
-    if not client or not raw_body:
-        return heading, raw_body
+    fallback_heading = f"{category} Update from {source_name}"
+    fallback_body = summarize_text_short(raw_content or raw_title, max_len=450)
+
+    if not client:
+        return fallback_heading, fallback_body
 
     prompt = (
-        "Rewrite the following news/announcement item for a clean blog feed.\n"
-        "Rules:\n"
-        "- Keep facts accurate; do not invent details not present in the text.\n"
-        "- Write a clear, engaging heading and 1-2 short paragraphs in the same language as the source (Swahili or English).\n"
-        "- Do not include meta-talk or disclaimers.\n"
-        "- Return STRICT JSON with keys \"rewritten_heading\" and \"rewritten_body\".\n\n"
-        f"Source: {source_name} ({category})\n"
-        f"Original Heading: {heading}\n"
-        f"Original Text: {raw_body}\n"
+        "You are an independent editor creating an original blog post from source material.\n"
+        "Do NOT copy the original headline or sentences word-for-word; replan and write a fresh, "
+        "clear headline and 1-2 original paragraphs based strictly on the facts in the source material.\n"
+        "Do not invent facts or dates not supported by the source material.\n"
+        "Write in natural Swahili if the source material is mostly Swahili, otherwise natural English.\n"
+        "Return STRICT JSON only with keys \"heading\" and \"body\".\n\n"
+        f"Category: {category}\n"
+        f"Source Name: {source_name}\n"
+        f"Reference Topic: {raw_title}\n"
+        f"Source Material: {raw_content}\n"
     )
     try:
         resp = client.models.generate_content(
@@ -306,13 +345,14 @@ def rewrite_with_gemini(heading, raw_body, source_name, category):
         match = re.search(r"\{.*\}", txt, re.DOTALL)
         if match:
             parsed = json.loads(match.group(0))
-            new_h = (parsed.get("rewritten_heading") or heading).strip()
-            new_b = (parsed.get("rewritten_body") or raw_body).strip()
-            return new_h, new_b
+            new_h = " ".join((parsed.get("heading") or "").split()).strip()
+            new_b = (parsed.get("body") or "").strip()
+            if new_h and new_b:
+                return new_h, new_b
     except Exception:
         pass
 
-    return heading, raw_body
+    return fallback_heading, fallback_body
 
 
 def score_priority(heading, body, category):
@@ -331,26 +371,7 @@ def score_priority(heading, body, category):
     return score, matched_tags[:4]
 
 
-def build_post(heading, body, link, source_name, category, dt, image_url="", order_index=0):
-    final_heading, final_body = rewrite_with_gemini(heading, body, source_name, category)
-    prio_score, tags = score_priority(final_heading, final_body, category)
-    return {
-        "heading": final_heading,
-        "body": final_body,
-        "link": link,
-        "image": image_url or "",
-        "source": source_name,
-        "category": category,
-        "published_at": dt.isoformat() if dt else None,
-        "dated": dt is not None,
-        "order_index": order_index,
-        "priority_score": prio_score,
-        "is_priority": prio_score >= 10,
-        "tags": tags,
-    }
-
-
-def parse_rss(xml_text, source_name, category):
+def parse_rss(xml_text, source_name, category, source_url):
     cleaned = xml_text.lstrip("\ufeff \r\n\t")
     if not cleaned.startswith("<"):
         raise ValueError("Feed did not return XML")
@@ -363,18 +384,21 @@ def parse_rss(xml_text, source_name, category):
     entries = root.findall(".//item") or root.findall(".//atom:entry", ns)
     items = []
 
-    for idx, entry in enumerate(entries[:12]):
+    for idx, entry in enumerate(entries[:10]):
         title_el = entry.find("title") if entry.find("title") is not None else entry.find("atom:title", ns)
-        title = " ".join((title_el.text or "").split()).strip() if title_el is not None else "Untitled"
+        raw_title = " ".join((title_el.text or "").split()).strip() if title_el is not None else ""
 
-        link = "#"
+        link = ""
         link_el = entry.find("link")
         if link_el is not None and (link_el.text or "").strip():
             link = link_el.text.strip()
         else:
             atom_link = entry.find("atom:link[@href]", ns)
             if atom_link is not None:
-                link = atom_link.attrib.get("href", "#").strip()
+                link = atom_link.attrib.get("href", "").strip()
+
+        if not link or not is_specific_news_url(link, source_url, raw_title or "Post update"):
+            continue
 
         date_raw = ""
         for tag in ("pubDate", "published", "updated"):
@@ -384,8 +408,6 @@ def parse_rss(xml_text, source_name, category):
                 break
 
         dt = parse_date(date_raw)
-        if dt is not None and not is_within_days(dt):
-            continue
 
         desc_el = (
             entry.find("description")
@@ -401,10 +423,20 @@ def parse_rss(xml_text, source_name, category):
         media_thumb = entry.find("media:thumbnail", ns)
         thumb_url = media_thumb.attrib.get("url", "").strip() if media_thumb is not None else ""
 
-        body, image_url = extract_article_details(
-            link, title=title, source_name=source_name, fallback_desc=fallback_desc, fallback_image=thumb_url
+        raw_content, image_url = extract_article_details(
+            link, title=raw_title, source_name=source_name, fallback_desc=fallback_desc, fallback_image=thumb_url
         )
-        items.append(build_post(title, body, link, source_name, category, dt, image_url=image_url, order_index=idx))
+        items.append({
+            "raw_title": raw_title,
+            "raw_content": raw_content,
+            "link": normalize_url(link),
+            "image": image_url,
+            "source": source_name,
+            "category": category,
+            "published_at": dt.isoformat() if dt else None,
+            "dated": dt is not None,
+            "order_index": idx,
+        })
 
         if len(items) >= 5:
             break
@@ -414,44 +446,48 @@ def parse_rss(xml_text, source_name, category):
 
 def parse_html(html_text, base_url, source_name, category):
     soup = BeautifulSoup(html_text, "html.parser")
-    page_fallback_img = pick_best_image(soup, base_url)
     results = []
     seen = set()
 
     for a in soup.find_all("a", href=True):
-        heading = " ".join(a.get_text().split()).strip()
+        raw_title = " ".join(a.get_text().split()).strip()
         href = a["href"].strip()
-        if not href or href.startswith("#") or href.startswith("javascript:") or len(heading) < 20:
+        if not href:
             continue
 
         full_url = urljoin(base_url, href)
-        if full_url in seen:
+        if not is_specific_news_url(full_url, base_url, raw_title):
             continue
-        seen.add(full_url)
+
+        norm_link = normalize_url(full_url)
+        if norm_link in seen:
+            continue
+        seen.add(norm_link)
 
         parent = a.find_parent(["article", "li", "div", "tr"])
         parent_text = " ".join(parent.get_text(" ", strip=True).split()) if parent else ""
-        fallback_desc = parent_text.replace(heading, "", 1).strip(" :-|")
+        fallback_desc = parent_text.replace(raw_title, "", 1).strip(" :-|")
+        dt = parse_date(f"{raw_title} {parent_text}")
+        local_img = pick_best_image(parent, base_url) if parent else ""
 
-        # Try to extract a date if present in the heading or parent block (e.g. 02/12/2026)
-        dt = parse_date(f"{heading} {parent_text}")
-        if dt is not None and not is_within_days(dt):
-            continue
-
-        local_img = ""
-        if parent:
-            local_img = pick_best_image(parent, base_url)
-
-        body, image_url = extract_article_details(
+        raw_content, image_url = extract_article_details(
             full_url,
-            title=heading,
+            title=raw_title,
             source_name=source_name,
             fallback_desc=fallback_desc,
-            fallback_image=local_img or page_fallback_img,
+            fallback_image=local_img,
         )
-        results.append(
-            build_post(heading, body, full_url, source_name, category, dt, image_url=image_url, order_index=len(results))
-        )
+        results.append({
+            "raw_title": raw_title,
+            "raw_content": raw_content,
+            "link": norm_link,
+            "image": image_url,
+            "source": source_name,
+            "category": category,
+            "published_at": dt.isoformat() if dt else None,
+            "dated": dt is not None,
+            "order_index": len(results),
+        })
 
         if len(results) >= 4:
             break
@@ -461,7 +497,14 @@ def parse_html(html_text, base_url, source_name, category):
 
 def main():
     now_utc = datetime.now(timezone.utc)
-    all_posts = []
+    prev_data = load_previous_data()
+    previous_links = {
+        normalize_url(item.get("link", ""))
+        for item in prev_data.get("new_updates", [])
+        if item.get("link")
+    }
+
+    collected_raw = []
     sources_out = []
 
     for src in SOURCES:
@@ -474,20 +517,51 @@ def main():
         try:
             raw = fetch_url(src["url"])
             if src["type"] == "rss":
-                items = parse_rss(raw, src["name"], src["category"])
+                items = parse_rss(raw, src["name"], src["category"], src["url"])
             else:
                 items = parse_html(raw, src["url"], src["name"], src["category"])
-            all_posts.extend(items)
+            collected_raw.extend(items)
         except Exception as e:
             entry["error"] = str(e)
         sources_out.append(entry)
 
-    # Strictly put the most recent news at the top; older items follow below
-    all_posts.sort(
+    final_posts = []
+    newly_detected_count = 0
+
+    for item in collected_raw:
+        is_new_update = item["link"] not in previous_links
+        if is_new_update:
+            newly_detected_count += 1
+
+        heading, body = replan_with_gemini(
+            item["raw_title"], item["raw_content"], item["source"], item["category"]
+        )
+        prio_score, tags = score_priority(heading, body, item["category"])
+
+        final_posts.append({
+            "heading": heading,
+            "body": body,
+            "link": item["link"],
+            "image": item["image"] or "",
+            "source": item["source"],
+            "category": item["category"],
+            "published_at": item["published_at"],
+            "dated": item["dated"],
+            "is_new": is_new_update,
+            "detected_at": now_utc.isoformat() if is_new_update else None,
+            "order_index": item["order_index"],
+            "priority_score": prio_score,
+            "is_priority": prio_score >= 10,
+            "tags": tags,
+        })
+
+    # Put newly detected & most recent items at the top; older items follow below
+    final_posts.sort(
         key=lambda x: (
-            0 if x["dated"] else 1,
+            0 if x.get("is_new") else 1,
+            0 if x.get("dated") else 1,
             -(parse_date(x["published_at"]).timestamp())
-            if x["published_at"] and parse_date(x["published_at"])
+            if x.get("published_at") and parse_date(x["published_at"])
             else 0,
             x.get("order_index", 0),
         )
@@ -495,9 +569,9 @@ def main():
 
     output = {
         "updated_at": now_utc.isoformat(),
-        "window_days": MAX_AGE_DAYS,
+        "newly_detected_count": newly_detected_count,
         "gemini_enabled": bool(get_gemini_client()),
-        "new_updates": all_posts[:35],
+        "new_updates": final_posts[:35],
         "sources": sources_out,
     }
 
