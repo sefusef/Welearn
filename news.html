@@ -101,6 +101,7 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 8px; font-size: 0.82rem; color: var(--muted);
     }
+    .citation-links { display: flex; gap: 12px; flex-wrap: wrap; }
     .citation a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .citation a:hover { text-decoration: underline; }
     .errors-box {
@@ -140,7 +141,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'seen_blog_links_v5';
+    const STORAGE_KEY = 'seen_blog_links_v6';
     const AUTO_REFRESH_MS = 5 * 60 * 1000;
     let currentData = null;
     let activeFilter = 'ALL';
@@ -238,6 +239,10 @@
           ? `<div class="tags">${post.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}</div>`
           : '';
 
+        const homeLinkHtml = post.home_link && post.home_link !== post.link
+          ? `<a href="${escapeHtml(post.home_link)}" target="_blank" rel="noopener">Home Link</a>`
+          : '';
+
         return `
           <article class="post ${post.is_priority ? 'priority-post' : ''}">
             <div class="meta">
@@ -256,7 +261,10 @@
             ${tagsHtml}
             <div class="citation">
               <span>Source: <strong>${escapeHtml(post.source)}</strong> • ${escapeHtml(dateStr)}</span>
-              <a href="${escapeHtml(post.link)}" target="_blank" rel="noopener">Open Official Post ↗</a>
+              <span class="citation-links">
+                ${homeLinkHtml}
+                <a href="${escapeHtml(post.link)}" target="_blank" rel="noopener">Open Post ↗</a>
+              </span>
             </div>
           </article>
         `;
@@ -316,6 +324,14 @@
     function markAllSeen() {
       document.getElementById('alertBanner').style.display = 'none';
       document.querySelectorAll('.badge').forEach(b => b.remove());
+      if (currentData && Array.isArray(currentData.new_updates)) {
+        const seen = getSeen();
+        currentData.new_updates.forEach(p => {
+          p.is_new = false;
+          if (p.link) seen.add(p.link);
+        });
+        saveSeen(seen);
+      }
     }
 
     loadData();
