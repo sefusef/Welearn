@@ -32,84 +32,60 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 SOURCES = [
     {
-        "id": "ajira",
-        "name": "PSRS / Ajira Portal",
+        "id": "psrs",
+        "name": "PSRS (Ajira)",
         "category": "Jobs & Career",
-        "url": "https://www.ajira.go.tz/",
-        "fallback_url": "https://www.ajira.go.tz/news",
+        "urls": [
+            "https://www.ajira.go.tz/archive?type=vacancies",
+            "https://www.ajira.go.tz/archive?type=interviews",
+            "https://www.ajira.go.tz/archive?type=placements",
+            "https://www.ajira.go.tz/news/",
+        ],
         "type": "html",
     },
     {
-        "id": "necta",
-        "name": "NECTA",
-        "category": "Education",
-        "url": "https://www.necta.go.tz/",
-        "type": "html",
-    },
-    {
-        "id": "tcu",
-        "name": "TCU",
-        "category": "Education",
-        "url": "https://www.tcu.go.tz/",
+        "id": "jamiiforums",
+        "name": "JamiiForums",
+        "category": "Trending & Discussions",
+        "urls": [
+            "https://www.jamiiforums.com/whats-new/posts/",
+        ],
         "type": "html",
     },
     {
         "id": "heslb",
         "name": "HESLB",
         "category": "Education",
-        "url": "https://www.heslb.go.tz/",
+        "urls": [
+            "https://www.heslb.go.tz/news/",
+        ],
         "type": "html",
     },
     {
-        "id": "nactvet",
-        "name": "NACTVET",
+        "id": "necta",
+        "name": "NECTA",
         "category": "Education",
-        "url": "https://www.nactvet.go.tz/",
+        "urls": [
+            "https://www.necta.go.tz/news/all",
+        ],
         "type": "html",
     },
     {
-        "id": "mesp_brainmaster",
-        "name": "Brain Master / MESP Exams",
-        "category": "Exams",
-        "url": "https://darasahuru.ac.tz/mesp-tz-exam-sets-and-series-2026/",
+        "id": "tcu",
+        "name": "TCU",
+        "category": "Education",
+        "urls": [
+            "https://tcu.go.tz/news-centre/public-notices",
+        ],
         "type": "html",
-    },
-    {
-        "id": "maswa_yetu",
-        "name": "Maswa Yetu",
-        "category": "Regional News",
-        "url": "https://maswadc.go.tz/",
-        "fallback_url": "https://maswadc.go.tz/announcements",
-        "type": "html",
-    },
-    {
-        "id": "bbc",
-        "name": "BBC News Swahili",
-        "category": "News",
-        "url": "https://feeds.bbci.co.uk/swahili/rss.xml",
-        "type": "rss",
-    },
-    {
-        "id": "tbc",
-        "name": "TBC",
-        "category": "News",
-        "url": "https://www.tbc.go.tz/",
-        "type": "html",
-    },
-    {
-        "id": "tbc_yt",
-        "name": "TBC Official YouTube",
-        "category": "Videos",
-        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEz71zXmApKBYiH1fReemeA",
-        "type": "rss",
     },
 ]
 
 PRIORITY_KEYWORDS = [
     "matokeo", "mtihani", "mitihani", "necta", "psle", "csee", "acsee", "ftna",
-    "mock", "pre-necta", "mesp", "brain master", "brainmaster",
     "uchaguzi", "selection", "udahili", "admission", "tcu", "nactvet",
     "heslb", "mkopo", "loan", "nafasi", "chuo", "kidato", "ajira", "usaili",
+    "kuitwa", "mwito", "interview", "vacancy", "placement", "kupangiwa",
     "simba", "yanga", "young africans", "azam", "taifa stars", "mpira",
     "ligi", "nbc premier", "caf", "champions league", "goli", "bao",
     "ushindi", "sare", "kipigo", "mechi", "sports", "football", "soka",
@@ -259,12 +235,6 @@ def pick_best_image(soup, base_url):
 
 
 def filter_public_announcements_with_ai(candidates, source_name, category):
-    """
-    Stage 1 AI Gatekeeper:
-    Takes candidate links extracted from a main page and asks Gemini 3.5 Flash-Lite
-    to return ONLY indices of genuine public announcements, news, exam releases,
-    or job calls — filtering out all institutional/organizational pages.
-    """
     if not candidates:
         return []
 
@@ -279,16 +249,15 @@ def filter_public_announcements_with_ai(candidates, source_name, category):
         )
 
     prompt = (
-        f"You are filtering links found on the website of '{source_name}' (Category: {category}).\n"
-        "Select ONLY the indices of links that are genuine PUBLIC ANNOUNCEMENTS, NEWS ARTICLES, "
-        "EXAM RELEASES/RESULTS, STUDENT SELECTIONS, LOAN NOTICES, TENDERS, or JOB VACANCIES.\n\n"
-        "STRICTLY EXCLUDE all institutional, structural, or navigational pages, such as:\n"
-        "- Organisational structure, leadership, board members, management, directorates\n"
+        f"You are filtering links found on '{source_name}' (Category: {category}).\n"
+        "Select ONLY indices of links that are genuine PUBLIC ANNOUNCEMENTS, JOB VACANCIES, "
+        "INTERVIEW CALLS, PLACEMENTS, EXAM/LOAN/ADMISSION NOTICES, or PUBLIC NEWS/DISCUSSIONS.\n\n"
+        "STRICTLY EXCLUDE all organizational/institutional/structural pages, such as:\n"
+        "- Organisational structure, leadership, board, management, directorates\n"
         "- About us, vision/mission, history, core functions, almanac, strategic plan\n"
-        "- Staff portals, employee self-service, e-office, webmail, repayment/login portals\n"
-        "- App download banners, social media links, contact pages, privacy policy, FAQs, homepages\n\n"
-        "Return JSON with 'approved_indices' containing up to 4 integer indices of valid public announcements "
-        "(or an empty list [] if none are public announcements).\n\n"
+        "- Login/register pages, staff portals, self-service, webmail, repayment portals\n"
+        "- App banners, social media links, contact pages, privacy policy, FAQs, archive index links\n\n"
+        "Return JSON with 'approved_indices' containing up to 4 integer indices (or [] if none).\n\n"
         "Candidate Links:\n" + "\n".join(listing_lines)
     )
 
@@ -335,7 +304,7 @@ def extract_article_details(url, title="", source_name="", fallback_desc="", fal
 
     if url.lower().endswith(".pdf"):
         return (
-            f"Official public notice/document ({title}) issued by {source_name}. "
+            f"Official public notice/document ({title}) from {source_name}. "
             f"{summarize_text_short(fallback_desc, max_len=450)}"
         ).strip(), fallback_image
 
@@ -357,11 +326,6 @@ def extract_article_details(url, title="", source_name="", fallback_desc="", fal
 
 
 def replan_with_gemini(raw_title, raw_content, source_name, category):
-    """
-    Stage 2 AI Editor:
-    Replans the approved announcement into a fresh, reader-friendly blog headline
-    and 1-2 original paragraphs using Gemini 3.5 Flash-Lite structured output.
-    """
     global GEMINI_REWRITTEN_COUNT
     client = get_gemini_client()
     fallback_heading = f"{category} Update: {raw_title}"
@@ -378,10 +342,10 @@ def replan_with_gemini(raw_title, raw_content, source_name, category):
 
     prompt = (
         "You are an independent news & education blog editor.\n"
-        "Replan and rewrite the public announcement below into an original, reader-friendly blog post.\n"
+        "Replan and rewrite the public update below into an original, reader-friendly blog post.\n"
         "Rules:\n"
-        "- Write a fresh, clear, engaging blog headline (do NOT copy the original title word-for-word).\n"
-        "- Write 1 to 2 clear, informative paragraphs explaining what was announced and who it affects.\n"
+        "- Write a fresh, clear blog headline (do NOT copy the original title word-for-word).\n"
+        "- Write 1 to 2 clear paragraphs summarizing the key public announcement or topic.\n"
         "- Stick strictly to the facts provided; do not invent dates, numbers, or claims.\n"
         "- Write in natural Swahili if the source text is mostly Swahili, otherwise natural English.\n\n"
         f"Source: {source_name} ({category})\n"
@@ -434,7 +398,7 @@ def score_priority(heading, body, category):
             score += 10
             matched_tags.append(kw)
 
-    if category in ("Education", "Exams", "Jobs & Career"):
+    if category in ("Education", "Jobs & Career"):
         score += 4
 
     return score, matched_tags[:4]
@@ -517,20 +481,18 @@ def parse_rss(xml_text, source_name, category, source_url):
 def parse_html(html_text, base_url, source_name, category):
     soup = BeautifulSoup(html_text, "html.parser")
 
-    # Strip boilerplate chrome before collecting candidate links
     for tag in soup(["nav", "header", "footer", "aside", "script", "style"]):
         tag.decompose()
 
     container = (
         soup.find("main")
         or soup.find("article")
-        or soup.find("div", class_=re.compile(r"(entry-content|post-content|news|announcements|content)", re.I))
+        or soup.find("div", class_=re.compile(r"(entry-content|post-content|news|announcements|content|structItem)", re.I))
         or soup
     )
 
     norm_root = normalize_url(base_url)
     root_host = urlparse(base_url).netloc.lower().replace("www.", "")
-    allow_external_files = category == "Exams"
 
     candidates = []
     seen = set()
@@ -540,7 +502,7 @@ def parse_html(html_text, base_url, source_name, category):
         href = a["href"].strip()
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
-        if len(raw_title) < 18:
+        if len(raw_title) < 16:
             continue
 
         full_url = urljoin(base_url, href)
@@ -550,10 +512,7 @@ def parse_html(html_text, base_url, source_name, category):
 
         parsed_full = urlparse(full_url)
         full_host = parsed_full.netloc.lower().replace("www.", "")
-        is_exam_file = allow_external_files and (
-            full_url.lower().endswith(".pdf") or "drive.google.com" in full_host
-        )
-        if full_host != root_host and not is_exam_file:
+        if full_host != root_host and not full_url.lower().endswith(".pdf"):
             continue
 
         path_segments = [seg for seg in parsed_full.path.strip("/").split("/") if seg]
@@ -577,7 +536,6 @@ def parse_html(html_text, base_url, source_name, category):
         if len(candidates) >= 25:
             break
 
-    # Ask Gemini 3.5 Flash-Lite to keep ONLY public announcements and discard institutional info
     approved_candidates = filter_public_announcements_with_ai(candidates, source_name, category)
 
     results = []
@@ -624,18 +582,24 @@ def main():
             "category": src["category"],
             "error": None,
         }
-        try:
-            raw = fetch_url(src["url"])
-            if src["type"] == "rss":
-                items = parse_rss(raw, src["name"], src["category"], src["url"])
-            else:
-                items = parse_html(raw, src["url"], src["name"], src["category"])
-                if not items and src.get("fallback_url"):
-                    fb_raw = fetch_url(src["fallback_url"])
-                    items = parse_html(fb_raw, src["fallback_url"], src["name"], src["category"])
-            collected_raw.extend(items)
-        except Exception as e:
-            entry["error"] = str(e)
+        src_items = []
+        src_errors = []
+
+        for page_url in src.get("urls", []):
+            try:
+                raw = fetch_url(page_url)
+                if src["type"] == "rss":
+                    items = parse_rss(raw, src["name"], src["category"], page_url)
+                else:
+                    items = parse_html(raw, page_url, src["name"], src["category"])
+                src_items.extend(items)
+            except Exception as e:
+                src_errors.append(f"{page_url}: {e}")
+
+        if src_errors and not src_items:
+            entry["error"] = " | ".join(src_errors)
+
+        collected_raw.extend(src_items)
         sources_out.append(entry)
 
     final_posts = []
