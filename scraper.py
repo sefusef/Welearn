@@ -1,7 +1,10 @@
+import gzip
 import json
 import os
 import re
+import shutil
 import ssl
+import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -18,6 +21,9 @@ try:
 except ImportError:
     genai = None
     types = None
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_FILE = os.path.join(BASE_DIR, "data.json")
 
 MAX_CHARS = 1200
 MAX_ITEMS_PER_SOURCE = 3
@@ -124,8 +130,12 @@ HEADERS = {
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9,sw;q=0.8",
+    "Accept": (
+        "application/rss+xml, application/atom+xml, application/xml, "
+        "text/xml, text/html, application/xhtml+xml;q=0.9, */*;q=0.8"
+    ),
+    "Accept-Language": "sw-TZ,sw;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Cache-Control": "no-cache",
 }
 
 _gemini_client = None
@@ -141,19 +151,39 @@ def get_gemini_client():
 
 
 def load_previous_data():
-    if not os.path.exists("data.json"):
+    if not os.path.exists(DATA_FILE):
         return {"new_updates": []}
     try:
-        with open("data.json", "r", encoding="utf-8") as f:
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     except Exception:
         return {"new_updates": []}
 
 
-def fetch_url(url):
+def save_json_atomic(path, payload):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix=".data_", suffix=".json", dir=os.path.dirname(path))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        shutil.move(tmp_path, path)
+    except Exception:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+        raise
+
+
+def fetch_url(url, timeout=18):
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=25, context=SSL_CTX) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+        raw = resp.read()
+        encoding = (resp.headers.get("Content-Encoding") or "").lower()
+        if "gzip" in encoding or raw[:2] == b"\x1f\x8b":
+            try:
+                raw = gzip.decompress(raw)
+            except Exception:
+                pass
+        return raw.decode("utf-8", errors="ignore")
 
 
 def normalize_url(url):
@@ -397,7 +427,7 @@ def discover_content_links(soup, home_url, max_links=MAX_ITEMS_PER_SOURCE):
 
 
 def replan_with_gemini(raw_title, raw_content, source_name, category):
-    """Uses Gemini 3.6 Flash strictly to replan and rewrite post content."""
+    """Uses Gemini strictly to replan and rewrite post content."""
     global GEMINI_REWRITTEN_COUNT
     client = get_gemini_client()
     fallback_heading = f"{category} Update: {raw_title}"
@@ -476,7 +506,7 @@ def score_priority(heading, body, category):
 
 
 def process_rss_home_link(home_cfg):
-    """Fetches an RSS feed as the main home link and returns only the 3 latest items."""
+    """Fetches an RSS/Atom feed as the main home link and returns up to MAX_ITEMS_PER_SOURCE items."""
     home_url = home_cfg["url"]
     source_name = home_cfg["name"]
     category = home_cfg["category"]
@@ -485,12 +515,13 @@ def process_rss_home_link(home_cfg):
     xml_text = fetch_url(home_url)
     cleaned = xml_text.lstrip("\ufeff \r\n\t")
     if not cleaned.startswith("<"):
-        raise ValueError("Feed did not return XML")
+        raise ValueError(f"Feed did not return XML (starts with: {cleaned[:60]!r})")
 
     root = ET.fromstring(cleaned)
     ns = {
         "atom": "http://www.w3.org/2005/Atom",
         "media": "http://search.yahoo.com/mrss/",
+        "content": "http://purl.org/rss/1.0/modules/content/",
     }
     entries = root.findall(".//item") or root.findall(".//atom:entry", ns)
     items = []
@@ -506,10 +537,15 @@ def process_rss_home_link(home_cfg):
         link_el = entry.find("link")
         if link_el is not None and (link_el.text or "").strip():
             link = link_el.text.strip()
+        elif link_el is not None and link_el.attrib.get("href"):
+            link = link_el.attrib.get("href", "").strip()
         else:
             atom_link = entry.find("atom:link[@href]", ns)
             if atom_link is not None:
                 link = atom_link.attrib.get("href", "").strip()
+
+        if link:
+            link = urljoin(home_url, link)
 
         norm_link = normalize_url(link) if link else ""
         if not norm_link or not raw_title:
@@ -527,7 +563,11 @@ def process_rss_home_link(home_cfg):
         desc_el = (
             entry.find("description")
             if entry.find("description") is not None
-            else entry.find("media:group/media:description", ns)
+            else (
+                entry.find("content:encoded", ns)
+                if entry.find("content:encoded", ns) is not None
+                else entry.find("media:group/media:description", ns)
+            )
         )
         fallback_desc = (
             BeautifulSoup(desc_el.text, "html.parser").get_text(" ", strip=True)
@@ -536,7 +576,9 @@ def process_rss_home_link(home_cfg):
         )
 
         media_thumb = entry.find("media:thumbnail", ns) or entry.find("media:content", ns)
-        thumb_url = media_thumb.attrib.get("url", "").strip() if media_thumb is not None else ""
+        thumb_url = urljoin(home_url, media_thumb.attrib.get("url", "").strip()) if (
+            media_thumb is not None and media_thumb.attrib.get("url")
+        ) else ""
 
         raw_content, image_url = extract_page_content(
             link,
@@ -563,7 +605,7 @@ def process_rss_home_link(home_cfg):
 
 
 def process_html_home_link(home_cfg):
-    """Treats home_cfg['url'] as the main home link and fetches only the 3 latest items from it."""
+    """Treats home_cfg['url'] as the main home link and fetches up to MAX_ITEMS_PER_SOURCE items from it."""
     home_url = home_cfg["url"]
     source_name = home_cfg["name"]
     category = home_cfg["category"]
@@ -698,7 +740,8 @@ def main():
                 items = process_html_home_link(home_cfg)
             collected_raw.extend(items[:MAX_ITEMS_PER_SOURCE])
         except Exception as e:
-            entry["error"] = f"{home_cfg['url']}: {e}"
+            entry["error"] = f"{home_cfg['url']}: {type(e).__name__}: {e}"
+            print("SOURCE_ERROR:", entry["name"], "->", entry["error"])
         sources_out.append(entry)
 
     final_posts = []
@@ -758,13 +801,13 @@ def main():
         "sources": sources_out,
     }
 
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
+    save_json_atomic(DATA_FILE, output)
 
+    failed_sources = sum(1 for s in sources_out if s["error"])
     print(
-        f"Model: {GEMINI_MODEL} | Posts: {len(final_posts)} | "
-        f"Live Matches: {len(live_football)} | Rewritten: {GEMINI_REWRITTEN_COUNT} | "
-        f"Gemini errors: {len(GEMINI_ERRORS)}"
+        f"Saved: {DATA_FILE} | Model: {GEMINI_MODEL} | Posts: {len(final_posts)} | "
+        f"Failed Sources: {failed_sources}/{len(sources_out)} | Live Matches: {len(live_football)} | "
+        f"Rewritten: {GEMINI_REWRITTEN_COUNT} | Gemini errors: {len(GEMINI_ERRORS)}"
     )
     for err in GEMINI_ERRORS[:5]:
         print("GEMINI_ERROR:", err)
