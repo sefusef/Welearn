@@ -14,10 +14,12 @@ from youtube_transcript_api import YouTubeTranscriptApi
 
 try:
     from google import genai
+    from google.genai import types
 except ImportError:
     genai = None
+    types = None
 
-MAX_CHARS = 900
+MAX_CHARS = 1000
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
@@ -33,8 +35,8 @@ SOURCES = [
         "id": "ajira",
         "name": "PSRS / Ajira Portal",
         "category": "Jobs & Career",
-        "url": "https://www.ajira.go.tz/news",
-        "fallback_url": "https://www.ajira.go.tz/",
+        "url": "https://www.ajira.go.tz/",
+        "fallback_url": "https://www.ajira.go.tz/news",
         "type": "html",
     },
     {
@@ -76,8 +78,8 @@ SOURCES = [
         "id": "maswa_yetu",
         "name": "Maswa Yetu",
         "category": "Regional News",
-        "url": "https://maswadc.go.tz/announcements",
-        "fallback_url": "https://maswadc.go.tz/news",
+        "url": "https://maswadc.go.tz/",
+        "fallback_url": "https://maswadc.go.tz/announcements",
         "type": "html",
     },
     {
@@ -114,42 +116,6 @@ PRIORITY_KEYWORDS = [
     "rais", "hotuba", "waziri", "waziri mkuu", "makamu wa rais",
     "bunge", "ikulu", "tamko", "maagizo", "uzinduzi", "speech", "president",
 ]
-
-EXCLUDED_URL_PATTERNS = re.compile(
-    r"(?:/$|/index\.html?$|/home(?:/|$)|/about|/kuhusu|"
-    r"leadership|management|organi[sz]ation|structure|muundo|"
-    r"almanac|contact|mawasiliano|login|register|privacy|terms|faq|gallery|"
-    r"self-service|repayment-portal|staff-mail|e-office|vibali|"
-    r"play\.google\.com|apps\.apple\.com|facebook\.com|twitter\.com|x\.com|instagram\.com|"
-    r"/sitemap|feed\.xml|rss\.xml|/#|javascript:|mailto:|tel:)",
-    re.IGNORECASE,
-)
-
-EXCLUDED_TITLE_EXACT = {
-    "home", "nyumbani", "about", "about us", "kuhusu sisi", "contact", "contact us",
-    "mawasiliano", "leadership", "management", "organization structure", "muundo",
-    "almanac", "login", "sign in", "privacy policy", "terms and conditions",
-    "read more", "soma zaidi", "view more", "more",
-}
-
-EXCLUDED_TITLE_KEYWORDS = (
-    "organisational structure",
-    "organizational structure",
-    "employee self service",
-    "employer repayment",
-    "staff mail",
-    "e-office",
-    "install darasa huru",
-    "download app",
-    "leadership",
-    "almanac",
-    "about us",
-    "kuhusu sisi",
-    "contact us",
-    "mawasiliano",
-    "privacy policy",
-    "terms and conditions",
-)
 
 HEADERS = {
     "User-Agent": (
@@ -190,42 +156,6 @@ def normalize_url(url):
     parsed = urlparse(url)
     clean_path = parsed.path.rstrip("/") or "/"
     return parsed._replace(path=clean_path, fragment="").geturl()
-
-
-def is_specific_news_url(full_url, source_root_url, link_text, allow_external_files=False):
-    norm_full = normalize_url(full_url)
-    norm_root = normalize_url(source_root_url)
-
-    if norm_full == norm_root:
-        return False
-
-    if EXCLUDED_URL_PATTERNS.search(full_url):
-        return False
-
-    cleaned_text = " ".join((link_text or "").split()).strip()
-    lower_text = cleaned_text.lower()
-    if len(cleaned_text) < 22 or lower_text in EXCLUDED_TITLE_EXACT:
-        return False
-
-    if any(bad in lower_text for bad in EXCLUDED_TITLE_KEYWORDS):
-        return False
-
-    parsed_full = urlparse(full_url)
-    parsed_root = urlparse(source_root_url)
-
-    full_host = parsed_full.netloc.lower().replace("www.", "")
-    root_host = parsed_root.netloc.lower().replace("www.", "")
-    is_exam_file = allow_external_files and (
-        full_url.lower().endswith(".pdf") or "drive.google.com" in full_host
-    )
-    if full_host != root_host and not is_exam_file:
-        return False
-
-    path_segments = [seg for seg in parsed_full.path.strip("/").split("/") if seg]
-    if not path_segments:
-        return False
-
-    return True
 
 
 def parse_date(date_str):
@@ -328,6 +258,73 @@ def pick_best_image(soup, base_url):
     return ""
 
 
+def filter_public_announcements_with_ai(candidates, source_name, category):
+    """
+    Stage 1 AI Gatekeeper:
+    Takes candidate links extracted from a main page and asks Gemini 3.5 Flash-Lite
+    to return ONLY indices of genuine public announcements, news, exam releases,
+    or job calls — filtering out all institutional/organizational pages.
+    """
+    if not candidates:
+        return []
+
+    client = get_gemini_client()
+    if not client:
+        return candidates[:4]
+
+    listing_lines = []
+    for idx, c in enumerate(candidates):
+        listing_lines.append(
+            f"[{idx}] Title: {c['raw_title']} | URL: {c['link']} | Context: {c['context'][:120]}"
+        )
+
+    prompt = (
+        f"You are filtering links found on the website of '{source_name}' (Category: {category}).\n"
+        "Select ONLY the indices of links that are genuine PUBLIC ANNOUNCEMENTS, NEWS ARTICLES, "
+        "EXAM RELEASES/RESULTS, STUDENT SELECTIONS, LOAN NOTICES, TENDERS, or JOB VACANCIES.\n\n"
+        "STRICTLY EXCLUDE all institutional, structural, or navigational pages, such as:\n"
+        "- Organisational structure, leadership, board members, management, directorates\n"
+        "- About us, vision/mission, history, core functions, almanac, strategic plan\n"
+        "- Staff portals, employee self-service, e-office, webmail, repayment/login portals\n"
+        "- App download banners, social media links, contact pages, privacy policy, FAQs, homepages\n\n"
+        "Return JSON with 'approved_indices' containing up to 4 integer indices of valid public announcements "
+        "(or an empty list [] if none are public announcements).\n\n"
+        "Candidate Links:\n" + "\n".join(listing_lines)
+    )
+
+    schema = {
+        "type": "OBJECT",
+        "properties": {
+            "approved_indices": {
+                "type": "ARRAY",
+                "items": {"type": "INTEGER"},
+            }
+        },
+        "required": ["approved_indices"],
+    }
+
+    try:
+        resp = client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=schema,
+                thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.MINIMAL),
+            ),
+        )
+        parsed = json.loads((resp.text or "{}").strip())
+        indices = parsed.get("approved_indices", [])
+        approved = []
+        for i in indices:
+            if isinstance(i, int) and 0 <= i < len(candidates):
+                approved.append(candidates[i])
+        return approved[:4]
+    except Exception as e:
+        GEMINI_ERRORS.append(f"FilterError ({source_name}): {type(e).__name__}: {str(e)[:140]}")
+        return candidates[:3]
+
+
 def extract_article_details(url, title="", source_name="", fallback_desc="", fallback_image=""):
     vid = extract_youtube_id(url)
     if vid:
@@ -337,7 +334,10 @@ def extract_article_details(url, title="", source_name="", fallback_desc="", fal
         return context, yt_thumb
 
     if url.lower().endswith(".pdf"):
-        return f"Document/announcement ({title}) from {source_name}. {summarize_text_short(fallback_desc, max_len=400)}".strip(), fallback_image
+        return (
+            f"Official public notice/document ({title}) issued by {source_name}. "
+            f"{summarize_text_short(fallback_desc, max_len=450)}"
+        ).strip(), fallback_image
 
     try:
         html_raw = fetch_url(url)
@@ -357,16 +357,19 @@ def extract_article_details(url, title="", source_name="", fallback_desc="", fal
 
 
 def replan_with_gemini(raw_title, raw_content, source_name, category):
+    """
+    Stage 2 AI Editor:
+    Replans the approved announcement into a fresh, reader-friendly blog headline
+    and 1-2 original paragraphs using Gemini 3.5 Flash-Lite structured output.
+    """
     global GEMINI_REWRITTEN_COUNT
     client = get_gemini_client()
-    fallback_heading = f"{category} Update from {source_name}"
+    fallback_heading = f"{category} Update: {raw_title}"
     fallback_body = summarize_text_short(raw_content or raw_title, max_len=450)
 
     if not client:
         if not GEMINI_API_KEY:
             GEMINI_ERRORS.append("GEMINI_API_KEY is missing or empty")
-        elif genai is None:
-            GEMINI_ERRORS.append("google-genai package is not installed")
         return fallback_heading, fallback_body
 
     source_snippet = (raw_content or raw_title or "").strip()
@@ -374,31 +377,38 @@ def replan_with_gemini(raw_title, raw_content, source_name, category):
         return fallback_heading, fallback_body
 
     prompt = (
-        "You are an independent editor creating an original blog post from source material.\n"
-        "Do NOT copy the original headline or sentences word-for-word; replan and write a fresh, "
-        "clear headline and 1-2 original paragraphs based strictly on the facts in the source material.\n"
-        "Do not invent facts or dates not supported by the source material.\n"
-        "Write in natural Swahili if the source material is mostly Swahili, otherwise natural English.\n"
-        "Return STRICT JSON only with keys \"heading\" and \"body\".\n\n"
-        f"Category: {category}\n"
-        f"Source Name: {source_name}\n"
-        f"Reference Topic: {raw_title}\n"
-        f"Source Material:\n{source_snippet[:1200]}"
+        "You are an independent news & education blog editor.\n"
+        "Replan and rewrite the public announcement below into an original, reader-friendly blog post.\n"
+        "Rules:\n"
+        "- Write a fresh, clear, engaging blog headline (do NOT copy the original title word-for-word).\n"
+        "- Write 1 to 2 clear, informative paragraphs explaining what was announced and who it affects.\n"
+        "- Stick strictly to the facts provided; do not invent dates, numbers, or claims.\n"
+        "- Write in natural Swahili if the source text is mostly Swahili, otherwise natural English.\n\n"
+        f"Source: {source_name} ({category})\n"
+        f"Original Title: {raw_title}\n"
+        f"Extracted Details:\n{source_snippet[:1400]}"
     )
+
+    schema = {
+        "type": "OBJECT",
+        "properties": {
+            "heading": {"type": "STRING"},
+            "body": {"type": "STRING"},
+        },
+        "required": ["heading", "body"],
+    }
 
     try:
         resp = client.models.generate_content(
             model=GEMINI_MODEL,
             contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=schema,
+                thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
+            ),
         )
-        raw_out = (resp.text or "").strip()
-        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_out, flags=re.IGNORECASE | re.DOTALL).strip()
-        match = re.search(r"\{.*\}", cleaned, re.DOTALL)
-        if not match:
-            GEMINI_ERRORS.append(f"Non-JSON response for '{raw_title[:40]}': {raw_out[:120]}")
-            return fallback_heading, fallback_body
-
-        parsed = json.loads(match.group(0))
+        parsed = json.loads((resp.text or "{}").strip())
         new_h = " ".join(str(parsed.get("heading") or "").split()).strip()
         new_b = str(parsed.get("body") or "").strip()
 
@@ -406,11 +416,11 @@ def replan_with_gemini(raw_title, raw_content, source_name, category):
             GEMINI_REWRITTEN_COUNT += 1
             return new_h, new_b
 
-        GEMINI_ERRORS.append(f"Empty fields in JSON for '{raw_title[:40]}'")
+        GEMINI_ERRORS.append(f"Empty fields returned for '{raw_title[:40]}'")
         return fallback_heading, fallback_body
 
     except Exception as e:
-        GEMINI_ERRORS.append(f"{type(e).__name__}: {str(e)[:180]}")
+        GEMINI_ERRORS.append(f"RewriteError: {type(e).__name__}: {str(e)[:160]}")
         return fallback_heading, fallback_body
 
 
@@ -443,7 +453,7 @@ def parse_rss(xml_text, source_name, category, source_url):
     entries = root.findall(".//item") or root.findall(".//atom:entry", ns)
     items = []
 
-    for idx, entry in enumerate(entries[:10]):
+    for idx, entry in enumerate(entries[:8]):
         title_el = entry.find("title") if entry.find("title") is not None else entry.find("atom:title", ns)
         raw_title = " ".join((title_el.text or "").split()).strip() if title_el is not None else ""
 
@@ -456,7 +466,8 @@ def parse_rss(xml_text, source_name, category, source_url):
             if atom_link is not None:
                 link = atom_link.attrib.get("href", "").strip()
 
-        if not link or not is_specific_news_url(link, source_url, raw_title or "Post update"):
+        norm_link = normalize_url(link) if link else ""
+        if not norm_link or norm_link == normalize_url(source_url) or len(raw_title) < 15:
             continue
 
         date_raw = ""
@@ -488,7 +499,7 @@ def parse_rss(xml_text, source_name, category, source_url):
         items.append({
             "raw_title": raw_title,
             "raw_content": raw_content,
-            "link": normalize_url(link),
+            "link": norm_link,
             "image": image_url,
             "source": source_name,
             "category": category,
@@ -506,6 +517,7 @@ def parse_rss(xml_text, source_name, category, source_url):
 def parse_html(html_text, base_url, source_name, category):
     soup = BeautifulSoup(html_text, "html.parser")
 
+    # Strip boilerplate chrome before collecting candidate links
     for tag in soup(["nav", "header", "footer", "aside", "script", "style"]):
         tag.decompose()
 
@@ -516,52 +528,79 @@ def parse_html(html_text, base_url, source_name, category):
         or soup
     )
 
-    allow_exam_files = category == "Exams"
-    results = []
+    norm_root = normalize_url(base_url)
+    root_host = urlparse(base_url).netloc.lower().replace("www.", "")
+    allow_external_files = category == "Exams"
+
+    candidates = []
     seen = set()
 
     for a in container.find_all("a", href=True):
         raw_title = " ".join(a.get_text().split()).strip()
         href = a["href"].strip()
-        if not href:
+        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        if len(raw_title) < 18:
             continue
 
         full_url = urljoin(base_url, href)
-        if not is_specific_news_url(full_url, base_url, raw_title, allow_external_files=allow_exam_files):
-            continue
-
         norm_link = normalize_url(full_url)
-        if norm_link in seen:
+        if norm_link == norm_root or norm_link in seen:
             continue
-        seen.add(norm_link)
 
+        parsed_full = urlparse(full_url)
+        full_host = parsed_full.netloc.lower().replace("www.", "")
+        is_exam_file = allow_external_files and (
+            full_url.lower().endswith(".pdf") or "drive.google.com" in full_host
+        )
+        if full_host != root_host and not is_exam_file:
+            continue
+
+        path_segments = [seg for seg in parsed_full.path.strip("/").split("/") if seg]
+        if not path_segments:
+            continue
+
+        seen.add(norm_link)
         parent = a.find_parent(["article", "li", "div", "tr"])
         parent_text = " ".join(parent.get_text(" ", strip=True).split()) if parent else ""
-        fallback_desc = parent_text.replace(raw_title, "", 1).strip(" :-|")
-        dt = parse_date(f"{raw_title} {parent_text}")
+        context = parent_text.replace(raw_title, "", 1).strip(" :-|")
         local_img = pick_best_image(parent, base_url) if parent else ""
 
+        candidates.append({
+            "raw_title": raw_title,
+            "link": norm_link,
+            "full_url": full_url,
+            "context": context,
+            "local_img": local_img,
+        })
+
+        if len(candidates) >= 25:
+            break
+
+    # Ask Gemini 3.5 Flash-Lite to keep ONLY public announcements and discard institutional info
+    approved_candidates = filter_public_announcements_with_ai(candidates, source_name, category)
+
+    results = []
+    for idx, cand in enumerate(approved_candidates):
+        dt = parse_date(f"{cand['raw_title']} {cand['context']}")
         raw_content, image_url = extract_article_details(
-            full_url,
-            title=raw_title,
+            cand["full_url"],
+            title=cand["raw_title"],
             source_name=source_name,
-            fallback_desc=fallback_desc,
-            fallback_image=local_img,
+            fallback_desc=cand["context"],
+            fallback_image=cand["local_img"],
         )
         results.append({
-            "raw_title": raw_title,
+            "raw_title": cand["raw_title"],
             "raw_content": raw_content,
-            "link": norm_link,
+            "link": cand["link"],
             "image": image_url,
             "source": source_name,
             "category": category,
             "published_at": dt.isoformat() if dt else None,
             "dated": dt is not None,
-            "order_index": len(results),
+            "order_index": idx,
         })
-
-        if len(results) >= 4:
-            break
 
     return results
 
