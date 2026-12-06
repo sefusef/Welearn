@@ -507,12 +507,17 @@
       }
     }
 
-    function enableNotifications() {
+        function enableNotifications() {
+      if (window.AndroidPrint && typeof window.AndroidPrint.enableAlerts === 'function') {
+        window.AndroidPrint.enableAlerts();
+        return;
+      }
       if (!('Notification' in window)) return alert('Browser notifications are not supported here.');
       Notification.requestPermission().then(p => {
         if (p === 'granted') alert('Alerts enabled! You will be notified when new announcements arrive.');
       });
     }
+
 
     function markAllSeen() {
       document.getElementById('alertBanner').style.display = 'none';
