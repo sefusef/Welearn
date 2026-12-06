@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import ssl
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -18,14 +19,22 @@ except ImportError:
 
 MAX_CHARS = 900
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+GEMINI_ERRORS = []
+GEMINI_REWRITTEN_COUNT = 0
+
+SSL_CTX = ssl.create_default_context()
+SSL_CTX.check_hostname = False
+SSL_CTX.verify_mode = ssl.CERT_NONE
 
 SOURCES = [
     {
         "id": "ajira",
         "name": "PSRS / Ajira Portal",
         "category": "Jobs & Career",
-        "url": "https://www.ajira.go.tz/",
+        "url": "https://www.ajira.go.tz/news",
+        "fallback_url": "https://www.ajira.go.tz/",
         "type": "html",
     },
     {
@@ -39,7 +48,7 @@ SOURCES = [
         "id": "tcu",
         "name": "TCU",
         "category": "Education",
-        "url": "https://tcu.go.tz/",
+        "url": "https://www.tcu.go.tz/",
         "type": "html",
     },
     {
@@ -53,7 +62,7 @@ SOURCES = [
         "id": "nactvet",
         "name": "NACTVET",
         "category": "Education",
-        "url": "https://nactvet.go.tz/",
+        "url": "https://www.nactvet.go.tz/",
         "type": "html",
     },
     {
@@ -67,7 +76,8 @@ SOURCES = [
         "id": "maswa_yetu",
         "name": "Maswa Yetu",
         "category": "Regional News",
-        "url": "https://maswadc.go.tz/",
+        "url": "https://maswadc.go.tz/announcements",
+        "fallback_url": "https://maswadc.go.tz/news",
         "type": "html",
     },
     {
@@ -105,13 +115,12 @@ PRIORITY_KEYWORDS = [
     "bunge", "ikulu", "tamko", "maagizo", "uzinduzi", "speech", "president",
 ]
 
-# Reject static/structural/navigation pages and homepages
 EXCLUDED_URL_PATTERNS = re.compile(
-    r"(?:/$|/index\.html?$|/home(?:/|$)|/about(?:-us)?(?:/|$)|/kuhusu(?:/|$)|"
-    r"/leadership(?:/|$)|/management(?:/|$)|/structure(?:/|$)|/muundo(?:/|$)|"
-    r"/almanac(?:/|$)|/contact(?:-us)?(?:/|$)|/mawasiliano(?:/|$)|"
-    r"/login(?:/|$)|/register(?:/|$)|/privacy(?:-policy)?(?:/|$)|"
-    r"/terms(?:-and-conditions)?(?:/|$)|/faq(?:/|$)|/gallery(?:/|$)|"
+    r"(?:/$|/index\.html?$|/home(?:/|$)|/about|/kuhusu|"
+    r"leadership|management|organi[sz]ation|structure|muundo|"
+    r"almanac|contact|mawasiliano|login|register|privacy|terms|faq|gallery|"
+    r"self-service|repayment-portal|staff-mail|e-office|vibali|"
+    r"play\.google\.com|apps\.apple\.com|facebook\.com|twitter\.com|x\.com|instagram\.com|"
     r"/sitemap|feed\.xml|rss\.xml|/#|javascript:|mailto:|tel:)",
     re.IGNORECASE,
 )
@@ -122,6 +131,25 @@ EXCLUDED_TITLE_EXACT = {
     "almanac", "login", "sign in", "privacy policy", "terms and conditions",
     "read more", "soma zaidi", "view more", "more",
 }
+
+EXCLUDED_TITLE_KEYWORDS = (
+    "organisational structure",
+    "organizational structure",
+    "employee self service",
+    "employer repayment",
+    "staff mail",
+    "e-office",
+    "install darasa huru",
+    "download app",
+    "leadership",
+    "almanac",
+    "about us",
+    "kuhusu sisi",
+    "contact us",
+    "mawasiliano",
+    "privacy policy",
+    "terms and conditions",
+)
 
 HEADERS = {
     "User-Agent": (
@@ -154,7 +182,7 @@ def load_previous_data():
 
 def fetch_url(url):
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    with urllib.request.urlopen(req, timeout=25, context=SSL_CTX) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
 
@@ -164,11 +192,10 @@ def normalize_url(url):
     return parsed._replace(path=clean_path, fragment="").geturl()
 
 
-def is_specific_news_url(full_url, source_root_url, link_text):
+def is_specific_news_url(full_url, source_root_url, link_text, allow_external_files=False):
     norm_full = normalize_url(full_url)
     norm_root = normalize_url(source_root_url)
 
-    # Never link to the source homepage or root
     if norm_full == norm_root:
         return False
 
@@ -176,12 +203,25 @@ def is_specific_news_url(full_url, source_root_url, link_text):
         return False
 
     cleaned_text = " ".join((link_text or "").split()).strip()
-    if len(cleaned_text) < 22 or cleaned_text.lower() in EXCLUDED_TITLE_EXACT:
+    lower_text = cleaned_text.lower()
+    if len(cleaned_text) < 22 or lower_text in EXCLUDED_TITLE_EXACT:
         return False
 
-    parsed = urlparse(full_url)
-    path_segments = [seg for seg in parsed.path.strip("/").split("/") if seg]
-    # Require at least one meaningful slug/segment beyond root
+    if any(bad in lower_text for bad in EXCLUDED_TITLE_KEYWORDS):
+        return False
+
+    parsed_full = urlparse(full_url)
+    parsed_root = urlparse(source_root_url)
+
+    full_host = parsed_full.netloc.lower().replace("www.", "")
+    root_host = parsed_root.netloc.lower().replace("www.", "")
+    is_exam_file = allow_external_files and (
+        full_url.lower().endswith(".pdf") or "drive.google.com" in full_host
+    )
+    if full_host != root_host and not is_exam_file:
+        return False
+
+    path_segments = [seg for seg in parsed_full.path.strip("/").split("/") if seg]
     if not path_segments:
         return False
 
@@ -317,11 +357,20 @@ def extract_article_details(url, title="", source_name="", fallback_desc="", fal
 
 
 def replan_with_gemini(raw_title, raw_content, source_name, category):
+    global GEMINI_REWRITTEN_COUNT
     client = get_gemini_client()
     fallback_heading = f"{category} Update from {source_name}"
     fallback_body = summarize_text_short(raw_content or raw_title, max_len=450)
 
     if not client:
+        if not GEMINI_API_KEY:
+            GEMINI_ERRORS.append("GEMINI_API_KEY is missing or empty")
+        elif genai is None:
+            GEMINI_ERRORS.append("google-genai package is not installed")
+        return fallback_heading, fallback_body
+
+    source_snippet = (raw_content or raw_title or "").strip()
+    if not source_snippet:
         return fallback_heading, fallback_body
 
     prompt = (
@@ -334,25 +383,35 @@ def replan_with_gemini(raw_title, raw_content, source_name, category):
         f"Category: {category}\n"
         f"Source Name: {source_name}\n"
         f"Reference Topic: {raw_title}\n"
-        f"Source Material: {raw_content}\n"
+        f"Source Material:\n{source_snippet[:1200]}"
     )
+
     try:
         resp = client.models.generate_content(
             model=GEMINI_MODEL,
             contents=prompt,
         )
-        txt = (resp.text or "").strip()
-        match = re.search(r"\{.*\}", txt, re.DOTALL)
-        if match:
-            parsed = json.loads(match.group(0))
-            new_h = " ".join((parsed.get("heading") or "").split()).strip()
-            new_b = (parsed.get("body") or "").strip()
-            if new_h and new_b:
-                return new_h, new_b
-    except Exception:
-        pass
+        raw_out = (resp.text or "").strip()
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_out, flags=re.IGNORECASE | re.DOTALL).strip()
+        match = re.search(r"\{.*\}", cleaned, re.DOTALL)
+        if not match:
+            GEMINI_ERRORS.append(f"Non-JSON response for '{raw_title[:40]}': {raw_out[:120]}")
+            return fallback_heading, fallback_body
 
-    return fallback_heading, fallback_body
+        parsed = json.loads(match.group(0))
+        new_h = " ".join(str(parsed.get("heading") or "").split()).strip()
+        new_b = str(parsed.get("body") or "").strip()
+
+        if new_h and new_b:
+            GEMINI_REWRITTEN_COUNT += 1
+            return new_h, new_b
+
+        GEMINI_ERRORS.append(f"Empty fields in JSON for '{raw_title[:40]}'")
+        return fallback_heading, fallback_body
+
+    except Exception as e:
+        GEMINI_ERRORS.append(f"{type(e).__name__}: {str(e)[:180]}")
+        return fallback_heading, fallback_body
 
 
 def score_priority(heading, body, category):
@@ -446,17 +505,29 @@ def parse_rss(xml_text, source_name, category, source_url):
 
 def parse_html(html_text, base_url, source_name, category):
     soup = BeautifulSoup(html_text, "html.parser")
+
+    for tag in soup(["nav", "header", "footer", "aside", "script", "style"]):
+        tag.decompose()
+
+    container = (
+        soup.find("main")
+        or soup.find("article")
+        or soup.find("div", class_=re.compile(r"(entry-content|post-content|news|announcements|content)", re.I))
+        or soup
+    )
+
+    allow_exam_files = category == "Exams"
     results = []
     seen = set()
 
-    for a in soup.find_all("a", href=True):
+    for a in container.find_all("a", href=True):
         raw_title = " ".join(a.get_text().split()).strip()
         href = a["href"].strip()
         if not href:
             continue
 
         full_url = urljoin(base_url, href)
-        if not is_specific_news_url(full_url, base_url, raw_title):
+        if not is_specific_news_url(full_url, base_url, raw_title, allow_external_files=allow_exam_files):
             continue
 
         norm_link = normalize_url(full_url)
@@ -520,6 +591,9 @@ def main():
                 items = parse_rss(raw, src["name"], src["category"], src["url"])
             else:
                 items = parse_html(raw, src["url"], src["name"], src["category"])
+                if not items and src.get("fallback_url"):
+                    fb_raw = fetch_url(src["fallback_url"])
+                    items = parse_html(fb_raw, src["fallback_url"], src["name"], src["category"])
             collected_raw.extend(items)
         except Exception as e:
             entry["error"] = str(e)
@@ -555,7 +629,6 @@ def main():
             "tags": tags,
         })
 
-    # Put newly detected & most recent items at the top; older items follow below
     final_posts.sort(
         key=lambda x: (
             0 if x.get("is_new") else 1,
@@ -569,14 +642,24 @@ def main():
 
     output = {
         "updated_at": now_utc.isoformat(),
+        "model": GEMINI_MODEL,
         "newly_detected_count": newly_detected_count,
         "gemini_enabled": bool(get_gemini_client()),
+        "gemini_rewritten_count": GEMINI_REWRITTEN_COUNT,
+        "gemini_errors": GEMINI_ERRORS[:10],
         "new_updates": final_posts[:35],
         "sources": sources_out,
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+
+    print(
+        f"Model: {GEMINI_MODEL} | Posts: {len(final_posts)} | "
+        f"Rewritten: {GEMINI_REWRITTEN_COUNT} | Gemini errors: {len(GEMINI_ERRORS)}"
+    )
+    for err in GEMINI_ERRORS[:5]:
+        print("GEMINI_ERROR:", err)
 
 
 if __name__ == "__main__":
