@@ -3,10 +3,9 @@ import os
 import re
 import ssl
 import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import parse_qs, urljoin, urlparse
+from urllib.parse import parse_qs, urlencode, urljoin, urlparse, urlunparse
 
 import trafilatura
 from bs4 import BeautifulSoup
@@ -19,7 +18,8 @@ except ImportError:
     genai = None
     types = None
 
-MAX_CHARS = 1000
+MAX_CHARS = 1200
+MAX_FOLLOWED_LINKS_PER_HOME = 4
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
@@ -30,54 +30,48 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-SOURCES = [
+MAIN_HOME_LINKS = [
     {
-        "id": "psrs",
-        "name": "PSRS (Ajira)",
+        "id": "psrs_vacancies",
+        "name": "PSRS (Ajira) - Vacancies",
         "category": "Jobs & Career",
-        "urls": [
-            "https://www.ajira.go.tz/archive?type=vacancies",
-            "https://www.ajira.go.tz/archive?type=interviews",
-            "https://www.ajira.go.tz/archive?type=placements",
-            "https://www.ajira.go.tz/news/",
-        ],
-        "type": "html",
+        "url": "https://www.ajira.go.tz/archive?type=vacancies",
+    },
+    {
+        "id": "psrs_interviews",
+        "name": "PSRS (Ajira) - Interviews",
+        "category": "Jobs & Career",
+        "url": "https://www.ajira.go.tz/archive?type=interviews",
+    },
+    {
+        "id": "psrs_placements",
+        "name": "PSRS (Ajira) - Placements",
+        "category": "Jobs & Career",
+        "url": "https://www.ajira.go.tz/archive?type=placements",
     },
     {
         "id": "jamiiforums",
         "name": "JamiiForums",
         "category": "Trending & Discussions",
-        "urls": [
-            "https://www.jamiiforums.com/whats-new/posts/",
-        ],
-        "type": "html",
+        "url": "https://www.jamiiforums.com/whats-new/posts/",
     },
     {
         "id": "heslb",
         "name": "HESLB",
         "category": "Education",
-        "urls": [
-            "https://www.heslb.go.tz/news/",
-        ],
-        "type": "html",
+        "url": "https://www.heslb.go.tz/news/",
     },
     {
         "id": "necta",
         "name": "NECTA",
         "category": "Education",
-        "urls": [
-            "https://www.necta.go.tz/news/all",
-        ],
-        "type": "html",
+        "url": "https://www.necta.go.tz/news/all",
     },
     {
         "id": "tcu",
         "name": "TCU",
         "category": "Education",
-        "urls": [
-            "https://tcu.go.tz/news-centre/public-notices",
-        ],
-        "type": "html",
+        "url": "https://tcu.go.tz/news-centre/public-notices",
     },
 ]
 
@@ -131,7 +125,29 @@ def fetch_url(url):
 def normalize_url(url):
     parsed = urlparse(url)
     clean_path = parsed.path.rstrip("/") or "/"
-    return parsed._replace(path=clean_path, fragment="").geturl()
+    # Preserve meaningful query params (such as ?type=placements) in sorted order
+    query_pairs = sorted(
+        (k, v)
+        for k, vals in parse_qs(parsed.query, keep_blank_values=False).items()
+        if not k.lower().startswith(("utm_", "fbclid", "gclid"))
+        for v in vals
+    )
+    clean_query = urlencode(query_pairs)
+    return urlunparse((
+        parsed.scheme.lower(),
+        parsed.netloc.lower(),
+        clean_path,
+        "",
+        clean_query,
+        "",
+    ))
+
+
+def base_domain(host):
+    parts = (host or "").lower().split(".")
+    if len(parts) >= 3 and parts[-2] in ("go", "co", "or", "ac"):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:]) if len(parts) >= 2 else (host or "").lower()
 
 
 def parse_date(date_str):
@@ -158,7 +174,7 @@ def parse_date(date_str):
     return None
 
 
-def summarize_text_short(text, max_len=300):
+def summarize_text_short(text, max_len=350):
     cleaned = " ".join((text or "").split()).strip()
     if not cleaned:
         return ""
@@ -234,67 +250,8 @@ def pick_best_image(soup, base_url):
     return ""
 
 
-def filter_public_announcements_with_ai(candidates, source_name, category):
-    if not candidates:
-        return []
-
-    client = get_gemini_client()
-    if not client:
-        return candidates[:4]
-
-    listing_lines = []
-    for idx, c in enumerate(candidates):
-        listing_lines.append(
-            f"[{idx}] Title: {c['raw_title']} | URL: {c['link']} | Context: {c['context'][:120]}"
-        )
-
-    prompt = (
-        f"You are filtering links found on '{source_name}' (Category: {category}).\n"
-        "Select ONLY indices of links that are genuine PUBLIC ANNOUNCEMENTS, JOB VACANCIES, "
-        "INTERVIEW CALLS, PLACEMENTS, EXAM/LOAN/ADMISSION NOTICES, or PUBLIC NEWS/DISCUSSIONS.\n\n"
-        "STRICTLY EXCLUDE all organizational/institutional/structural pages, such as:\n"
-        "- Organisational structure, leadership, board, management, directorates\n"
-        "- About us, vision/mission, history, core functions, almanac, strategic plan\n"
-        "- Login/register pages, staff portals, self-service, webmail, repayment portals\n"
-        "- App banners, social media links, contact pages, privacy policy, FAQs, archive index links\n\n"
-        "Return JSON with 'approved_indices' containing up to 4 integer indices (or [] if none).\n\n"
-        "Candidate Links:\n" + "\n".join(listing_lines)
-    )
-
-    schema = {
-        "type": "OBJECT",
-        "properties": {
-            "approved_indices": {
-                "type": "ARRAY",
-                "items": {"type": "INTEGER"},
-            }
-        },
-        "required": ["approved_indices"],
-    }
-
-    try:
-        resp = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=schema,
-                thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.MINIMAL),
-            ),
-        )
-        parsed = json.loads((resp.text or "{}").strip())
-        indices = parsed.get("approved_indices", [])
-        approved = []
-        for i in indices:
-            if isinstance(i, int) and 0 <= i < len(candidates):
-                approved.append(candidates[i])
-        return approved[:4]
-    except Exception as e:
-        GEMINI_ERRORS.append(f"FilterError ({source_name}): {type(e).__name__}: {str(e)[:140]}")
-        return candidates[:3]
-
-
-def extract_article_details(url, title="", source_name="", fallback_desc="", fallback_image=""):
+def extract_page_content(url, html_raw=None, soup=None, title="", source_name="", fallback_desc="", fallback_image=""):
+    """Extracts text and image from a single URL without following child links."""
     vid = extract_youtube_id(url)
     if vid:
         yt_thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
@@ -305,27 +262,109 @@ def extract_article_details(url, title="", source_name="", fallback_desc="", fal
     if url.lower().endswith(".pdf"):
         return (
             f"Official public notice/document ({title}) from {source_name}. "
-            f"{summarize_text_short(fallback_desc, max_len=450)}"
+            f"{summarize_text_short(fallback_desc, max_len=500)}"
         ).strip(), fallback_image
 
     try:
-        html_raw = fetch_url(url)
-        soup = BeautifulSoup(html_raw, "html.parser")
-        image_url = pick_best_image(soup, url) or fallback_image
+        if html_raw is None:
+            html_raw = fetch_url(url)
+        if soup is None:
+            soup = BeautifulSoup(html_raw, "html.parser")
 
-        extracted = trafilatura.extract(html_raw, include_comments=False, include_tables=False) or ""
-        paragraphs = [p.strip() for p in extracted.splitlines() if len(p.strip()) > 30]
+        image_url = pick_best_image(soup, url) or fallback_image
+        extracted = trafilatura.extract(html_raw, include_comments=False, include_tables=True) or ""
+        paragraphs = [p.strip() for p in extracted.splitlines() if len(p.strip()) > 20]
         joined = "\n\n".join(paragraphs)
+
+        if not joined:
+            body_copy = BeautifulSoup(str(soup), "html.parser")
+            for tag in body_copy(["nav", "header", "footer", "aside", "script", "style", "noscript"]):
+                tag.decompose()
+            joined = summarize_text_short(body_copy.get_text(" ", strip=True), max_len=MAX_CHARS)
+
         if not joined:
             joined = fallback_desc or title
         elif len(joined) > MAX_CHARS:
             joined = joined[:MAX_CHARS].rsplit(" ", 1)[0].strip() + "..."
+
         return joined, image_url
     except Exception:
         return fallback_desc or title, fallback_image
 
 
+def discover_content_links(soup, home_url, max_links=MAX_FOLLOWED_LINKS_PER_HOME):
+    """Collects non-navigation links present inside the home page's content area (no AI filtering)."""
+    if not soup:
+        return []
+
+    home_norm = normalize_url(home_url)
+    home_host = urlparse(home_url).netloc.lower()
+    home_base = base_domain(home_host)
+
+    container = (
+        soup.find("main")
+        or soup.find("article")
+        or soup.find(
+            "div",
+            class_=re.compile(r"(entry-content|post-content|news|announcements|content|structItem|archive|table)", re.I),
+        )
+        or soup
+    )
+
+    skip_schemes = ("#", "javascript:", "mailto:", "tel:")
+    skip_words = ("login", "register", "signup", "privacy", "terms", "contact", "about", "faq")
+
+    discovered = []
+    seen = {home_norm}
+
+    for a in container.find_all("a", href=True):
+        href = a["href"].strip()
+        if not href or href.lower().startswith(skip_schemes):
+            continue
+
+        link_text = " ".join(a.get_text(" ", strip=True).split()).strip()
+        if len(link_text) < 6:
+            continue
+
+        full_url = urljoin(home_url, href)
+        norm_link = normalize_url(full_url)
+        if norm_link in seen:
+            continue
+
+        parsed = urlparse(full_url)
+        if parsed.scheme.lower() not in ("http", "https"):
+            continue
+
+        lower_path = parsed.path.lower()
+        if any(w in lower_path for w in skip_words):
+            continue
+
+        target_host = parsed.netloc.lower()
+        if base_domain(target_host) != home_base and not lower_path.endswith(".pdf"):
+            continue
+
+        seen.add(norm_link)
+        parent = a.find_parent(["article", "li", "div", "tr"])
+        parent_text = " ".join(parent.get_text(" ", strip=True).split()) if parent else ""
+        context = parent_text.replace(link_text, "", 1).strip(" :-|")
+        local_img = pick_best_image(parent, home_url) if parent else ""
+
+        discovered.append({
+            "raw_title": link_text,
+            "link": norm_link,
+            "full_url": full_url,
+            "context": context,
+            "local_img": local_img,
+        })
+
+        if len(discovered) >= max_links:
+            break
+
+    return discovered
+
+
 def replan_with_gemini(raw_title, raw_content, source_name, category):
+    """Uses Gemini strictly to replan and rewrite post content (never for link filtering)."""
     global GEMINI_REWRITTEN_COUNT
     client = get_gemini_client()
     fallback_heading = f"{category} Update: {raw_title}"
@@ -404,163 +443,69 @@ def score_priority(heading, body, category):
     return score, matched_tags[:4]
 
 
-def parse_rss(xml_text, source_name, category, source_url):
-    cleaned = xml_text.lstrip("\ufeff \r\n\t")
-    if not cleaned.startswith("<"):
-        raise ValueError("Feed did not return XML")
+def process_main_home_link(home_cfg):
+    """Treats home_cfg['url'] as the main home link, extracts its content, and follows links inside it."""
+    home_url = home_cfg["url"]
+    source_name = home_cfg["name"]
+    category = home_cfg["category"]
+    home_norm = normalize_url(home_url)
 
-    root = ET.fromstring(cleaned)
-    ns = {
-        "atom": "http://www.w3.org/2005/Atom",
-        "media": "http://search.yahoo.com/mrss/",
-    }
-    entries = root.findall(".//item") or root.findall(".//atom:entry", ns)
-    items = []
+    html_raw = fetch_url(home_url)
+    soup = BeautifulSoup(html_raw, "html.parser")
 
-    for idx, entry in enumerate(entries[:8]):
-        title_el = entry.find("title") if entry.find("title") is not None else entry.find("atom:title", ns)
-        raw_title = " ".join((title_el.text or "").split()).strip() if title_el is not None else ""
+    home_title = source_name
+    if soup.title and soup.title.string:
+        cleaned_title = " ".join(soup.title.string.split()).strip()
+        if cleaned_title:
+            home_title = cleaned_title
 
-        link = ""
-        link_el = entry.find("link")
-        if link_el is not None and (link_el.text or "").strip():
-            link = link_el.text.strip()
-        else:
-            atom_link = entry.find("atom:link[@href]", ns)
-            if atom_link is not None:
-                link = atom_link.attrib.get("href", "").strip()
-
-        norm_link = normalize_url(link) if link else ""
-        if not norm_link or norm_link == normalize_url(source_url) or len(raw_title) < 15:
-            continue
-
-        date_raw = ""
-        for tag in ("pubDate", "published", "updated"):
-            el = entry.find(tag) if entry.find(tag) is not None else entry.find(f"atom:{tag}", ns)
-            if el is not None and (el.text or "").strip():
-                date_raw = el.text.strip()
-                break
-
-        dt = parse_date(date_raw)
-
-        desc_el = (
-            entry.find("description")
-            if entry.find("description") is not None
-            else entry.find("media:group/media:description", ns)
-        )
-        fallback_desc = (
-            BeautifulSoup(desc_el.text, "html.parser").get_text(" ", strip=True)
-            if (desc_el is not None and desc_el.text)
-            else ""
-        )
-
-        media_thumb = entry.find("media:thumbnail", ns)
-        thumb_url = media_thumb.attrib.get("url", "").strip() if media_thumb is not None else ""
-
-        raw_content, image_url = extract_article_details(
-            link, title=raw_title, source_name=source_name, fallback_desc=fallback_desc, fallback_image=thumb_url
-        )
-        items.append({
-            "raw_title": raw_title,
-            "raw_content": raw_content,
-            "link": norm_link,
-            "image": image_url,
-            "source": source_name,
-            "category": category,
-            "published_at": dt.isoformat() if dt else None,
-            "dated": dt is not None,
-            "order_index": idx,
-        })
-
-        if len(items) >= 5:
-            break
-
-    return items
-
-
-def parse_html(html_text, base_url, source_name, category):
-    soup = BeautifulSoup(html_text, "html.parser")
-
-    for tag in soup(["nav", "header", "footer", "aside", "script", "style"]):
-        tag.decompose()
-
-    container = (
-        soup.find("main")
-        or soup.find("article")
-        or soup.find("div", class_=re.compile(r"(entry-content|post-content|news|announcements|content|structItem)", re.I))
-        or soup
+    home_dt = parse_date(soup.get_text(" ", strip=True))
+    home_content, home_image = extract_page_content(
+        home_url,
+        html_raw=html_raw,
+        soup=soup,
+        title=home_title,
+        source_name=source_name,
     )
 
-    norm_root = normalize_url(base_url)
-    root_host = urlparse(base_url).netloc.lower().replace("www.", "")
+    items = [{
+        "raw_title": home_title,
+        "raw_content": home_content,
+        "link": home_norm,
+        "home_link": home_norm,
+        "image": home_image,
+        "source": source_name,
+        "category": category,
+        "published_at": home_dt.isoformat() if home_dt else None,
+        "dated": home_dt is not None,
+        "order_index": 0,
+    }]
 
-    candidates = []
-    seen = set()
-
-    for a in container.find_all("a", href=True):
-        raw_title = " ".join(a.get_text().split()).strip()
-        href = a["href"].strip()
-        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
-            continue
-        if len(raw_title) < 16:
-            continue
-
-        full_url = urljoin(base_url, href)
-        norm_link = normalize_url(full_url)
-        if norm_link == norm_root or norm_link in seen:
-            continue
-
-        parsed_full = urlparse(full_url)
-        full_host = parsed_full.netloc.lower().replace("www.", "")
-        if full_host != root_host and not full_url.lower().endswith(".pdf"):
-            continue
-
-        path_segments = [seg for seg in parsed_full.path.strip("/").split("/") if seg]
-        if not path_segments:
-            continue
-
-        seen.add(norm_link)
-        parent = a.find_parent(["article", "li", "div", "tr"])
-        parent_text = " ".join(parent.get_text(" ", strip=True).split()) if parent else ""
-        context = parent_text.replace(raw_title, "", 1).strip(" :-|")
-        local_img = pick_best_image(parent, base_url) if parent else ""
-
-        candidates.append({
-            "raw_title": raw_title,
-            "link": norm_link,
-            "full_url": full_url,
-            "context": context,
-            "local_img": local_img,
-        })
-
-        if len(candidates) >= 25:
-            break
-
-    approved_candidates = filter_public_announcements_with_ai(candidates, source_name, category)
-
-    results = []
-    for idx, cand in enumerate(approved_candidates):
-        dt = parse_date(f"{cand['raw_title']} {cand['context']}")
-        raw_content, image_url = extract_article_details(
-            cand["full_url"],
-            title=cand["raw_title"],
+    followed_links = discover_content_links(soup, home_url, max_links=MAX_FOLLOWED_LINKS_PER_HOME)
+    for idx, child in enumerate(followed_links, start=1):
+        child_content, child_image = extract_page_content(
+            child["full_url"],
+            title=child["raw_title"],
             source_name=source_name,
-            fallback_desc=cand["context"],
-            fallback_image=cand["local_img"],
+            fallback_desc=child["context"] or home_content,
+            fallback_image=child["local_img"] or home_image,
         )
-        results.append({
-            "raw_title": cand["raw_title"],
-            "raw_content": raw_content,
-            "link": cand["link"],
-            "image": image_url,
+        child_dt = parse_date(f"{child['raw_title']} {child['context']} {child_content}") or home_dt
+
+        items.append({
+            "raw_title": child["raw_title"],
+            "raw_content": child_content,
+            "link": child["link"],
+            "home_link": home_norm,
+            "image": child_image,
             "source": source_name,
             "category": category,
-            "published_at": dt.isoformat() if dt else None,
-            "dated": dt is not None,
+            "published_at": child_dt.isoformat() if child_dt else None,
+            "dated": child_dt is not None,
             "order_index": idx,
         })
 
-    return results
+    return items
 
 
 def main():
@@ -575,31 +520,19 @@ def main():
     collected_raw = []
     sources_out = []
 
-    for src in SOURCES:
+    for home_cfg in MAIN_HOME_LINKS:
         entry = {
-            "id": src["id"],
-            "name": src["name"],
-            "category": src["category"],
+            "id": home_cfg["id"],
+            "name": home_cfg["name"],
+            "home_url": home_cfg["url"],
+            "category": home_cfg["category"],
             "error": None,
         }
-        src_items = []
-        src_errors = []
-
-        for page_url in src.get("urls", []):
-            try:
-                raw = fetch_url(page_url)
-                if src["type"] == "rss":
-                    items = parse_rss(raw, src["name"], src["category"], page_url)
-                else:
-                    items = parse_html(raw, page_url, src["name"], src["category"])
-                src_items.extend(items)
-            except Exception as e:
-                src_errors.append(f"{page_url}: {e}")
-
-        if src_errors and not src_items:
-            entry["error"] = " | ".join(src_errors)
-
-        collected_raw.extend(src_items)
+        try:
+            items = process_main_home_link(home_cfg)
+            collected_raw.extend(items)
+        except Exception as e:
+            entry["error"] = f"{home_cfg['url']}: {e}"
         sources_out.append(entry)
 
     final_posts = []
@@ -619,6 +552,7 @@ def main():
             "heading": heading,
             "body": body,
             "link": item["link"],
+            "home_link": item.get("home_link", item["link"]),
             "image": item["image"] or "",
             "source": item["source"],
             "category": item["category"],
@@ -650,7 +584,7 @@ def main():
         "gemini_enabled": bool(get_gemini_client()),
         "gemini_rewritten_count": GEMINI_REWRITTEN_COUNT,
         "gemini_errors": GEMINI_ERRORS[:10],
-        "new_updates": final_posts[:35],
+        "new_updates": final_posts[:45],
         "sources": sources_out,
     }
 
