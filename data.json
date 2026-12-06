@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-06T06:24:59.658276+00:00",
+  "updated_at": "2026-12-06T10:19:45.419297+00:00",
   "model": "gemini-3.5-flash-lite",
-  "newly_detected_count": 14,
+  "newly_detected_count": 0,
   "gemini_enabled": true,
   "gemini_rewritten_count": 16,
   "gemini_errors": [
-    "RewriteError: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+    "RewriteError: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again ",
     "RewriteError: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on"
   ],
   "new_updates": [
     {
-      "heading": "Matokeo ya Darasa la Saba 2026 Yametangazwa Rasmi na NECTA",
-      "body": "Baraza la Mitihani la Tanzania (NECTA) limetangaza rasmi matokeo ya mtihani wa kumaliza elimu ya msingi kwa mwaka 2026. Wazazi, walezi, na watahiniwa sasa wanaweza kuangalia matokeo yao ili kujua hatua zinazofuata katika safari yao ya elimu.",
+      "heading": "Matokeo ya Darasa la Saba Mwaka 2026 Yametangazwa Rasmi na NECTA",
+      "body": "Baraza la Mitihani la Tanzania (NECTA) limetangaza rasmi matokeo ya mtihani wa kumaliza elimu ya msingi (PSLE) kwa mwaka 2026. Wazazi, walezi, na watahiniwa sasa wanaweza kupata matokeo hayo kupitia njia zilizowekwa rasmi na baraza hilo.",
       "link": "https://www.necta.go.tz/news/blog-single.html",
       "home_link": "https://www.necta.go.tz/news/all",
       "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
@@ -19,10 +19,10 @@
       "category": "Education",
       "published_at": "2026-11-03T10:27:00+00:00",
       "dated": true,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 2,
-      "priority_score": 44,
+      "priority_score": 54,
       "is_priority": true,
       "tags": [
         "matokeo",
@@ -32,8 +32,8 @@
       ]
     },
     {
-      "heading": "Latest Career Opportunities and Job Openings from the Public Service Recruitment Secretariat",
-      "body": "The Public Service Recruitment Secretariat (PO-PSRS) has released new updates regarding employment opportunities and career vacancies. Job seekers are advised to monitor official portal announcements closely for application procedures, requirements, and deadlines.",
+      "heading": "Taarifa Mpya kutoka Sekretarieti ya Ajira katika Utumishi wa Umma",
+      "body": "Toleo hili linatoa muhtasari wa hivi karibuni kuhusu nafasi za kazi na fursa za ajira kupitia mfumo wa Sekretarieti ya Ajira katika Utumishi wa Umma (PSRS). Waombaji wote wanashauriwa kufuatilia taarifa rasmi zinazotolewa ili kupata maelezo zaidi kuhusu taratibu za maombi na sifa zinazohitajika.",
       "link": "https://www.ajira.go.tz/archive?type=vacancies",
       "home_link": "https://www.ajira.go.tz/archive?type=vacancies",
       "image": "",
@@ -41,46 +41,8 @@
       "category": "Jobs & Career",
       "published_at": null,
       "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
-      "order_index": 0,
-      "priority_score": 4,
-      "is_priority": false,
-      "tags": []
-    },
-    {
-      "heading": "Taarifa Muhusika Kuhusu Usaili na Nafasi za Kazi Kupitia Sekretarieti ya Ajira",
-      "body": "Sekretarieti ya Ajira katika Utumishi wa Umma (PSRS) inaendelea kuratibu na kutangaza nafasi mbalimbali za kazi pamoja na michakato ya usaili kwa ajili ya waombaji wa kazi nchini. Wananchi na wadau wote wanashauriwa kufuatilia taarifa rasmi zinazotolewa na taasisi hii ili kupata miongozo sahihi na ratiba za usaili zinazohusika na ajira serikalini.",
-      "link": "https://www.ajira.go.tz/archive?type=interviews",
-      "home_link": "https://www.ajira.go.tz/archive?type=interviews",
-      "image": "",
-      "source": "PSRS (Ajira) - Interviews",
-      "category": "Jobs & Career",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
-      "order_index": 0,
-      "priority_score": 34,
-      "is_priority": true,
-      "tags": [
-        "nafasi",
-        "ajira",
-        "usaili"
-      ]
-    },
-    {
-      "heading": "Taarifa Muhimu Kuhusu Ajira na Nafasi za Kazi Kupitia Sekretarieti ya Ajira",
-      "body": "Sekretarieti ya Ajira katika Utumishi wa Umma (PO-PSRS) inasimamia na kuratibu masuala ya ajira na upangaji wa kazi kwa ajili ya taasisi mbalimbali za umma. Wananchi na wadau wote wanaofuatilia fursa za ajira wanashauriwa kuendelea kufuatilia taarifa rasmi zinazotolewa na mfumo huu ili kupata ufafanuzi na maelekezo zaidi kuhusu nafasi za kazi na upangaji.",
-      "link": "https://www.ajira.go.tz/archive?type=placements",
-      "home_link": "https://www.ajira.go.tz/archive?type=placements",
-      "image": "",
-      "source": "PSRS (Ajira) - Placements",
-      "category": "Jobs & Career",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 0,
       "priority_score": 24,
       "is_priority": true,
@@ -90,8 +52,50 @@
       ]
     },
     {
-      "heading": "Hatua Mpya ya Utoaji Mikopo ya Elimu ya Juu",
-      "body": "Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) imetoa taarifa mbalimbali zinazohusu mafanikio na utoaji wa mikopo kwa wanafunzi wa elimu ya juu. Kupitia taarifa hizo, makundi mbalimbali ya wanafunzi yakiwemo yale yaliyowasilisha rufaa yameanza kunufaika na mikopo na ruzuku zilizotengwa kwa ajili ya mwaka wa masomo.",
+      "heading": "Taarifa Muhusika Kuhusu Usaili na Nafasi za Kazi Kupitia PO-PSRS",
+      "body": "Ofisi ya Rais, Sekretarieti ya Ajira katika Utumishi wa Public (PO-PSRS) imekuwa ikitoa taarifa mbalimbali zinazohusu usaili na nafasi za kazi kwa wananchi wanaotafuta ajira serikalini. Waombaji wote wanashauriwa kuendelea kufuatilia tovuti rasmi na taarifa zinazotolewa ili kupata miongozo sahihi kuhusu ratiba za usaili na hatua zinazofuata katika mchakato wa ajira.",
+      "link": "https://www.ajira.go.tz/archive?type=interviews",
+      "home_link": "https://www.ajira.go.tz/archive?type=interviews",
+      "image": "",
+      "source": "PSRS (Ajira) - Interviews",
+      "category": "Jobs & Career",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 0,
+      "priority_score": 44,
+      "is_priority": true,
+      "tags": [
+        "nafasi",
+        "ajira",
+        "usaili",
+        "rais"
+      ]
+    },
+    {
+      "heading": "Taarifa Muhimu Kuhusu Ajira na Kazi Kutoka Sekretarieti ya Ajira Katika Utumishi wa Umma",
+      "body": "Sekretarieti ya Ajira katika Utumishi wa Umma (PSRS) imetoa taarifa rasmi inayohusu masuala ya nafasi za kazi na upangaji wa vituo vya kazi kwa waombaji mbalimbali. Wananchi na wadau wote wanaofuatilia fursa za ajira kupitia mfumo huu wanashauriwa kuendelea kufuatilia taarifa na miongozo inayotolewa mara kwa mara ili kupata update sahihi kuhusu hatua za ajira.",
+      "link": "https://www.ajira.go.tz/archive?type=placements",
+      "home_link": "https://www.ajira.go.tz/archive?type=placements",
+      "image": "",
+      "source": "PSRS (Ajira) - Placements",
+      "category": "Jobs & Career",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 0,
+      "priority_score": 24,
+      "is_priority": true,
+      "tags": [
+        "nafasi",
+        "ajira"
+      ]
+    },
+    {
+      "heading": "HESLB Yatoa Mikopo ya Shilingi Bilioni 148 kwa Wanafunzi Zaidi ya Elimu ya Juu",
+      "body": "Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) imetoa taarifa kuhusu upangaji wa mikopo ambapo jumla ya wanafunzi 46,435 wamepangiwa mikopo yenye thamani ya TZS 148.03 bilioni, ikiwemo wale waliowasilisha rufaa zao. Hatua hii inalenga kuwasaidia vijana wengi zaidi kumudu gharama za elimu ya juu hapa nchini kulingana na mipango ya bodi hiyo.",
       "link": "https://www.heslb.go.tz/news",
       "home_link": "https://www.heslb.go.tz/news",
       "image": "https://www.heslb.go.tz/images/static_files/coatofarms.png",
@@ -99,8 +103,8 @@
       "category": "Education",
       "published_at": null,
       "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 0,
       "priority_score": 14,
       "is_priority": true,
@@ -110,7 +114,7 @@
     },
     {
       "heading": "Matokeo ya Darasa la Saba 2026 Yametangazwa Rasmi na NECTA",
-      "body": "Baraza la Mitihani la Tanzania (NECTA) limetangaza rasmi matokeo ya mtihani wa kumaliza elimu ya msingi kwa mwaka 2026. Wazazi, wanafunzi, na walezi sasa wanaweza kupata matokeo hayo ili kujua maendeleo ya kitaaluma ya watahiniwa na kujiandaa kwa hatua inayofuata ya elimu ya sekondari.",
+      "body": "Baraza la Mitihani la Tanzania (NECTA) limetangaza rasmi matokeo ya mtihani wa kumaliza elimu ya msingi kwa mwaka 2026 (PSLE). Wazazi, walezi na wanafunzi sasa wanaweza kupata matokeo haya kupitia njia zilizowekwa rasmi na baraza hilo ili kujua matokeo ya wahitimu.",
       "link": "https://www.necta.go.tz/news/all",
       "home_link": "https://www.necta.go.tz/news/all",
       "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
@@ -118,10 +122,10 @@
       "category": "Education",
       "published_at": null,
       "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 0,
-      "priority_score": 44,
+      "priority_score": 54,
       "is_priority": true,
       "tags": [
         "matokeo",
@@ -131,8 +135,8 @@
       ]
     },
     {
-      "heading": "Mwongozo wa Huduma za Kujihudumia kwa Watumishi na Taarifa Muhimu za Tume ya Vyuo Vikuu",
-      "body": "Tanzania Commission for Universities (TCU) inatoa huduma mbalimbali kwa umma ikiwemo Mfumo wa Huduma za Kujihudumia kwa Watumishi (Employee Self Service). Tovuti ya TCU inatoa taarifa na rasilimali muhimu zinazohusu usajili wa vyuo vikuu, programu za masomo, udahili wa wanafunzi wa shahada za kwanza na uzamili, na utambuzi wa sifa za elimu ya juu kutoka nje ya nchi. Aidha, wadau wanaweza kupata mwongozo kuhusu uanzishwaji wa vyuo, miundo ya ripoti za kifedha, na taratibu za kuomba vibali vya masomo nje ya nchi.",
+      "heading": "Mwongozo wa Huduma na Taarifa Muhimu kutoka Tume ya Vikuu Tanzania (TCU)",
+      "body": "Tume ya Vikuu Tanzania (TCU) imetoa taarifa na rasilimali mbalimbali kwa ajili ya umma na wadau wa elimu ya juu. Tovuti yao inajumuisha huduma za Mfumo wa Kujihudumia kwa Wafanyakazi (Employee Self Service), muundo wa shirika, pamoja na miongozo ya udhibiti wa ubora na uanzishwaji wa vyuo vikuu. Aidha, tovuti hiyo inatoa taarifa muhimu kuhusu udahili wa wanafunzi wa shahada za kwanza na uzamili, vibali vya masomo nje ya nchi, na utambuzi wa sifa za elimu ya juu za kimataifa.",
       "link": "https://tcu.go.tz/news-centre/public-notices",
       "home_link": "https://tcu.go.tz/news-centre/public-notices",
       "image": "",
@@ -140,8 +144,8 @@
       "category": "Education",
       "published_at": null,
       "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 0,
       "priority_score": 24,
       "is_priority": true,
@@ -151,146 +155,8 @@
       ]
     },
     {
-      "heading": "Orodha Rasmi ya Vyuo Vikuu na Wakala wa Udahili wa Nje ya Nchi Tanzania",
-      "body": "Tume ya Vyuo Vikuu Tanzania (TCU) imetoa taarifa rasmi kwa umma inayohusu taasisi za elimu ya juu na wakala wanaojihusisha na udahili wa wanafunzi kutoka nje ya nchi wanaofanya shughuli zao nchini. Taarifa hii inalenga kutoa mwongozo na kuweka wazi taratibu zinazopaswa kufuatwa na wadau wote katika sekta ya elimu ya juu ili kuhakikisha ubora na uhalali wa programu zinazotolewa.",
-      "link": "https://tcu.go.tz/sites/default/files/public_notices/2026-11/PUBLIC%20NOTICE%20-%20NOVEMBER%2016%2C%202026.pdf",
-      "home_link": "https://tcu.go.tz/news-centre/public-notices",
-      "image": "",
-      "source": "TCU",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
-      "order_index": 1,
-      "priority_score": 24,
-      "is_priority": true,
-      "tags": [
-        "udahili",
-        "tcu"
-      ]
-    },
-    {
-      "heading": "HESLB Yathibitisha Utoaji wa Mikopo na Ruzuku kwa Maelfu ya Wanafunzi wa Elimu ya Juu",
-      "body": "Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) imetoa taarifa mbalimbali zinazohusu mafanikio na utekelezaji wa majukumu yake katika kusaidia elimu ya juu nchini. Taarifa hizo zinahusisha upangaji wa mikopo na ruzuku kwa makundi mbalimbali ya wanafunzi, ikiwemo awamu ya pili iliyohusisha wanafunzi 90,235 waliopangiwa kiasi cha TZS 284.73 bilioni, pamoja na jumla ya wanafunzi 165,775 waliopangiwa mikopo yenye thamani ya TZS 535.7 bilioni. Aidha, HESLB imetenga jumla ya TZS 1.06 trilioni kwa ajili ya kufadhili wanafunzi, huku ikishirikiana na wadau mbalimbali kama Benki Kuu ya Tanzania (BoT) na kuwafikia wanafunzi kutoka maeneo maalumu kama Hifadhi ya Ngorongoro.",
-      "link": "https://www.heslb.go.tz/news/category/general%20news",
-      "home_link": "https://www.heslb.go.tz/news",
-      "image": "https://www.heslb.go.tz/images/static_files/coatofarms.png",
-      "source": "HESLB",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
-      "order_index": 2,
-      "priority_score": 14,
-      "is_priority": true,
-      "tags": [
-        "heslb"
-      ]
-    },
-    {
-      "heading": "Education Update: First-year Student Transfer from one Institution to another for the 2026/2027 Academic Year",
-      "body": "Official public notice/document (First-year Student Transfer from one Institution to another for the 2026/2027 Academic Year) from TCU. Employee Self Service The United Republic of Tanzania Tanzania Commission for Universities Universities for Prosperity Toggle main menu visibility Organisational Structure Almanac for Commission Meetings Executive Management Team Client Service Charter Corporate Social Responsibility Accreditation of...",
-      "link": "https://tcu.go.tz/sites/default/files/public_notices/2026-10/FIRST-YEAR%20STUDENT%20TRANSFER%20FROM%20ONE%20HIGHER%20EDUCATION%20%20INSTITUTION%20TO%20ANOTHER%20FOR%20THE%202026-2027%20ACADEMIC%20YEAR.pdf",
-      "home_link": "https://tcu.go.tz/news-centre/public-notices",
-      "image": "",
-      "source": "TCU",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
-      "order_index": 2,
-      "priority_score": 14,
-      "is_priority": true,
-      "tags": [
-        "tcu"
-      ]
-    },
-    {
-      "heading": "Taarifa Kuhusu Hadithi za Mafanikio za HESLB",
-      "body": "Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) inatoa huduma kupitia Tovuti ya Malipo ya Waajiri kwa ajili ya uwekezaji katika maisha ya baadaye. Kwa sasa, hakuna hadithi za mafanikio zilizowekwa kwenye mtandao, na wananchi wanakaribishwa kurudi tena baadaye ili kusoma taarifa mpya zitakapopatikana.",
-      "link": "https://www.heslb.go.tz/news/category/successful%20stories",
-      "home_link": "https://www.heslb.go.tz/news",
-      "image": "https://www.heslb.go.tz/images/static_files/coatofarms.png",
-      "source": "HESLB",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
-      "order_index": 3,
-      "priority_score": 14,
-      "is_priority": true,
-      "tags": [
-        "heslb"
-      ]
-    },
-    {
-      "heading": "Taarifa Muhimu ya Udahili Awamu ya Tatu kutoka Tume ya Vyuo Vikuu",
-      "body": "Tume ya Vyuo Vikuu (TCU) imetoa orodha rasmi inayowahusu waombaji waliokutwa wamedahiliwa katika vyuo zaidi ya kimoja au programu zaidi ya moja katika awamu ya tatu ya udahili, pamoja na wale ambao hawakuthibitisha nafasi zao katika awamu zilizopita kwa mwaka wa masomo 2026/2027. Waombaji wote wanashauriwa kupitia taarifa hii ili kuchukua hatua zinazohitajika kulingana na miongozo iliyotolewa na Tume.",
-      "link": "https://tcu.go.tz/sites/default/files/public_notices/2026-10/Orodha%20ya%20Waombaji%20waliodahiliwa%20zaidi%20ya%20Chuo%20Kimoja%20au%20Programu%20zaidi%20ya%20moja-Round%203-2026-2027.pdf",
-      "home_link": "https://tcu.go.tz/news-centre/public-notices",
-      "image": "",
-      "source": "TCU",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
-      "order_index": 3,
-      "priority_score": 34,
-      "is_priority": true,
-      "tags": [
-        "udahili",
-        "tcu",
-        "nafasi"
-      ]
-    },
-    {
-      "heading": "HESLB Yatangaza Orodha Mpya ya Wanufaika wa Mikopo na Ruzuku ya TZS Bilioni 148",
-      "body": "Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) imetoa orodha ya wanafunzi 46,435 waliopangiwa mikopo na ruzuku yenye thamani ya TZS 148.03 bilioni kwa mwaka wa masomo 2026/2027. Katika mgawo huo uliotangazwa na Mkurugenzi Mtendaji wa HESLB, Dkt. Bill Kiwia, wanufaika hao wanajumuisha wanafunzi 15,374 wa mwaka wa kwanza waliopata mikopo ya TZS 48.24 bilioni, wanafunzi 25,371 wa mwaka wa pili na kuendelea waliopangiwa TZS 80.64 bilioni, pamoja na wanafunzi 5,422 wa mwaka wa pili na kuendelea waliopangiwa mikopo kwa mara ya kwanza yenye thamani ya TZS 17.67 bilioni. Aidha, orodha hiyo inajumuisha wanafunzi 1,807 wa mwaka wa kwanza ambao wamefanikiwa kupangiwa mikopo baada ya kukata rufaa. Sambamba na mikopo hiyo, HESLB imetoa ruzuku ya Samia Scholarship kwa wanafunzi wapya 37 wenye thamani ya TZS 188.12 milioni na wanafunzi 231 wanaoendelea wenye thamani ya TZS 1.29 bilioni.",
-      "link": "https://www.heslb.go.tz/news/80",
-      "home_link": "https://www.heslb.go.tz/news",
-      "image": "https://www.heslb.go.tz/images/static_files/coatofarms.png",
-      "source": "HESLB",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
-      "order_index": 4,
-      "priority_score": 24,
-      "is_priority": true,
-      "tags": [
-        "heslb",
-        "kupangiwa"
-      ]
-    },
-    {
-      "heading": "Education Update: Kukamilika kwa Awamu ya Tatu ya Udahili wa Shahada ya Kwanza kwa Mwaka wa Masomo 2026/2027",
-      "body": "Official public notice/document (Kukamilika kwa Awamu ya Tatu ya Udahili wa Shahada ya Kwanza kwa Mwaka wa Masomo 2026/2027) from TCU. Employee Self Service The United Republic of Tanzania Tanzania Commission for Universities Universities for Prosperity Toggle main menu visibility Organisational Structure Almanac for Commission Meetings Executive Management Team Client Service Charter Corporate Social Responsibility Accreditation of Universities...",
-      "link": "https://tcu.go.tz/sites/default/files/public_notices/2026-10/KUKAMILIKA%20KWA%20AWAMU%20YA%20TATU%20YA%20UDAHILI%20WA%20SHAHADA%20YA%20KWANZA%20KWA%20MWAKA%20WA%20MASOMO%202026%20-%202027.pdf",
-      "home_link": "https://tcu.go.tz/news-centre/public-notices",
-      "image": "",
-      "source": "TCU",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-06T06:24:59.658276+00:00",
-      "order_index": 4,
-      "priority_score": 24,
-      "is_priority": true,
-      "tags": [
-        "udahili",
-        "tcu"
-      ]
-    },
-    {
-      "heading": "Hitimisho la Mashindano ya SHIMMUTA 2026 na Mafanikio ya HESLB Mkoani Morogoro",
-      "body": "Naibu Waziri wa Nchi, Ofisi ya Rais, Mipango na Uwekezaji, Mhe. Dkt. Pius Stephen Chaya, amefunga rasmi mashindano ya SHIMMUTA 2026 katika Uwanja wa Jamhuri mkoani Morogoro, yaliyoshirikisha taasisi 96 nchini. Mashindano haya yalianza Novemba 6, 2026 na kuhitimishwa Novemba 21, 2026, yakiwa na kaulimbiu inayolenga kuimarisha mshikamano kupitia michezo na kujiandaa na AFCON 2027.\n\nKatika mashindano hayo, Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) iliibuka na mafanikio mazuri kwa kushika nafasi ya pili katika mpira wa kikapu kwa wanawake na nafasi ya tatu katika riadha ya kukimbia kwa magunia, mafanikio yaliyotokana na nidhamu na ushirikiano wa timu hiyo.",
+      "heading": "HESLB Yafanya Vizuri na Kung'ara Kwenye Mashindano ya SHIMMUTA 2026",
+      "body": "Naibu Waziri wa Nchi, Ofisi ya Rais, Mipango na Uwekezaji, Mhe. Dkt. Pius Stephen Chaya, amefunga rasmi mashindano ya SHIMMUTA 2026 katika Uwanja wa Jamhuri mkoani Morogoro tarehe 21 Novemba 2026, yaliyoshirikisha taasisi 96 nchini. Katika mashindano haya yaliyoanza Novemba 6, 2026 chini ya kaulimbiu ya kuimarisha mshikamano kuelekea AFCON 2027, Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) iliibuka na mafanikio makubwa kwa kushika nafasi ya pili katika mpira wa kikapu kwa wanawake na nafasi ya tatu katika riadha ya kukimbia kwa magunia.",
       "link": "https://www.heslb.go.tz/news/81",
       "home_link": "https://www.heslb.go.tz/news",
       "image": "https://www.heslb.go.tz/images/static_files/coatofarms.png",
@@ -311,8 +177,8 @@
       ]
     },
     {
-      "heading": "Taarifa Muhimu Kuhusu Matokeo ya Darasa la Saba 2026",
-      "body": "Baraza la Mitihani la Tanzania (NECTA) limetangaza rasmi matokeo ya mtihani wa kumaliza elimu ya msingi kwa mwaka 2026. Matokeo haya yanahusu mikoa yote nchini, ikiwemo Arusha, Dar es Salaam, Dodoma, na mingine mingi kuanzia Iringa hadi Songwe.",
+      "heading": "Kutolewa kwa Matokeo ya Darasa la Saba 2026",
+      "body": "Baraza la Mitihani la Tanzania limetangaza rasmi matokeo ya mtihani wa kumaliza elimu ya msingi kwa mwaka 2026. Matokeo haya yanahusu mikoa mbalimbali nchini kote, ikiwemo Arusha, Dar es Salaam, Dodoma, na mingine mingi kuanzia Iringa hadi Songwe. Wadau wa elimu na wazazi sasa wanaweza kuangalia matokeo hayo kupitia njia zilizowekwa rasmi na mamlaka husika.",
       "link": "https://matokeo.necta.go.tz/results/2026/psle/psle.htm",
       "home_link": "https://www.necta.go.tz/news/all",
       "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
@@ -323,18 +189,94 @@
       "is_new": false,
       "detected_at": null,
       "order_index": 1,
-      "priority_score": 44,
+      "priority_score": 34,
       "is_priority": true,
       "tags": [
         "matokeo",
         "mtihani",
-        "mitihani",
-        "necta"
+        "mitihani"
+      ]
+    },
+    {
+      "heading": "Education Update: University Institutions and Overseas Student Recruitment Agencies operating in Tanzania",
+      "body": "Official public notice/document (University Institutions and Overseas Student Recruitment Agencies operating in Tanzania) from TCU. Employee Self Service The United Republic of Tanzania Tanzania Commission for Universities Universities for Prosperity Toggle main menu visibility Organisational Structure Almanac for Commission Meetings Executive Management Team Client Service Charter Corporate Social Responsibility Accreditation of Universities...",
+      "link": "https://tcu.go.tz/sites/default/files/public_notices/2026-11/PUBLIC%20NOTICE%20-%20NOVEMBER%2016%2C%202026.pdf",
+      "home_link": "https://tcu.go.tz/news-centre/public-notices",
+      "image": "",
+      "source": "TCU",
+      "category": "Education",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 1,
+      "priority_score": 14,
+      "is_priority": true,
+      "tags": [
+        "tcu"
+      ]
+    },
+    {
+      "heading": "Taarifa Muhimu na Maendeleo ya Hivi Punde kutoka HESLB",
+      "body": "Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) imetoa taarifa mbalimbali zinazohusu utoaji wa mikopo na ruzuku kwa wanafunzi wa elimu ya juu kwa awamu tofauti, zikiwemo awamu ya pili ya mwaka 2026/2027 inayohusisha maelfu ya wanufaika. Aidha, taarifa hizo zinagusa ushiriki wa HESLB katika matukio mbalimbali kama vile michezo ya SHIMMUTA 2026, mafunzo elekezi, na ushirikiano na taasisi nyingine kama Benki Kuu ya Tanzania (BoT) ili kuboresha huduma kwa wananchi na wadau wa elimu.",
+      "link": "https://www.heslb.go.tz/news/category/general%20news",
+      "home_link": "https://www.heslb.go.tz/news",
+      "image": "https://www.heslb.go.tz/images/static_files/coatofarms.png",
+      "source": "HESLB",
+      "category": "Education",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 2,
+      "priority_score": 14,
+      "is_priority": true,
+      "tags": [
+        "heslb"
+      ]
+    },
+    {
+      "heading": "Mwongozo wa Uhamisho wa Wanafunzi wa Mwaka wa Kwanza 2026/2027",
+      "body": "Tume ya Vyuo Vikuu Tanzania (TCU) imetoa taarifa rasmi inayohusu utaratibu wa kuhamisha wanafunzi wa mwaka wa kwanza kutoka chuo kikuu kimoja kwenda kingine kwa ajili ya mwaka wa masomo wa 2026/2027. Taarifa hii inalenga kuwasaidia wanafunzi wanaotaka kufanya mabadiliko hayo kuelewa taratibu zinazopaswa kufuatwa chini ya usimamizi wa TCU.",
+      "link": "https://tcu.go.tz/sites/default/files/public_notices/2026-10/FIRST-YEAR%20STUDENT%20TRANSFER%20FROM%20ONE%20HIGHER%20EDUCATION%20%20INSTITUTION%20TO%20ANOTHER%20FOR%20THE%202026-2027%20ACADEMIC%20YEAR.pdf",
+      "home_link": "https://tcu.go.tz/news-centre/public-notices",
+      "image": "",
+      "source": "TCU",
+      "category": "Education",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 2,
+      "priority_score": 24,
+      "is_priority": true,
+      "tags": [
+        "tcu",
+        "chuo"
+      ]
+    },
+    {
+      "heading": "Taarifa Kuhusu Hadithi za Mafanikio za HESLB",
+      "body": "Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) nchini Tanzania inaendelea na juhudi zake za kuwekeza katika siku zijazo kupitia mfumo wake wa ulipaji mikopo kwa waajiri. Kwa sasa, ukurasa maalum wa hadithi za mafanikio hauna maudhui yoyote, na wananchi wanashauriwa kurudi tena baadaye ili kusoma taarifa mpya zitakapowekwa.",
+      "link": "https://www.heslb.go.tz/news/category/successful%20stories",
+      "home_link": "https://www.heslb.go.tz/news",
+      "image": "https://www.heslb.go.tz/images/static_files/coatofarms.png",
+      "source": "HESLB",
+      "category": "Education",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 3,
+      "priority_score": 14,
+      "is_priority": true,
+      "tags": [
+        "heslb"
       ]
     },
     {
       "heading": "Ratiba ya Mitihani ya STNA 2026",
-      "body": "Baraza la Mitihani la Tanzania (NECTA) limetoa rasmi taarifa kuhusu muundo wa uendeshaji na ratiba ya mitihani ya STNA kwa mwaka 2026. Hii inatoa mwanga kwa wadau wa elimu kujiandaa mapema na ratiba hiyo ya kitaifa.",
+      "body": "Baraza la Mitihani la Tanzania (NECTA) limetoa rasmi ratiba ya mtihani wa STNA kwa mwaka 2026. Ratiba hii inatoa mwongozo muhimu kwa ajili ya maandalizi ya watahiniwa na taasisi zinazohusika chini ya muundo wa sasa wa baraza hilo.",
       "link": "https://www.necta.go.tz/news/read/78",
       "home_link": "https://www.necta.go.tz/news/all",
       "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
@@ -345,16 +287,57 @@
       "is_new": false,
       "detected_at": null,
       "order_index": 3,
-      "priority_score": 24,
+      "priority_score": 34,
       "is_priority": true,
       "tags": [
+        "mtihani",
         "mitihani",
         "necta"
       ]
     },
     {
-      "heading": "Ratiba ya Mtihani wa Kidato cha Pili 2026",
-      "body": "Baraza la Mitihani la Tanzania (NECTA) limetoa rasmi taarifa kuhusu muundo na ratiba ya upimaji wa Kitaifa wa Kidato cha Pili (FTNA) kwa mwaka 2026. Wananchi, walimu na wanafunzi wanashauriwa kufuatilia taarifa hizi kupitia vyanzo rasmi vya baraza hilo ili kujiandaa vizuri na mitihani ijayo.",
+      "heading": "Taarifa Muhimu ya Udahili Awamu ya Tatu kutoka TCU kwa Mwaka wa Masomo 2026/2027",
+      "body": "Tume ya Vyuo Vikuu Tanzania (TCU) imetoa orodha maalum inayowahusu waombaji waliobainika kudahiliwa katika vyuo zaidi ya kimoja au programu zaidi ya moja katika awamu ya tatu ya udahili. Orodha hii pia inawahusisha wale wote ambao hawakufanikiwa kuthibitisha nafasi zao katika awamu zilizopita kwa mwaka wa masomo 2026/2027. Wahusika wanashauriwa kupitia taarifa hii rasmi ili kuchukua hatua zinazostahili kulingana na miongozo iliyotolewa na Tume.",
+      "link": "https://tcu.go.tz/sites/default/files/public_notices/2026-10/Orodha%20ya%20Waombaji%20waliodahiliwa%20zaidi%20ya%20Chuo%20Kimoja%20au%20Programu%20zaidi%20ya%20moja-Round%203-2026-2027.pdf",
+      "home_link": "https://tcu.go.tz/news-centre/public-notices",
+      "image": "",
+      "source": "TCU",
+      "category": "Education",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 3,
+      "priority_score": 34,
+      "is_priority": true,
+      "tags": [
+        "udahili",
+        "tcu",
+        "nafasi"
+      ]
+    },
+    {
+      "heading": "HESLB Yatangaza Mikopo ya Shilingi Bilioni 148 kwa Wanafunzi Zaidi ya Elfu 46",
+      "body": "Bodi ya Mikopo ya Wanafunzi wa Elimu ya Juu (HESLB) imetoa orodha ya wanafunzi 46,435 waliopangiwa mikopo na ruzuku yenye thamani ya TZS 148.03 bilioni kwa mwaka wa masomo 2026/2027. Katika mgawo huo uliotangazwa na Mkurugenzi Mtendaji wa HESLB, Dkt. Bill Kiwia, wanufaika wanajumuisha wanafunzi 15,374 wa mwaka wa kwanza waliopata mikopo ya TZS 48.24 bilioni, pamoja na wanafunzi 1,807 waliopangiwa mikopo baada ya rufaa zao kufanikiwa. Vile vile, kiasi hicho kinahusisha wanafunzi wa mwaka wa pili na kuendelea, wakiwemo 25,371 waliopangiwa TZS 80.64 bilioni na 5,422 waliopata mikopo kwa mara ya kwanza yenye thamani ya TZS 17.67 bilioni, pamoja na ruzuku ya Samia Scholarship kwa wanafunzi wapya na wanaoendelea.",
+      "link": "https://www.heslb.go.tz/news/80",
+      "home_link": "https://www.heslb.go.tz/news",
+      "image": "https://www.heslb.go.tz/images/static_files/coatofarms.png",
+      "source": "HESLB",
+      "category": "Education",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 4,
+      "priority_score": 14,
+      "is_priority": true,
+      "tags": [
+        "heslb"
+      ]
+    },
+    {
+      "heading": "Ratiba ya Mitihani ya FTNA 2026",
+      "body": "Baraza la Mitihani la Tanzania (NECTA) limetoa rasmi ratiba ya mtihani wa Taifa wa Kidato cha Pili (FTNA) kwa mwaka 2026. Ratiba hii inapatikana kupitia muundo wa uongozi wa baraza hilo ili kuwasaidia wanafunzi, walezi, na walimu kujiandaa vizuri na mitihani ijayo.",
       "link": "https://www.necta.go.tz/news/read/77",
       "home_link": "https://www.necta.go.tz/news/all",
       "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
@@ -372,6 +355,26 @@
         "mitihani",
         "necta",
         "ftna"
+      ]
+    },
+    {
+      "heading": "Education Update: Kukamilika kwa Awamu ya Tatu ya Udahili wa Shahada ya Kwanza kwa Mwaka wa Masomo 2026/2027",
+      "body": "Official public notice/document (Kukamilika kwa Awamu ya Tatu ya Udahili wa Shahada ya Kwanza kwa Mwaka wa Masomo 2026/2027) from TCU. Employee Self Service The United Republic of Tanzania Tanzania Commission for Universities Universities for Prosperity Toggle main menu visibility Organisational Structure Almanac for Commission Meetings Executive Management Team Client Service Charter Corporate Social Responsibility Accreditation of Universities...",
+      "link": "https://tcu.go.tz/sites/default/files/public_notices/2026-10/KUKAMILIKA%20KWA%20AWAMU%20YA%20TATU%20YA%20UDAHILI%20WA%20SHAHADA%20YA%20KWANZA%20KWA%20MWAKA%20WA%20MASOMO%202026%20-%202027.pdf",
+      "home_link": "https://tcu.go.tz/news-centre/public-notices",
+      "image": "",
+      "source": "TCU",
+      "category": "Education",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 4,
+      "priority_score": 24,
+      "is_priority": true,
+      "tags": [
+        "udahili",
+        "tcu"
       ]
     }
   ],
