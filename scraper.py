@@ -15,23 +15,11 @@ import trafilatura
 from bs4 import BeautifulSoup
 from youtube_transcript_api import YouTubeTranscriptApi
 
-try:
-    from google import genai
-    from google.genai import types
-except ImportError:
-    genai = None
-    types = None
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(BASE_DIR, "data.json")
 
 MAX_CHARS = 1200
 MAX_ITEMS_PER_SOURCE = 3
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = "gemini-3.6-flash"
-
-GEMINI_ERRORS = []
-GEMINI_REWRITTEN_COUNT = 0
 
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
@@ -84,7 +72,7 @@ MAIN_HOME_LINKS = [
         "id": "tbc",
         "name": "TBC Tanzania",
         "category": "News & Media",
-        "url": "https://www.tbc.go.tz/",
+        "url": "https://www.tbc.go.tz/posts/article.html",
         "type": "html",
     },
     {
@@ -100,6 +88,13 @@ MAIN_HOME_LINKS = [
         "category": "News & Media",
         "url": "https://www.aljazeera.com/xml/rss/all.xml",
         "type": "rss",
+    },
+    {
+        "id": "nbc_premier_league",
+        "name": "NBC Premier League",
+        "category": "Sports & Football",
+        "url": "https://www.livescore.com/en/football/tanzania/premier-league/",
+        "type": "html",
     },
 ]
 
@@ -137,17 +132,6 @@ HEADERS = {
     "Accept-Language": "sw-TZ,sw;q=0.9,en-US;q=0.8,en;q=0.7",
     "Cache-Control": "no-cache",
 }
-
-_gemini_client = None
-
-
-def get_gemini_client():
-    global _gemini_client
-    if not GEMINI_API_KEY or genai is None:
-        return None
-    if _gemini_client is None:
-        _gemini_client = genai.Client(api_key=GEMINI_API_KEY)
-    return _gemini_client
 
 
 def load_previous_data():
@@ -426,67 +410,13 @@ def discover_content_links(soup, home_url, max_links=MAX_ITEMS_PER_SOURCE):
     return discovered
 
 
-def replan_with_gemini(raw_title, raw_content, source_name, category):
-    """Uses Gemini strictly to replan and rewrite post content."""
-    global GEMINI_REWRITTEN_COUNT
-    client = get_gemini_client()
-    fallback_heading = f"{category} Update: {raw_title}"
-    fallback_body = summarize_text_short(raw_content or raw_title, max_len=450)
-
-    if not client:
-        if not GEMINI_API_KEY:
-            GEMINI_ERRORS.append("GEMINI_API_KEY is missing or empty")
-        return fallback_heading, fallback_body
-
-    source_snippet = (raw_content or raw_title or "").strip()
-    if not source_snippet:
-        return fallback_heading, fallback_body
-
-    prompt = (
-        "You are an independent news & education blog editor.\n"
-        "Replan and rewrite the public update below into an original, reader-friendly blog post.\n"
-        "Rules:\n"
-        "- Write a fresh, clear blog headline (do NOT copy the original title word-for-word).\n"
-        "- Write 1 to 2 clear paragraphs summarizing the key public announcement or news story.\n"
-        "- Stick strictly to the facts provided; do not invent dates, numbers, or claims.\n"
-        "- Write in natural Swahili if the source text is mostly Swahili, otherwise natural English.\n\n"
-        f"Source: {source_name} ({category})\n"
-        f"Original Title: {raw_title}\n"
-        f"Extracted Details:\n{source_snippet[:1400]}"
-    )
-
-    schema = {
-        "type": "OBJECT",
-        "properties": {
-            "heading": {"type": "STRING"},
-            "body": {"type": "STRING"},
-        },
-        "required": ["heading", "body"],
-    }
-
-    try:
-        resp = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=schema,
-                thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
-            ),
-        )
-        parsed = json.loads((resp.text or "{}").strip())
-        new_h = " ".join(str(parsed.get("heading") or "").split()).strip()
-        new_b = str(parsed.get("body") or "").strip()
-
-        if new_h and new_b:
-            GEMINI_REWRITTEN_COUNT += 1
-            return new_h, new_b
-
-        GEMINI_ERRORS.append(f"Empty fields returned for '{raw_title[:40]}'")
-        return fallback_heading, fallback_body
-    except Exception as e:
-        GEMINI_ERRORS.append(f"RewriteError ({GEMINI_MODEL}): {type(e).__name__}: {str(e)[:160]}")
-        return fallback_heading, fallback_body
+def format_post_without_ai(raw_title, raw_content, source_name, category):
+    """Formats raw extracted content directly without calling any AI model."""
+    heading = " ".join((raw_title or "").split()).strip() or f"{category} Update from {source_name}"
+    body = (raw_content or "").strip() or summarize_text_short(raw_title, max_len=450)
+    if len(body) > 650:
+        body = body[:650].rsplit(" ", 1)[0].strip() + "..."
+    return heading, body
 
 
 def score_priority(heading, body, category):
@@ -752,7 +682,7 @@ def main():
         if is_new_update:
             newly_detected_count += 1
 
-        heading, body = replan_with_gemini(
+        heading, body = format_post_without_ai(
             item["raw_title"], item["raw_content"], item["source"], item["category"]
         )
         prio_score, tags = score_priority(heading, body, item["category"])
@@ -790,12 +720,8 @@ def main():
 
     output = {
         "updated_at": now_utc.isoformat(),
-        "model": GEMINI_MODEL,
         "max_items_per_source": MAX_ITEMS_PER_SOURCE,
         "newly_detected_count": newly_detected_count,
-        "gemini_enabled": bool(get_gemini_client()),
-        "gemini_rewritten_count": GEMINI_REWRITTEN_COUNT,
-        "gemini_errors": GEMINI_ERRORS[:10],
         "live_football": live_football,
         "new_updates": final_posts,
         "sources": sources_out,
@@ -805,12 +731,9 @@ def main():
 
     failed_sources = sum(1 for s in sources_out if s["error"])
     print(
-        f"Saved: {DATA_FILE} | Model: {GEMINI_MODEL} | Posts: {len(final_posts)} | "
-        f"Failed Sources: {failed_sources}/{len(sources_out)} | Live Matches: {len(live_football)} | "
-        f"Rewritten: {GEMINI_REWRITTEN_COUNT} | Gemini errors: {len(GEMINI_ERRORS)}"
+        f"Saved: {DATA_FILE} | Posts: {len(final_posts)} | "
+        f"Failed Sources: {failed_sources}/{len(sources_out)} | Live Matches: {len(live_football)}"
     )
-    for err in GEMINI_ERRORS[:5]:
-        print("GEMINI_ERROR:", err)
 
 
 if __name__ == "__main__":
