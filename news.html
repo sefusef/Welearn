@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Latest Updates — AI Blog</title>
+  <title>Latest Public Announcements & Updates</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -19,7 +19,7 @@
     * { box-sizing: border-box; font-family: Georgia, 'Times New Roman', serif; }
     body { margin: 0; padding: 20px 16px; background: var(--bg); color: var(--text); }
     .container { max-width: 820px; margin: 0 auto; }
-    header, .filters, .meta, button, .citation, .tags, .alert-banner {
+    header, .filters, .meta, button, .citation, .tags, .alert-banner, .errors-box {
       font-family: system-ui, -apple-system, sans-serif;
     }
     header {
@@ -104,9 +104,9 @@
     .citation a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .citation a:hover { text-decoration: underline; }
     .errors-box {
-      margin-top: 18px; padding: 12px 14px; border-radius: 8px;
+      margin-top: 14px; padding: 12px 14px; border-radius: 8px;
       background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35);
-      font-size: 0.82rem; color: #fca5a5; font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem; color: #fca5a5;
     }
   </style>
 </head>
@@ -114,8 +114,8 @@
   <div class="container">
     <header>
       <div>
-        <h1>Latest Updates</h1>
-        <div class="status" id="statusText">Loading latest posts...</div>
+        <h1>Latest Public Updates</h1>
+        <div class="status" id="statusText">Loading latest updates...</div>
       </div>
       <div class="controls">
         <button onclick="loadData()">Refresh</button>
@@ -129,13 +129,10 @@
     <div class="filters" id="filterBar">
       <button class="secondary active" onclick="setFilter('ALL', this)">Newest First (All)</button>
       <button class="secondary" onclick="setFilter('NEW_ONLY', this)">New Only</button>
-      <button class="secondary" onclick="setFilter('PRIORITY', this)">Trending / Key Events</button>
-      <button class="secondary" onclick="setFilter('Education', this)">Education</button>
-      <button class="secondary" onclick="setFilter('Exams', this)">Exams</button>
-      <button class="secondary" onclick="setFilter('Jobs & Career', this)">PSRS / Ajira</button>
-      <button class="secondary" onclick="setFilter('Regional News', this)">Maswa Yetu</button>
-      <button class="secondary" onclick="setFilter('News', this)">News</button>
-      <button class="secondary" onclick="setFilter('Videos', this)">Videos</button>
+      <button class="secondary" onclick="setFilter('PRIORITY', this)">Key Events</button>
+      <button class="secondary" onclick="setFilter('Jobs & Career', this)">PSRS (Ajira)</button>
+      <button class="secondary" onclick="setFilter('Education', this)">Education (NECTA/TCU/HESLB)</button>
+      <button class="secondary" onclick="setFilter('Trending & Discussions', this)">JamiiForums</button>
     </div>
 
     <main id="blogFeed"></main>
@@ -143,7 +140,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'seen_blog_links_v4';
+    const STORAGE_KEY = 'seen_blog_links_v5';
     const AUTO_REFRESH_MS = 5 * 60 * 1000;
     let currentData = null;
     let activeFilter = 'ALL';
@@ -169,11 +166,11 @@
     function notifyUser(count, firstPostHeading) {
       const banner = document.getElementById('alertBanner');
       banner.style.display = 'block';
-      banner.innerHTML = `<strong>${count} new update(s) detected:</strong> ${escapeHtml(firstPostHeading || 'Check the top posts below.')}`;
+      banner.innerHTML = `<strong>${count} new announcement(s) detected:</strong> ${escapeHtml(firstPostHeading || 'Check the top posts below.')}`;
 
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('New Post Detected', {
-          body: `${count} new update(s) published: ${firstPostHeading || 'Open to view'}`
+        new Notification('New Public Announcement', {
+          body: `${count} new update(s): ${firstPostHeading || 'Tap to read'}`
         });
       }
     }
@@ -220,7 +217,7 @@
             })
           : (post.detected_at
               ? `Detected ${new Date(post.detected_at).toLocaleDateString()}`
-              : 'Source Date Not Listed');
+              : 'Recent Notice');
 
         const paragraphs = (post.body || '')
           .split(/\n\n+/)
@@ -246,7 +243,7 @@
             <div class="meta">
               ${showNewBadge ? '<span class="badge">NEW</span>' : ''}
               ${prioBadge}
-              <span class="pill">${escapeHtml(post.category || 'Update')}</span>
+              <span class="pill">${escapeHtml(post.source || post.category || 'Update')}</span>
               <span>${escapeHtml(dateStr)}</span>
             </div>
             <h2>
@@ -254,16 +251,16 @@
             </h2>
             ${imageHtml}
             <div class="post-body">
-              ${paragraphs || '<p>Open the specific item link below for full details.</p>'}
+              ${paragraphs || '<p>Open the announcement link below for full details.</p>'}
             </div>
             ${tagsHtml}
             <div class="citation">
               <span>Source: <strong>${escapeHtml(post.source)}</strong> • ${escapeHtml(dateStr)}</span>
-              <a href="${escapeHtml(post.link)}" target="_blank" rel="noopener">View Specific Post ↗</a>
+              <a href="${escapeHtml(post.link)}" target="_blank" rel="noopener">Open Official Post ↗</a>
             </div>
           </article>
         `;
-      }).join('') || `<p class="status">No updates found in this view.</p>`;
+      }).join('') || `<p class="status">No updates found in this category yet.</p>`;
 
       if (unseenForUser > 0) {
         notifyUser(unseenForUser, firstNewHeading);
@@ -278,19 +275,30 @@
       const errorsBox = document.getElementById('errorsBox');
       try {
         const res = await fetch(`./data.json?_=${Date.now()}`);
-        if (!res.ok) throw new Error('data.json not ready yet — run the GitHub Action once.');
+        if (!res.ok) throw new Error('data.json not ready yet — trigger the GitHub Action once.');
         currentData = await res.json();
-        const updated = new Date(currentData.updated_at).toLocaleString();
-        const aiTag = currentData.gemini_enabled ? 'AI Replanned' : 'Summary Mode';
-        const newTotal = currentData.newly_detected_count || 0;
-        status.textContent = `Updated ${updated} • ${aiTag} • ${newTotal} new detected on last run`;
 
+        const updated = new Date(currentData.updated_at).toLocaleString();
+        const rewritten = currentData.gemini_rewritten_count ?? 0;
+        const aiTag = currentData.gemini_enabled
+          ? `AI Replanned (${rewritten})`
+          : 'Direct Mode';
+        const newTotal = currentData.newly_detected_count || 0;
+        status.textContent = `Updated ${updated} • ${aiTag} • ${newTotal} new detected`;
+
+        const messages = [];
         const failed = (currentData.sources || []).filter(s => s.error);
         if (failed.length) {
-          errorsBox.innerHTML = `<div class="errors-box"><strong>Sources unreachable during last run:</strong> ${failed.map(f => escapeHtml(f.name)).join(', ')}</div>`;
-        } else {
-          errorsBox.innerHTML = '';
+          messages.push(`<strong>Sources unreachable:</strong> ${failed.map(f => escapeHtml(f.name)).join(', ')}`);
         }
+        const aiErrs = currentData.gemini_errors || [];
+        if (aiErrs.length) {
+          messages.push(`<strong>AI log:</strong> ${escapeHtml(aiErrs[0])}`);
+        }
+
+        errorsBox.innerHTML = messages.length
+          ? `<div class="errors-box">${messages.join('<br/>')}</div>`
+          : '';
 
         render();
       } catch (e) {
@@ -301,7 +309,7 @@
     function enableNotifications() {
       if (!('Notification' in window)) return alert('Browser notifications are not supported here.');
       Notification.requestPermission().then(p => {
-        if (p === 'granted') alert('Notifications enabled! You will be alerted when new posts arrive.');
+        if (p === 'granted') alert('Alerts enabled! You will be notified when new announcements arrive.');
       });
     }
 
