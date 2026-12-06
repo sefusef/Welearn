@@ -20,10 +20,9 @@ except ImportError:
     types = None
 
 MAX_CHARS = 1200
-MAX_FOLLOWED_LINKS_PER_HOME = 4
+MAX_ITEMS_PER_SOURCE = 3
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = "gemini-3.5-flash"
-GEMINI_FALLBACK_MODEL = "gemini-3.6-flash"
+GEMINI_MODEL = "gemini-3.6-flash"
 
 GEMINI_ERRORS = []
 GEMINI_REWRITTEN_COUNT = 0
@@ -179,7 +178,7 @@ def normalize_url(url):
 
 def base_domain(host):
     parts = (host or "").lower().split(".")
-    if len(parts) >= 3 and parts[-2] in ("go", "co", "or", "ac", "ac"):
+    if len(parts) >= 3 and parts[-2] in ("go", "co", "or", "ac"):
         return ".".join(parts[-3:])
     return ".".join(parts[-2:]) if len(parts) >= 2 else (host or "").lower()
 
@@ -326,8 +325,8 @@ def extract_page_content(url, html_raw=None, soup=None, title="", source_name=""
         return fallback_desc or title, fallback_image
 
 
-def discover_content_links(soup, home_url, max_links=MAX_FOLLOWED_LINKS_PER_HOME):
-    """Collects non-navigation links inside the home page's content area (no AI filtering)."""
+def discover_content_links(soup, home_url, max_links=MAX_ITEMS_PER_SOURCE):
+    """Collects up to `max_links` latest content links inside the home page's content area."""
     if not soup:
         return []
 
@@ -398,7 +397,7 @@ def discover_content_links(soup, home_url, max_links=MAX_FOLLOWED_LINKS_PER_HOME
 
 
 def replan_with_gemini(raw_title, raw_content, source_name, category):
-    """Uses Gemini 3.5 Flash strictly to replan and rewrite post content."""
+    """Uses Gemini 3.6 Flash strictly to replan and rewrite post content."""
     global GEMINI_REWRITTEN_COUNT
     client = get_gemini_client()
     fallback_heading = f"{category} Update: {raw_title}"
@@ -435,35 +434,29 @@ def replan_with_gemini(raw_title, raw_content, source_name, category):
         "required": ["heading", "body"],
     }
 
-    for model_name in (GEMINI_MODEL, GEMINI_FALLBACK_MODEL):
-        try:
-            resp = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=schema,
-                    thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
-                ),
-            )
-            parsed = json.loads((resp.text or "{}").strip())
-            new_h = " ".join(str(parsed.get("heading") or "").split()).strip()
-            new_b = str(parsed.get("body") or "").strip()
+    try:
+        resp = client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=schema,
+                thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
+            ),
+        )
+        parsed = json.loads((resp.text or "{}").strip())
+        new_h = " ".join(str(parsed.get("heading") or "").split()).strip()
+        new_b = str(parsed.get("body") or "").strip()
 
-            if new_h and new_b:
-                GEMINI_REWRITTEN_COUNT += 1
-                return new_h, new_b
+        if new_h and new_b:
+            GEMINI_REWRITTEN_COUNT += 1
+            return new_h, new_b
 
-            GEMINI_ERRORS.append(f"Empty fields returned for '{raw_title[:40]}'")
-            return fallback_heading, fallback_body
-        except Exception as e:
-            err_msg = f"{type(e).__name__}: {str(e)[:160]}"
-            if model_name == GEMINI_MODEL and ("404" in err_msg or "not found" in err_msg.lower() or "deprecated" in err_msg.lower()):
-                continue
-            GEMINI_ERRORS.append(f"RewriteError ({model_name}): {err_msg}")
-            return fallback_heading, fallback_body
-
-    return fallback_heading, fallback_body
+        GEMINI_ERRORS.append(f"Empty fields returned for '{raw_title[:40]}'")
+        return fallback_heading, fallback_body
+    except Exception as e:
+        GEMINI_ERRORS.append(f"RewriteError ({GEMINI_MODEL}): {type(e).__name__}: {str(e)[:160]}")
+        return fallback_heading, fallback_body
 
 
 def score_priority(heading, body, category):
@@ -483,7 +476,7 @@ def score_priority(heading, body, category):
 
 
 def process_rss_home_link(home_cfg):
-    """Fetches an RSS feed as the main home link and follows item links for article content."""
+    """Fetches an RSS feed as the main home link and returns only the 3 latest items."""
     home_url = home_cfg["url"]
     source_name = home_cfg["name"]
     category = home_cfg["category"]
@@ -502,7 +495,10 @@ def process_rss_home_link(home_cfg):
     entries = root.findall(".//item") or root.findall(".//atom:entry", ns)
     items = []
 
-    for idx, entry in enumerate(entries[:MAX_FOLLOWED_LINKS_PER_HOME]):
+    for idx, entry in enumerate(entries):
+        if len(items) >= MAX_ITEMS_PER_SOURCE:
+            break
+
         title_el = entry.find("title") if entry.find("title") is not None else entry.find("atom:title", ns)
         raw_title = " ".join((title_el.text or "").split()).strip() if title_el is not None else ""
 
@@ -563,11 +559,11 @@ def process_rss_home_link(home_cfg):
             "order_index": idx,
         })
 
-    return items
+    return items[:MAX_ITEMS_PER_SOURCE]
 
 
 def process_html_home_link(home_cfg):
-    """Treats home_cfg['url'] as the main home link, extracts its content, and follows links inside it."""
+    """Treats home_cfg['url'] as the main home link and fetches only the 3 latest items from it."""
     home_url = home_cfg["url"]
     source_name = home_cfg["name"]
     category = home_cfg["category"]
@@ -591,44 +587,47 @@ def process_html_home_link(home_cfg):
         source_name=source_name,
     )
 
-    items = [{
-        "raw_title": home_title,
-        "raw_content": home_content,
-        "link": home_norm,
-        "home_link": home_norm,
-        "image": home_image,
-        "source": source_name,
-        "category": category,
-        "published_at": home_dt.isoformat() if home_dt else None,
-        "dated": home_dt is not None,
-        "order_index": 0,
-    }]
+    followed_links = discover_content_links(soup, home_url, max_links=MAX_ITEMS_PER_SOURCE)
+    items = []
 
-    followed_links = discover_content_links(soup, home_url, max_links=MAX_FOLLOWED_LINKS_PER_HOME)
-    for idx, child in enumerate(followed_links, start=1):
-        child_content, child_image = extract_page_content(
-            child["full_url"],
-            title=child["raw_title"],
-            source_name=source_name,
-            fallback_desc=child["context"] or home_content,
-            fallback_image=child["local_img"] or home_image,
-        )
-        child_dt = parse_date(f"{child['raw_title']} {child['context']} {child_content}") or home_dt
+    if followed_links:
+        for idx, child in enumerate(followed_links[:MAX_ITEMS_PER_SOURCE]):
+            child_content, child_image = extract_page_content(
+                child["full_url"],
+                title=child["raw_title"],
+                source_name=source_name,
+                fallback_desc=child["context"] or home_content,
+                fallback_image=child["local_img"] or home_image,
+            )
+            child_dt = parse_date(f"{child['raw_title']} {child['context']} {child_content}") or home_dt
 
+            items.append({
+                "raw_title": child["raw_title"],
+                "raw_content": child_content,
+                "link": child["link"],
+                "home_link": home_norm,
+                "image": child_image,
+                "source": source_name,
+                "category": category,
+                "published_at": child_dt.isoformat() if child_dt else None,
+                "dated": child_dt is not None,
+                "order_index": idx,
+            })
+    else:
         items.append({
-            "raw_title": child["raw_title"],
-            "raw_content": child_content,
-            "link": child["link"],
+            "raw_title": home_title,
+            "raw_content": home_content,
+            "link": home_norm,
             "home_link": home_norm,
-            "image": child_image,
+            "image": home_image,
             "source": source_name,
             "category": category,
-            "published_at": child_dt.isoformat() if child_dt else None,
-            "dated": child_dt is not None,
-            "order_index": idx,
+            "published_at": home_dt.isoformat() if home_dt else None,
+            "dated": home_dt is not None,
+            "order_index": 0,
         })
 
-    return items
+    return items[:MAX_ITEMS_PER_SOURCE]
 
 
 def fetch_live_football_scores():
@@ -647,7 +646,7 @@ def fetch_live_football_scores():
                 home = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
                 away = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
                 status_obj = (ev.get("status") or {}).get("type") or {}
-                state = status_obj.get("state", "pre")  # pre, in, post
+                state = status_obj.get("state", "pre")
                 detail = status_obj.get("shortDetail") or status_obj.get("description") or ""
 
                 matches.append({
@@ -697,7 +696,7 @@ def main():
                 items = process_rss_home_link(home_cfg)
             else:
                 items = process_html_home_link(home_cfg)
-            collected_raw.extend(items)
+            collected_raw.extend(items[:MAX_ITEMS_PER_SOURCE])
         except Exception as e:
             entry["error"] = f"{home_cfg['url']}: {e}"
         sources_out.append(entry)
@@ -749,12 +748,13 @@ def main():
     output = {
         "updated_at": now_utc.isoformat(),
         "model": GEMINI_MODEL,
+        "max_items_per_source": MAX_ITEMS_PER_SOURCE,
         "newly_detected_count": newly_detected_count,
         "gemini_enabled": bool(get_gemini_client()),
         "gemini_rewritten_count": GEMINI_REWRITTEN_COUNT,
         "gemini_errors": GEMINI_ERRORS[:10],
         "live_football": live_football,
-        "new_updates": final_posts[:50],
+        "new_updates": final_posts,
         "sources": sources_out,
     }
 
