@@ -1,36 +1,8 @@
 {
-  "updated_at": "2026-12-08T08:11:18.034878+00:00",
+  "updated_at": "2026-12-08T20:24:24.632336+00:00",
   "max_items_per_source": 3,
   "newly_detected_count": 6,
   "live_football": [
-    {
-      "id": "401915290",
-      "league": "UEFA Champions League",
-      "league_code": "uefa.champions",
-      "home_team": "Viking FK",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
-      "home_score": "0",
-      "away_team": "Feyenoord",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
-      "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
-      "kickoff": "2026-12-08T17:45Z"
-    },
-    {
-      "id": "401915372",
-      "league": "UEFA Champions League",
-      "league_code": "uefa.champions",
-      "home_team": "Villarreal",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
-      "home_score": "0",
-      "away_team": "Sabah",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
-      "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
-      "kickoff": "2026-12-08T17:45Z"
-    },
     {
       "id": "401915289",
       "league": "UEFA Champions League",
@@ -41,8 +13,8 @@
       "away_team": "Galatasaray",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
       "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
+      "state": "in",
+      "status_text": "24'",
       "kickoff": "2026-12-08T20:00Z"
     },
     {
@@ -55,8 +27,8 @@
       "away_team": "Sporting",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
       "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
+      "state": "in",
+      "status_text": "23'",
       "kickoff": "2026-12-08T20:00Z"
     },
     {
@@ -69,8 +41,8 @@
       "away_team": "PSG",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
       "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
+      "state": "in",
+      "status_text": "25'",
       "kickoff": "2026-12-08T20:00Z"
     },
     {
@@ -83,8 +55,8 @@
       "away_team": "Man City",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
       "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
+      "state": "in",
+      "status_text": "24'",
       "kickoff": "2026-12-08T20:00Z"
     },
     {
@@ -93,12 +65,12 @@
       "league_code": "uefa.champions",
       "home_team": "Bayern",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
-      "home_score": "0",
+      "home_score": "1",
       "away_team": "Slavia Prague",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
-      "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
+      "away_score": "1",
+      "state": "in",
+      "status_text": "24'",
       "kickoff": "2026-12-08T20:00Z"
     },
     {
@@ -111,8 +83,8 @@
       "away_team": "RB Leipzig",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
       "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
+      "state": "in",
+      "status_text": "23'",
       "kickoff": "2026-12-08T20:00Z"
     },
     {
@@ -121,12 +93,12 @@
       "league_code": "uefa.champions",
       "home_team": "Napoli",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-      "home_score": "0",
+      "home_score": "1",
       "away_team": "Club Brugge",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
       "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
+      "state": "in",
+      "status_text": "24'",
       "kickoff": "2026-12-08T20:00Z"
     },
     {
@@ -282,137 +254,158 @@
       "state": "post",
       "status_text": "FT",
       "kickoff": "2026-12-06T19:00Z"
+    },
+    {
+      "id": "401915290",
+      "league": "UEFA Champions League",
+      "league_code": "uefa.champions",
+      "home_team": "Viking FK",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+      "home_score": "3",
+      "away_team": "Feyenoord",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "away_score": "2",
+      "state": "post",
+      "status_text": "FT",
+      "kickoff": "2026-12-08T17:45Z"
+    },
+    {
+      "id": "401915372",
+      "league": "UEFA Champions League",
+      "league_code": "uefa.champions",
+      "home_team": "Villarreal",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "home_score": "4",
+      "away_team": "Sabah",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
+      "away_score": "2",
+      "state": "post",
+      "status_text": "FT",
+      "kickoff": "2026-12-08T17:45Z"
     }
   ],
   "new_updates": [
     {
-      "heading": "Indonesia evacuates more than 3,600 from riot-hit city in Papua",
-      "body": "Indonesia evacuates more than 3,600 from riot-hit city in Papua\n\nMore than 60 people were killed when student protests turned violent last week.\n\nThousands of people have been evacuated from the city of Wamena in the Indonesian province of Papua after 60 people were killed last week in the worst riots in decades.\n\nFeri Yunaldi, a military air force spokesperson, said late on Monday military planes airlifted 3,664 civilians from Wamena and moved them to locations ‌in Papua, Java and Sulawesi.\n\nViolence erupted after rumours that Papuan students on Sulawesi island had been killed while marking the anniversary of Papua’s 1961 declaration of...",
-      "link": "https://www.aljazeera.com/news/2026/12/8/indonesia-evacuates-more-than-3600-from-riot-hit-city-in-papua?traffic_source=rss",
+      "heading": "NYC Mayor Zohran Mamdani unveils bold tax plan to fund public programmes",
+      "body": "NYC Mayor Zohran Mamdani unveils bold tax plan to fund public programmes\n\nMamdani proposes tax hikes on millionaires and businesses to fund universal childcare and free buses in US’s New York City.\n\nNew York City Mayor Zohran Mamdani wants the US city’s deepest pockets to pay for some of its most ambitious public programmes and has unveiled his proposal for a sweeping tax overhaul that his administration says will help turn his signature campaign promises, such as universal childcare and fast, free buses, into reality.\n\n“It’s time to tax the rich, cut the costs of working New Yorkers, and end the cost-of-living crisis that has driven too...",
+      "link": "https://www.aljazeera.com/economy/2026/12/8/nyc-mayor-zohran-mamdani-unveils-bold-tax-plan-to-fund-public-programmes?traffic_source=rss",
       "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b102e954f1a-1796222613.jpg?resize=1920%2C1440",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b182ed5-1796746965.jpg?resize=1920%2C1440",
       "source": "Al Jazeera",
       "category": "News & Media",
-      "published_at": "2026-12-08T07:51:31+00:00",
+      "published_at": "2026-12-08T19:51:10+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-08T08:11:18.034878+00:00",
+      "detected_at": "2026-12-08T20:24:24.632336+00:00",
       "order_index": 0,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
     },
     {
-      "heading": "Gunmen storm hospital in bid to free suspected Brazilian crime boss",
-      "body": "Gunmen storm hospital in bid to free suspected Brazilian crime boss\n\nGunmen storm hospital in bid to free suspected Brazilian crime boss\n\nDozens of gunmen stormed a hospital in Bolivia in an attempt to free suspected Brazilian crime boss Engri Junior de Almeida Maia, who is being held under police guard. Police repelled the raid, in which two security guards were injured.\n\nPublished On 8 Dec 2026",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/8/gunmen-storm-hospital-in-bid-to-free-suspected-brazilian-crime-boss?traffic_source=rss",
+      "heading": "What are Trump’s third-country deportations, and are they legal?",
+      "body": "What are Trump’s third-country deportations, and are they legal?\n\nIn a class action lawsuit, the Supreme Court will hear arguments Wednesday on the process of third-country deportations.\n\nThe United States Supreme Court is set to hear oral arguments Wednesday on the legality of the process of the Trump administration’s third-country removal policy.\n\nIn a class action lawsuit, filed originally last year in March in Massachusetts, four migrants argue for the chance to challenge deportations on the basis that they could face persecution in a third country.\n\nThough third-country deportations are not new, the circumstances have changed. Human...",
+      "link": "https://www.aljazeera.com/news/2026/12/8/what-are-trumps-third-country-deportations-and-are-they-legal?traffic_source=rss",
       "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1796716205.jpg?resize=1920%2C1080&quality=80",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b183f68-1796751208.jpg?resize=1920%2C1440",
       "source": "Al Jazeera",
       "category": "News & Media",
-      "published_at": "2026-12-08T07:50:11+00:00",
+      "published_at": "2026-12-08T19:39:18+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-08T08:11:18.034878+00:00",
+      "detected_at": "2026-12-08T20:24:24.632336+00:00",
       "order_index": 1,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
     },
     {
-      "heading": "Palestine Weekly: Eisenkot announces new coalition, amid settler pogroms",
-      "body": "Palestine Weekly: Eisenkot announces new coalition, amid settler pogroms\n\nGadi Eisenkot’s move towards forming a government has raised more questions than answers about Israel’s future.\n\nGadi Eisenkot’s message to Israel’s President Isaac Herzog that he had formed a government has moved the country closer to ending Benjamin Netanyahu’s hold on power. Whether the transition of power to the Yashar leader will curb settler pogroms and stop the takeover of Palestinian land, or end the killings in Gaza and ease Israel’s draconian restrictions on humanitarian aid entering the devastated Strip, remains another question.\n\nEisenkot’s proposed...",
-      "link": "https://www.aljazeera.com/news/2026/12/8/palestine-weekly-eisenkot-announces-new-coalition-amid-settler-pogroms?traffic_source=rss",
+      "heading": "Syrians celebrate two years since ouster of Assad dynasty",
+      "body": "Syrians celebrate two years since ouster of Assad dynasty\n\nSyrians face poverty as international promises of investment remain unfulfilled.\n\nThousands of Syrians have taken to the streets to celebrate the second anniversary of the fall of Bashar al-Assad, as the country still grapples with an economy scarred by years of civil war and decades of isolation.\n\nSome Syrians carried photographs of loved ones who remain missing or who were killed during the 53-year rule of the Assad dynasty, amid gatherings in Umayyad Square in the capital, Damascus, on Tuesday.\n\nAl-Assad’s flight from the country on December 8, 2024 came after an 11-day rebel...",
+      "link": "https://www.aljazeera.com/news/2026/12/8/syrians-celebrate-two-years-since-ouster-of-assad-dynasty?traffic_source=rss",
       "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b179f7298-1796710258.jpg?resize=1920%2C1440",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b1857734078-1796757363.jpg?resize=1920%2C1440",
       "source": "Al Jazeera",
       "category": "News & Media",
-      "published_at": "2026-12-08T07:28:35+00:00",
+      "published_at": "2026-12-08T19:08:48+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-08T08:11:18.034878+00:00",
-      "order_index": 2,
-      "priority_score": 10,
-      "is_priority": true,
-      "tags": [
-        "president"
-      ]
-    },
-    {
-      "heading": "Israel yakaribia kuunda serikali mpya: Nini kinafuata?",
-      "body": "Israel yakaribia kuunda serikali mpya: Nini kinafuata?\n\n- Muda wa kusoma: Dakika 5\n\nBaada ya wiki kadhaa za majadiliano ya kisiasa kufuatia uchaguzi mkuu wa Israel uliofanyika Oktoba, Gadi Eisenkot, kiongozi wa chama cha Yashar, amesema yuko tayari kuunda serikali ijayo ya nchi hiyo.\n\nHatua hiyo inamuweka karibu zaidi kwenye kiti cha kumrithi Benjamin Netanyahu kama waziri mkuu.\n\nHata hivyo, inaonekana atakuwa akiongoza serikali ya wachache, ambayo inadhibiti chini ya nusu ya viti vya bunge. Hali hiyo ina maana kwamba huenda akalazimika kupambana kwelikweli kuhakikisha serikali yake inadumu tangu siku za kwanza akiwa madarakani.\n\nKabla ya...",
-      "link": "https://www.bbc.com/swahili/articles/cw4gn61qrlgyo?at_campaign=rss&at_medium=RSS",
-      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_swahili/f751/live/f4e601e0-f261-11f1-96a0-edd3735fea89.jpg",
-      "source": "BBC News Swahili",
-      "category": "News & Media",
-      "published_at": "2026-12-08T04:42:56+00:00",
-      "dated": true,
-      "is_new": true,
-      "detected_at": "2026-12-08T08:11:18.034878+00:00",
-      "order_index": 1,
-      "priority_score": 40,
-      "is_priority": true,
-      "tags": [
-        "uchaguzi",
-        "waziri",
-        "waziri mkuu",
-        "bunge"
-      ]
-    },
-    {
-      "heading": "MH370: Ndege iliyotoweka na watu 239 na fumbo ambalo halijatatuliwa",
-      "body": "MH370: Ndege iliyotoweka na watu 239 na fumbo ambalo halijatatuliwa\n\n- Author, Joel Guinto\n\n- Muda wa kusoma: Dakika 3\n\nMsako wa kutafuta ndege ya Shirika la Ndege la Malaysia (Malaysia Airlines), MH370, iliyotoweka miaka 12 iliyopita, umeanza upya tena, serikali ya Malaysia imetangaza.\n\nHatua hiyo imewapa matumaini ndugu wa watu waliokuwa ndani ya ndege hiyo, ambao bado wanatarajia siku moja fumbo kubwa zaidi katika historia ya usafiri wa anga litafumbuliwa.\n\nMajaribio kadhaa ya kuitafuta ndege hiyo yamefanyika tangu ilipotoweka, lakini yote yameshindwa kuipata.\n\nMsako wa sasa unaoongozwa na kampuni ya utafiti wa bahari ya Ocean Infinity,...",
-      "link": "https://www.bbc.com/swahili/articles/c6174v4dqwx1o?at_campaign=rss&at_medium=RSS",
-      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_swahili/8c3d/live/d0809f00-f1de-11f1-be28-a7c392c6bd17.jpg",
-      "source": "BBC News Swahili",
-      "category": "News & Media",
-      "published_at": "2026-12-08T03:46:12+00:00",
-      "dated": true,
-      "is_new": true,
-      "detected_at": "2026-12-08T08:11:18.034878+00:00",
+      "detected_at": "2026-12-08T20:24:24.632336+00:00",
       "order_index": 2,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
     },
     {
-      "heading": "Iran iko tayari kwa mazungumzo ya diplomasia na vita - Abbas Araqchi",
-      "body": "Saa 1 iliyopitaUingereza kupiga marufuku matumizi ya mitandao ya kijamii kwa walio chini ya miaka 16\n\n- Chanzo cha picha, Getty Images\n\nkuwa itapiga marufuku watoto walio chini ya umri wa miaka 16 kutumia mitandao ya\n\nkijamii kuanzia mwezi Mei mwaka ujao.\n\nwamesema marufuku hiyo inalenga kupunguza hatari zinazotokana na matumizi ya mitandao ya kijamii na kusaidia kujenga mazingira\n\nsalama na yenye manufaa zaidi kwa vijana.\n\nwa Utamaduni, Lisa Nandy, ambaye anatarajiwa kutoa maelezo zaidi aliiambia BBC\n\nmapema mwaka huu kuwa wazazi wengi sana nchini Uingereza wameiambia serikali\n\nkuwa wanataka hatua hiyo ichukuliwe.\n\nakitangaza mpango huo...",
-      "link": "https://www.bbc.co.uk/swahili/live/ckd71j1vr8dqt?at_campaign=rss&at_medium=RSS",
+      "heading": "Mende anayeshambulia kwa milipuko ya kemikali",
+      "body": "Mende anayeshambulia kwa milipuko ya kemikali\n\nFikiria kushambuliwa na mnyama mwenye ukubwa unaokuzidi mara nyingi. Huna makucha, meno makali wala miguu yenye nguvu ya kukuwezesha kutoroka.\n\nLakini una silaha iliyofichika ndani ya mwili wako.\n\nAdui anapokukaribia, unamshambulia kwa kurusha mfululizo wa milipuko ya kemikali zenye joto kali kutoka sehemu ya nyuma ya mwili wako, na kumfanya akimbie.\n\nHii ndiyo mbinu ya kujilinda inayotumiwa na mende aina ya Bombardier beetle. Wanasayansi wanasema silaha yake ni mojawapo ya mifumo ya kipekee zaidi ya kujilinda kwa kutumia kemikali inayopatikana katika ulimwengu wa wanyama.\n\nKiwanda kidogo cha...",
+      "link": "https://www.bbc.com/swahili/articles/c6x2w9gwd712o?at_campaign=rss&at_medium=RSS",
       "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
-      "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/d4b2/live/355e5e70-f2b7-11f1-a094-5fdc692f3e33.jpg",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_swahili/5887/live/2e2b08f0-f24a-11f1-a094-5fdc692f3e33.jpg",
       "source": "BBC News Swahili",
       "category": "News & Media",
+      "published_at": "2026-12-08T12:00:50+00:00",
+      "dated": true,
+      "is_new": true,
+      "detected_at": "2026-12-08T20:24:24.632336+00:00",
+      "order_index": 2,
+      "priority_score": 0,
+      "is_priority": false,
+      "tags": []
+    },
+    {
+      "heading": "Wanawake ambao maisha yao yameathirika baada ya picha zao kutumiwa na AI wakionekana wapo utupu",
+      "body": "Wanawake ambao maisha yao yameathirika baada ya picha zao kutumiwa na AI wakionekana wapo utupu\n\nONYO: Makala haya yanazungumzia masuala yanayohusiana na kujiua.\n\nMiaka sita iliyopita, maisha ya Britt Liu, aliyekuwa na umri wa miaka 24 wakati huo, yalibadilika ghafla baada ya mpenzi wake kumtumia ujumbe kupitia Facebook.\n\nUjumbe huo ulisema: \"Sitaki kukukasirisha, lakini video yako imewekwa kwenye tovuti inayochapisha maudhui ya kingono.\"\n\nMwanzoni, Britt alidhani ujumbe huo ulikuwa umetumwa kimakosa kwa sababu hakuwahi kutembelea tovuti za aina hiyo, sembuse kuweka picha zake kwenye tovuti zinazochapisha maudhui ya kingono.\n\nHata hivyo,...",
+      "link": "https://www.bbc.com/swahili/articles/cqdj178m4e2zo?at_campaign=rss&at_medium=RSS",
+      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_swahili/b04e/live/4070fe30-f1a9-11f1-99a1-253766e7ad8b.jpg",
+      "source": "BBC News Swahili",
+      "category": "News & Media",
+      "published_at": "2026-12-08T10:58:49+00:00",
+      "dated": true,
+      "is_new": true,
+      "detected_at": "2026-12-08T20:24:24.632336+00:00",
+      "order_index": 1,
+      "priority_score": 0,
+      "is_priority": false,
+      "tags": []
+    },
+    {
+      "heading": "TANGAZO LA WIKI MAALUM YA NECTA YA HUDUMA KWA WATEJA",
+      "body": "TANGAZO LA WIKI MAALUM YA NECTA YA HUDUMA KWA WATEJA Dec 8, 2026 13:18 TANGAZO LA WIKI MAALUM YA NECTA YA HUDUMA KWA WATEJA View attachment",
+      "link": "https://www.necta.go.tz/news/read/80",
+      "home_link": "https://www.necta.go.tz/news/all",
+      "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
+      "source": "NECTA",
+      "category": "Education",
       "published_at": null,
       "dated": false,
       "is_new": true,
-      "detected_at": "2026-12-08T08:11:18.034878+00:00",
+      "detected_at": "2026-12-08T20:24:24.632336+00:00",
       "order_index": 0,
-      "priority_score": 0,
-      "is_priority": false,
-      "tags": []
+      "priority_score": 14,
+      "is_priority": true,
+      "tags": [
+        "necta"
+      ]
     },
     {
-      "heading": "Nov 3, 2026 10:27",
-      "body": "MATOKEO YA MTIHANI WA KUMALIZA ELIMU YA MSINGI (PSLE) 2026",
+      "heading": "Dec 8, 2026 13:18",
+      "body": "TANGAZO LA WIKI MAALUM YA NECTA YA HUDUMA KWA WATEJA",
       "link": "https://www.necta.go.tz/news/blog-single.html",
       "home_link": "https://www.necta.go.tz/news/all",
       "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
       "source": "NECTA",
       "category": "Education",
-      "published_at": "2026-11-03T10:27:00+00:00",
+      "published_at": "2026-12-08T13:18:00+00:00",
       "dated": true,
       "is_new": false,
       "detected_at": null,
       "order_index": 1,
-      "priority_score": 34,
+      "priority_score": 14,
       "is_priority": true,
       "tags": [
-        "matokeo",
-        "mtihani",
-        "psle"
+        "necta"
       ]
     },
     {
@@ -489,27 +482,6 @@
       ]
     },
     {
-      "heading": "MATOKEO YA MTIHANI WA KUMALIZA ELIMU YA MSINGI (PSLE) 2026",
-      "body": "| ARUSHA | DAR ES SALAAM | DODOMA |\n\n| IRINGA | KAGERA | KIGOMA |\n\n| KILIMANJARO | LINDI | MARA |\n\n| MBEYA | MOROGORO | MTWARA |\n\n| MWANZA | PWANI | RUKWA |\n\n| RUVUMA | SHINYANGA | SINGIDA |\n\n| TABORA | TANGA | MANYARA |\n\n| GEITA | KATAVI | NJOMBE |\n\n| SIMIYU | SONGWE |  |",
-      "link": "https://matokeo.necta.go.tz/results/2026/psle/psle.htm",
-      "home_link": "https://www.necta.go.tz/news/all",
-      "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
-      "source": "NECTA",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": false,
-      "detected_at": null,
-      "order_index": 0,
-      "priority_score": 34,
-      "is_priority": true,
-      "tags": [
-        "matokeo",
-        "mtihani",
-        "psle"
-      ]
-    },
-    {
       "heading": "University Institutions and Overseas Student Recruitment Agencies operating in Tanzania",
       "body": "Official public notice/document (University Institutions and Overseas Student Recruitment Agencies operating in Tanzania) from TCU. Employee Self Service The United Republic of Tanzania Tanzania Commission for Universities Universities for Prosperity Toggle main menu visibility Organisational Structure Almanac for Commission Meetings Executive Management Team Client Service Charter Corporate Social Responsibility Accreditation of Universities and Programmes Programme Accreditation Universities Registered in Tanzania Academic Programmes Offered in Universities in Tanzania Quality Assurance Forms Financial Reporting Formats...",
       "link": "https://tcu.go.tz/sites/default/files/public_notices/2026-11/PUBLIC%20NOTICE%20-%20NOVEMBER%2016%2C%202026.pdf",
@@ -544,6 +516,27 @@
       "priority_score": 0,
       "is_priority": false,
       "tags": []
+    },
+    {
+      "heading": "Mwanamuziki wa Uganda Jose Chameleone azikwa kwa heshima za kitaifa",
+      "body": "Mwanamuziki wa Uganda Jose Chameleone azikwa kwa heshima za kitaifa\n\nMwanamuziki mkongwe wa Uganda, Jose Chameleone, amezikwa katika makazi ya mababu zake yaliyopo Busaato, wilayani Mityana, katikati mwa Uganda, takriban kilomita 75 kutoka mji mkuu Kampala.\n\n- Ajali ya boti Uturuki: Wasanii wa Ethiopia wafariki, wengine wapotea\n\n- Mabaki ya miili ya watu 12 yaliyochukuliwa enzi za ukoloni yarudishwa Zimbabwe\n\n- Mwanamuziki wa Uganda Jose Chameleone azikwa kwa heshima za kitaifa\n\n- Simba, Yanga, Azam na Singida wapata wapinzani Kombe la Shirikisho\n\n- Syria inaadhimisha kumbukumbu ya miaka miwili ya kuanguka kwa Assad\n\n- Chama cha mrengo mkali...",
+      "link": "https://www.bbc.co.uk/swahili/live/ckd71j1vr8dqt?at_campaign=rss&at_medium=RSS",
+      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
+      "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/2457/live/be47b3c0-f31c-11f1-99b6-a35a62fa4264.jpg",
+      "source": "BBC News Swahili",
+      "category": "News & Media",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 0,
+      "priority_score": 30,
+      "is_priority": true,
+      "tags": [
+        "simba",
+        "yanga",
+        "azam"
+      ]
     },
     {
       "heading": "Scores",
@@ -639,9 +632,9 @@
       "tags": []
     },
     {
-      "heading": "STNA 2026 EXAM TIMETABLE",
-      "body": "THE NATIONAL EXAMINATIONS COUNCIL OF TANZANIA\n\nOrganization Structure\n\nSTNA 2026 EXAM TIMETABLE",
-      "link": "https://www.necta.go.tz/news/read/78",
+      "heading": "MATOKEO YA MTIHANI WA KUMALIZA ELIMU YA MSINGI (PSLE) 2026",
+      "body": "| ARUSHA | DAR ES SALAAM | DODOMA |\n\n| IRINGA | KAGERA | KIGOMA |\n\n| KILIMANJARO | LINDI | MARA |\n\n| MBEYA | MOROGORO | MTWARA |\n\n| MWANZA | PWANI | RUKWA |\n\n| RUVUMA | SHINYANGA | SINGIDA |\n\n| TABORA | TANGA | MANYARA |\n\n| GEITA | KATAVI | NJOMBE |\n\n| SIMIYU | SONGWE |  |",
+      "link": "https://matokeo.necta.go.tz/results/2026/psle/psle.htm",
       "home_link": "https://www.necta.go.tz/news/all",
       "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
       "source": "NECTA",
@@ -651,9 +644,13 @@
       "is_new": false,
       "detected_at": null,
       "order_index": 2,
-      "priority_score": 4,
-      "is_priority": false,
-      "tags": []
+      "priority_score": 34,
+      "is_priority": true,
+      "tags": [
+        "matokeo",
+        "mtihani",
+        "psle"
+      ]
     },
     {
       "heading": "Orodha ya waombaji waliodahiliwa zaidi ya Chuo kimoja au Program zaidi ya moja katika awamu ya tatu ya udahili na wale ambao hawakuthibitisha awamu zilizopita kwa mwaka wa masomo 2026/2027",
