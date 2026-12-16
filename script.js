@@ -65,7 +65,7 @@ const subjectData = {
 };
 
 // Point this to your live Python server hosting ai.py (GitHub Pages cannot run Python directly)
-const AI_BACKEND_BASE = window.AI_BACKEND_BASE || "https://sefusef.github.io/Welearn/ai.py";
+const AI_BACKEND_BASE = "https://pro-pdf-suite.onrender.com/ai.py";
 
 function syncResources() {
     const select = document.getElementById('in-res');
