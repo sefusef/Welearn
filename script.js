@@ -107,37 +107,117 @@ function updateSubjectData() {
 function autoFillLesson(subject, start, end, className) {
     const subInput = document.getElementById('in-subject');
 
-    if (subInput && subject) {
-        const incoming = subject.trim().toUpperCase();
-        let matchFound = "";
+    const subjectAliases = {
+        "ARTS & SPORTS": "ARTS AND SPORTS",
+        "ARTS AND SPORT": "ARTS AND SPORTS",
+        "SPORTS AND ARTS": "ARTS AND SPORTS",
+        "SPORTS & ARTS": "ARTS AND SPORTS",
+        "CIVIC & MORAL": "CIVIC AND MORAL",
+        "CIVIC AND MORAL EDUCATION": "CIVIC AND MORAL",
+        "CIVICS": "CIVIC AND MORAL",
+        "HISTORY": "HISTORIA YA TANZANIA NA MAADILI",
+        "HISTORIA": "HISTORIA YA TANZANIA NA MAADILI",
+        "HISTORIA YA TANZANIA": "HISTORIA YA TANZANIA NA MAADILI",
+        "HISTORIA NA MAADILI": "HISTORIA YA TANZANIA NA MAADILI",
+        "MATH": "MATHEMATICS",
+        "MATHS": "MATHEMATICS",
+        "VOCATIONAL": "VOCATIONAL SKILLS"
+    };
 
-        for (let key in subjectData) {
-            if (key === incoming || incoming.includes(key) || key.includes(incoming)) {
-                matchFound = key;
-                break;
+    const normalizeText = (str) =>
+        str
+            .trim()
+            .toUpperCase()
+            .replace(/\s*&\s*/g, " AND ")
+            .replace(/[^A-Z0-9\s]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+    if (subInput && subject) {
+        const incoming = normalizeText(subject);
+        let matchFound = subjectAliases[incoming] || "";
+
+        // 1. Exact or normalized key match in subjectData
+        if (!matchFound) {
+            for (const key in subjectData) {
+                if (normalizeText(key) === incoming) {
+                    matchFound = key;
+                    break;
+                }
+            }
+        }
+
+        // 2. Partial match against subjectData keys and select options
+        if (!matchFound) {
+            for (const key in subjectData) {
+                const normKey = normalizeText(key);
+                if (incoming.includes(normKey) || normKey.includes(incoming)) {
+                    matchFound = key;
+                    break;
+                }
+            }
+        }
+
+        // 3. Fallback: match against <select id="in-subject"> option values/text
+        if (!matchFound && subInput.options) {
+            for (const opt of subInput.options) {
+                const normOptVal = normalizeText(opt.value || "");
+                const normOptText = normalizeText(opt.textContent || "");
+                if (
+                    normOptVal === incoming ||
+                    normOptText === incoming ||
+                    (incoming.length > 2 && (normOptVal.includes(incoming) || normOptText.includes(incoming)))
+                ) {
+                    if (subjectData[opt.value]) {
+                        matchFound = opt.value;
+                    } else {
+                        subInput.value = opt.value;
+                    }
+                    break;
+                }
             }
         }
 
         if (matchFound) {
             subInput.value = matchFound;
-            updateSubjectData();
+            if (typeof updateSubjectData === "function") {
+                updateSubjectData();
+            }
+        } else {
+            console.warn("autoFillLesson: No matching subject found for:", subject);
         }
     }
 
     const formatForInput = (timeStr) => {
-        if (!timeStr) return "";
-        const parts = timeStr.split(':');
-        if (parts.length < 2) return timeStr;
-        const hh = parts[0].padStart(2, '0');
-        const mm = parts[1].padStart(2, '0');
+        if (!timeStr || typeof timeStr !== "string") return "";
+        const clean = timeStr.trim().split(/[-–]/)[0].trim(); // handles "08:00 - 08:40" if passed
+        const parts = clean.split(':');
+        if (parts.length < 2) return clean;
+        const hh = parts[0].trim().padStart(2, '0');
+        const mm = parts[1].trim().padStart(2, '0');
         return `${hh}:${mm}`;
     };
 
-    if (document.getElementById('in-time')) document.getElementById('in-time').value = formatForInput(start);
-    if (document.getElementById('in-end-time')) document.getElementById('in-end-time').value = formatForInput(end);
-    if (document.getElementById('in-class')) document.getElementById('in-class').value = className;
+    const startInput = document.getElementById('in-time');
+    if (startInput && start) {
+        const formattedStart = formatForInput(start);
+        if (formattedStart) startInput.value = formattedStart;
+    }
 
-    loadSettings();
+    const endInput = document.getElementById('in-end-time');
+    if (endInput && end) {
+        const formattedEnd = formatForInput(end);
+        if (formattedEnd) endInput.value = formattedEnd;
+    }
+
+    const classInput = document.getElementById('in-class');
+    if (classInput && className !== undefined && className !== null) {
+        classInput.value = className;
+    }
+
+    if (typeof loadSettings === "function") {
+        loadSettings();
+    }
 }
 
 function saveSettings() {
@@ -2566,55 +2646,156 @@ function triggerPrint() {
     }
 }
 
+function collectActiveStylesHtml() {
+    let styleTags = "";
+    document.querySelectorAll("style").forEach((st) => {
+        styleTags += `<style>${st.innerHTML}</style>\n`;
+    });
+    document.querySelectorAll('link[rel="stylesheet"]').forEach((lnk) => {
+        if (lnk.href) {
+            styleTags += `<link rel="stylesheet" href="${lnk.href}">\n`;
+        }
+    });
+    return styleTags;
+}
+
 async function saveWordDocument() {
-    const el = document.getElementById('outputBox');
+    const el = document.getElementById("outputBox");
     if (!el) return;
 
     const containerClone = el.cloneNode(true);
-    const svgElements = Array.from(containerClone.querySelectorAll('svg'));
 
+        // Convert inline SVGs to crisp PNG data images with explicit dimensions
+    const svgElements = Array.from(containerClone.querySelectorAll("svg"));
     for (const svg of svgElements) {
         try {
             const rect = svg.getBoundingClientRect();
-            const width = svg.getAttribute('width') || rect.width || 400;
-            const height = svg.getAttribute('height') || rect.height || 200;
-            svg.setAttribute('width', width);
-            svg.setAttribute('height', height);
+            const width = Math.round(Number(svg.getAttribute("width")) || rect.width || 400);
+            const height = Math.round(Number(svg.getAttribute("height")) || rect.height || 200);
+            svg.setAttribute("width", width);
+            svg.setAttribute("height", height);
+            if (!svg.getAttribute("viewBox")) {
+                svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+            }
+
             const xml = new XMLSerializer().serializeToString(svg);
-            const svgBase64 = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(xml)));
-            const img = document.createElement('img');
-            img.src = svgBase64;
+            const svgBase64 =
+                "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(xml)));
+
+            // Rasterise SVG to PNG so LibreOffice renders it reliably in .docx
+            const pngDataUrl = await new Promise((resolve) => {
+                const tmpImg = new Image();
+                tmpImg.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(tmpImg, 0, 0, width, height);
+                    resolve(canvas.toDataURL("image/png"));
+                };
+                tmpImg.onerror = () => resolve(svgBase64);
+                tmpImg.src = svgBase64;
+            });
+
+            const img = document.createElement("img");
+            img.src = pngDataUrl;
             img.width = width;
             img.height = height;
-            img.style.cssText = `width:${width}px; height:${height}px; display:block; margin:10px auto;`;
+            img.style.cssText = `width:${width}px; height:${height}px; max-width:100%; display:block; margin:10px auto;`;
             svg.parentNode.replaceChild(img, svg);
         } catch (err) {
-            console.error("SVG Conversion error:", err);
+            console.error("SVG conversion error:", err);
         }
     }
 
-    containerClone.querySelectorAll('img').forEach(img => {
-        img.style.maxWidth = '100%';
-        img.style.height = 'auto';
-        img.style.display = 'block';
-        img.style.margin = '10px auto';
+    containerClone.querySelectorAll("img").forEach((img) => {
+        img.style.maxWidth = "100%";
+        img.style.height = "auto";
+        img.style.display = "block";
+        img.style.margin = "10px auto";
     });
 
-    const rawTopic = document.getElementById('examTopic')?.value || document.getElementById('noteTopic')?.value || '';
-    const cleanTopic = rawTopic.trim().replace(/[^a-zA-Z0-9_\-]/g, '_');
+    const rawTopic =
+        document.getElementById("examTopic")?.value ||
+        document.getElementById("noteTopic")?.value ||
+        "";
+    const cleanTopic = rawTopic.trim().replace(/[^a-zA-Z0-9_\-]/g, "_") || "Academic_Document";
     const timeStamp = new Date().toISOString().slice(0, 10);
-    const dynamicFileName = cleanTopic ? `${cleanTopic}_${timeStamp}.doc` : `Wonderz_Academic_${timeStamp}.doc`;
+    const fileName = `${cleanTopic}_${timeStamp}.docx`;
 
-    showLoading("Creating Word File", "Generating document on server...");
+    const fullStyledHtml = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  ${collectActiveStylesHtml()}
+  <style>
+    @page { size: A4; margin: 12mm; }
+    body {
+      font-family: 'DejaVu Sans', 'Calibri', Arial, sans-serif;
+      color: #111111;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+    .no-print { display: none !important; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #000000; padding: 6px 8px; }
+  </style>
+</head>
+<body>
+  <div id="outputBox" class="${el.className || ""}">${containerClone.innerHTML}</div>
+</body>
+</html>`;
+
+    const hasAndroidBridge = Boolean(
+        window.AndroidPrint && typeof window.AndroidPrint.saveWordToDevice === "function"
+    );
+
+    showLoading("Creating Word File", "Matching PDF layout on server...");
     try {
-        await createWordOnServer(containerClone.innerHTML, dynamicFileName);
+        const response = await fetch(`${AI_BACKEND_BASE}/convert/word`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                html: fullStyledHtml,
+                filename: fileName,
+                asDocx: true,
+                asBase64: hasAndroidBridge,
+            }),
+        });
+
+        if (!response.ok) {
+            const err = await response.json().catch(() => ({}));
+            throw new Error(err.error || "Server Word conversion failed");
+        }
+
+        if (hasAndroidBridge) {
+            const payload = await response.json();
+            if (window.AndroidPrint.saveWordToDevice.length >= 2) {
+                window.AndroidPrint.saveWordToDevice(payload.base64, payload.filename || fileName);
+            } else {
+                window.AndroidPrint.saveWordToDevice(payload.base64);
+            }
+            return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
     } catch (err) {
         alert("Save Word Error: " + err.message);
     } finally {
         hideLoading();
     }
 }
-
 // --- REPORT DASHBOARD LOGIC ---
 let currentClassStudents = [];
 let currentClassMarks = [];
