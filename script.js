@@ -13,7 +13,7 @@ const subjectData = {
         res: ["Graph papers", "Geometric sets","Map", "Globe","Ruler","Soil","Water","Chart","Graph","Diagram","Cards","Environment", "First aid tools","Weather measuring tools","Metric measurement tools"],
         ref: ["Taasisi ya Elimu Tanzania(2026), Historia ya Tanzania na Maadili Kitabu cha Mwanafunzi Darasa la 6. Taasisi ya Elimu Tanzania","Taasisi ya Elimu Tanzania(2025),Historia na Maadili Kitabu cha Mwanafunzi Darasa la 5.Taasisi ya Elimu Tanzania.","Taasisi ya Elimu Tanzania(2024),Historia na Maadili Kitabu cha Mwanafunzi Darasa la 4.Taasisi ya Elimu Tanzania.","Taasisi ya Elimu Tanzania(2023),Historia na Maadili Kitabu cha Mwanafunzi Darasa la 3.Taasisi ya Elimu Tanzania.",]
     },
-    "ARTS&SPORTS": {
+    "ARTS AND SPORTS": {
         mcomp: ["Create works of art","Improve health, skills, and competitiveness","Demonstrate mastery of exhibition skills in arts and sports"],
         scomp: ["Demonstrate mastery of the basics of singing and acting", "Create images", "Create various shapes", "Create objects by using various unconventional materials", "Demonstrate mastery of physical exercises", "Play traditional games", "Play modern sports", "Participate in sports and arts exhibitions"],
         mact: "Examine map reading and solar system",
@@ -48,7 +48,7 @@ const subjectData = {
         res: ["Graph papers", "Geometric sets","Map", "Globe","Ruler","Soil","Water","Chart","Graph","Diagram","Cards","Environment", "First aid tools","Weather measuring tools","Metric measurement tools"],
         ref: ["Tanzania institute of Education (2026),English Pupil's Book Standard 6. Tanzania Institute of Education.","Tanzania institute of education(2025),English Pupil's Book Standard 5.Tanzania institute of Education.","Tanzania institute of education(2024),English Pupil's Book Standard 4.Tanzania institute of Education.","Tanzania institute of education(2023),English Pupil's Book Standard 3.Tanzania institute of Education."]
     },
-    "CIVIC&MORAL": {
+    "CIVIC AND MORAL": {
         mcomp: ["Respecting the community", "Valuing the community", "Being responsible", "Being a persevering person", "Being a person of integrity", "Promoting peace and harmony"],
         scomp: ["Loving oneself and others", "Being proud of his or her school", "Loving Tanzania by cherishing her values, symbols and culture", "Taking care of oneself and others", "Protecting the environment", "Building good relationships with others in the community", "Protecting the resources and interests of the country", "Managing his or her school and household tasks", "Obeying rules and regulations in doing his or her daily activities", "Being self-disciplined", "Co-operating with others in performing household and school tasks", "Handling challenges in daily life", "Being optimistic about achievement of objectives", "Learning by analysing issues critically", "Being trusted in the community", "Fulfilling responsibilities with transparency and honesty", "Standing up for other people's rights", "Interacting with people from different cultures and backgrounds", "Respecting the cultures and ideologies of other people", "Building good relations with people from other countries"],
         mact: "Developing listening and speaking skills",
