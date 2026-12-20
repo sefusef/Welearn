@@ -2224,9 +2224,7 @@ window.processDocument = async function() {
         } else {
             output.innerHTML = textResult;
             setupDualActionExportRow('word');
-            const cleanTopic = (document.getElementById('examTopic')?.value || document.getElementById('noteTopic')?.value || 'Typed_Document')
-                .trim().replace(/[^a-zA-Z0-9_\-]/g, '_') || 'Typed_Document';
-            await createWordOnServer(textResult, `${cleanTopic}_${new Date().toISOString().slice(0, 10)}.doc`);
+            
         }
     } catch (error) {
         console.error(error);
