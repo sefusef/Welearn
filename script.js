@@ -8,10 +8,10 @@ const subjectData = {
     },
     "HISTORIA YA TANZANIA NA MAADILI": {
         mcomp: ["Kulinda historia ya Tanzania, urithi na maadili ya Taifa","Kumudu historia ya Tanzania na Maadili kabla ya ukoloni","Kumudu historia ya Tanzania na maadili wakati wa ukoloni 1890-1960","Kumudu historia ya ujenzi wa Taifa na maadili katika kipindi cha 1961-1966","Kutathmini ujenzi wa Taifa na maadili wakati wa Azimio la Arusha 1967-1985","Kutathmini historia ya Tanzania na maadili wakati wa uliberali 1986 hadi sasa"],
-        scomp: ["Kumudu dhana ya historia ya Tanzania, urithi na maadili.", "Kumudu maarifa ya jamii inayomzunguka.","Kutumia maarifa na ujuzi wa jamii inayomzunguka kusimulia asili, urithi na maadili ya jamii husika.","Kutumia maarifa na ujuzi wa jamii inayomzunguka kusimulia asili, urithi na maadili ya jamii husika.","Kutathmini ushirikiano baina ya jamii za Kitanzania katika kujenga uhusiano wa kijamii na kiuchumi.","Kuelezea mifumo mbalimbali ya utunzaji na ukuzaji wa maadili ya jamii za Kitanzania kabla ya ukoloni.","Kuelezea maendeleo ya jamii za Kitanzania na maadili yake kabla ya ukoloni.","Kuelezea historia ya Tanzania na urithi wakati wa ukoloni.","Kulinganisha mabadiliko na mwendelezo wa maadili kabla na wakati wa ukoloni.","Kuelezea jitihada za kulinda maadili ya Kitanzania dhidi ya maadili ya kigeni yaliyoletwa wakati wa ukoloni.","Kumudu historia ya ujenzi wa Taifa na maadili mara baada ya uhuru katika kipindi cha 1961-1966.","Kuelezea mchango wa Tunu na Alama za Taifa katika kujenga umoja wa kitaifa na uzalendo.","Kutumia Alama za Taifa kama utambulisho wa Tanzania.","Kuelezea misingi na maadili ya Azimio la Arusha na Siasa ya Ujamaa na Kujitegemea","Kuelezea mchango wa Tanzania katika mapambano dhidi ya ukoloni na ukandamizaji.","Kufafanua dhana ya uliberali kwa kuhusianisha na maadili ya Kitanzania.","Kutumia maarifa na ujuzi wa historia ya Tanzania na maadili kufanya uamuzi sahihi katika nyakati za uliberali."],
+        scomp: ["Kumudu dhana ya historia ya Tanzania, urithi na maadili.", "Kumudu maarifa ya jamii inayomzunguka.","Kutumia maarifa na ujuzi wa jamii inayomzunguka kusimulia asili, urithi na maadili ya jamii husika.","Kutathmini ushirikiano baina ya jamii za Kitanzania katika kujenga uhusiano wa kijamii na kiuchumi.","Kuelezea mifumo mbalimbali ya utunzaji na ukuzaji wa maadili ya jamii za Kitanzania kabla ya ukoloni.","Kuelezea maendeleo ya jamii za Kitanzania na maadili yake kabla ya ukoloni.","Kuelezea historia ya Tanzania na urithi wakati wa ukoloni.","Kulinganisha mabadiliko na mwendelezo wa maadili kabla na wakati wa ukoloni.","Kuelezea jitihada za kulinda maadili ya Kitanzania dhidi ya maadili ya kigeni yaliyoletwa wakati wa ukoloni.","Kumudu historia ya ujenzi wa Taifa na maadili mara baada ya uhuru katika kipindi cha 1961-1966.","Kuelezea mchango wa Tunu na Alama za Taifa katika kujenga umoja wa kitaifa na uzalendo.","Kutumia Alama za Taifa kama utambulisho wa Tanzania.","Kuelezea misingi na maadili ya Azimio la Arusha na Siasa ya Ujamaa na Kujitegemea","Kuelezea mchango wa Tanzania katika mapambano dhidi ya ukoloni na ukandamizaji.","Kufafanua dhana ya uliberali kwa kuhusianisha na maadili ya Kitanzania.","Kutumia maarifa na ujuzi wa historia ya Tanzania na maadili kufanya uamuzi sahihi katika nyakati za uliberali."],
         mact: "Examine map reading and solar system",
         res: ["Graph papers", "Geometric sets","Map", "Globe","Ruler","Soil","Water","Chart","Graph","Diagram","Cards","Environment", "First aid tools","Weather measuring tools","Metric measurement tools"],
-        ref: ["Taasisi ya Elimu Tanzania(2026), Historia ya Tanzania na Maadili Kitabu cha Mwanafunzi Darasa la 6. Taasisi ya Elimu Tanzania","Taasisi ya Elimu Tanzania(2025),Historia na Maadili Kitabu cha Mwanafunzi Darasa la 5.Taasisi ya Elimu Tanzania.","Taasisi ya Elimu Tanzania(2024),Historia na Maadili Kitabu cha Mwanafunzi Darasa la 4.Taasisi ya Elimu Tanzania.","Taasisi ya Elimu Tanzania(2023),Historia na Maadili Kitabu cha Mwanafunzi Darasa la 3.Taasisi ya Elimu Tanzania.",]
+        ref: ["Taasisi ya Elimu Tanzania(2026), Historia ya Tanzania na Maadili Kitabu cha Mwanafunzi Darasa la 6. Taasisi ya Elimu Tanzania","Taasisi ya Elimu Tanzania(2025),Historia na Maadili Kitabu cha Mwanafunzi Darasa la 5.Taasisi ya Elimu Tanzania.","Taasisi ya Elimu Tanzania(2024),Historia na Maadili Kitabu cha Mwanafunzi Darasa la 4.Taasisi ya Elimu Tanzania.","Taasisi ya Elimu Tanzania(2023),Historia na Maadili Kitabu cha Mwanafunzi Darasa la 3.Taasisi ya Elimu Tanzania."]
     },
     "ARTS AND SPORTS": {
         mcomp: ["Create works of art","Improve health, skills, and competitiveness","Demonstrate mastery of exhibition skills in arts and sports"],
@@ -25,11 +25,11 @@ const subjectData = {
         scomp: ["Demonstrate an elementary understanding of scientific theories", "Make simple scientific observations", "Demonstrate a basic understanding of types of energy and their uses", "Conduct elementary scientific experiments", "Use ICT for learning", "Design simple computer programmes"],
         mact: "Examine map reading and solar system",
         res: ["Graph papers", "Geometric sets","Map", "Globe","Ruler","Soil","Water","Chart","Graph","Diagram","Cards","Environment", "First aid tools","Weather measuring tools","Metric measurement tools"],
-        ref: ["Tanzania institute of Education (2026),Geography Pupil's Book Standard 6. Tanzania Institute of Education.","Tanzania institute of education(2025),Science Pupil's Book Standard 5.Tanzania institute of Education.","Tanzania institute of education(2024),Science Pupil's Book Standard 4.Tanzania institute of Education.","Tanzania institute of education(2023),Science Pupil's Book Standard 3.Tanzania institute of Education."]
+        ref: ["Tanzania institute of Education (2026),Science Pupil's Book Standard 6. Tanzania Institute of Education.","Tanzania institute of education(2025),Science Pupil's Book Standard 5.Tanzania institute of Education.","Tanzania institute of education(2024),Science Pupil's Book Standard 4.Tanzania institute of Education.","Tanzania institute of education(2023),Science Pupil's Book Standard 3.Tanzania institute of Education."]
     },
     "GEOGRAPHY": {
         mcomp: ["Demonstrate mastery of an elementary knowledge of maps and the solar system","Demonstrate mastery of an elementary knowledge of the earth’s relief and the available resources","Demonstrate mastery of an elementary knowledge of human geography","Demonstrate mastery of an elementary knowledge of environmental conservation"],
-        scomp: ["Use maps in daily life", "Demonstrate an elementary understanding of the solar system", "Demonstrate an elementary understanding of the earth’s relief", "Demonstrate an elementary understanding of the major natural resources of Tanzania", "Demonstrate an elementary understanding of the relationship between the resources and development", "Demonstrate an elementary understanding of the sources of population and settlements data", "Demonstrate an elementary understanding of the sources of population and settlements data", "Demonstrate an elementary understanding of the relationship between population distribution and resource utilisation", "Demonstrate an elementary understanding of environmental conservation", "Demonstrate an elementary understanding of the concept of climate and its relationship with economic activities"],
+        scomp: ["Use maps in daily life", "Demonstrate an elementary understanding of the solar system", "Demonstrate an elementary understanding of the earth’s relief", "Demonstrate an elementary understanding of the major natural resources of Tanzania", "Demonstrate an elementary understanding of the relationship between the resources and development", "Demonstrate an elementary understanding of the sources of population and settlements data", "Demonstrate an elementary understanding of the relationship between population distribution and resource utilisation", "Demonstrate an elementary understanding of environmental conservation", "Demonstrate an elementary understanding of the concept of climate and its relationship with economic activities"],
         mact: "Examine map reading and solar system",
         res: ["Graph papers", "Geometric sets","Map", "Globe","Ruler","Soil","Water","Chart","Graph","Diagram","Cards","Environment", "First aid tools","Weather measuring tools","Metric measurement tools"],
         ref: ["Tanzania institute of Education (2026),Geography Pupil's Book Standard 6. Tanzania Institute of Education.","Tanzania institute of education(2025),Geography Pupil's Book Standard 5.Tanzania institute of Education.","Tanzania institute of education(2024),Geography Pupil's Book Standard 4.Tanzania institute of Education.","Tanzania institute of education(2023),Geography Pupil's Book Standard 3.Tanzania institute of Education."]
@@ -43,7 +43,7 @@ const subjectData = {
     },
     "ENGLISH": {
         mcomp: ["Demonstrate mastery of basic English Language skills","Comprehend oral and written information","Communicate effectively in different contexts"],
-        scomp: ["Develop listening and speaking skills", "Develop phonemic awareness and pronunciation of English letters", "Develop vocabulary by relating words with objects in the environment", "Use appropriate grammar and vocabulary both orally and in writing", "Comprehend information presented orally", "Construct meaning from simple texts", "Construct meaning from simple texts", "Respond appropriately in a familiar communicative context", "Read appropriately a variety of simple texts", "Demonstrate knowledge of the basic features of spoken language", "Produce short and basic oral messages with a logical structure and intelligible pronunciation", "Produce short written messages using appropriate grammar and vocabulary", "Demonstrate basic skills in creative writing"],
+        scomp: ["Develop listening and speaking skills", "Develop phonemic awareness and pronunciation of English letters", "Develop vocabulary by relating words with objects in the environment", "Use appropriate grammar and vocabulary both orally and in writing", "Comprehend information presented orally", "Construct meaning from simple texts", "Respond appropriately in a familiar communicative context", "Read appropriately a variety of simple texts", "Demonstrate knowledge of the basic features of spoken language", "Produce short and basic oral messages with a logical structure and intelligible pronunciation", "Produce short written messages using appropriate grammar and vocabulary", "Demonstrate basic skills in creative writing"],
         mact: "Developing listening and speaking skills",
         res: ["Graph papers", "Geometric sets","Map", "Globe","Ruler","Soil","Water","Chart","Graph","Diagram","Cards","Environment", "First aid tools","Weather measuring tools","Metric measurement tools"],
         ref: ["Tanzania institute of Education (2026),English Pupil's Book Standard 6. Tanzania Institute of Education.","Tanzania institute of education(2025),English Pupil's Book Standard 5.Tanzania institute of Education.","Tanzania institute of education(2024),English Pupil's Book Standard 4.Tanzania institute of Education.","Tanzania institute of education(2023),English Pupil's Book Standard 3.Tanzania institute of Education."]
@@ -61,8 +61,160 @@ const subjectData = {
         mact: "Developing listening and speaking skills",
         res: ["Graph papers", "Geometric sets","Map", "Globe","Ruler","Soil","Water","Chart","Graph","Diagram","Cards","Environment", "First aid tools","Weather measuring tools","Metric measurement tools"],
         ref: ["Tanzania institute of Education (2026),Social Studies Pupil's Book Standard 6. Tanzania Institute of Education.","Tanzania institute of education(2025),Social Studies Pupil's Book Standard 5.Tanzania institute of Education.","Tanzania institute of education(2024),Social Studies Pupil's Book Standard 4.Tanzania institute of Education.","Tanzania institute of education(2023),Social Studies Pupil's Book Standard 3.Tanzania institute of Education."]
+    },
+    // --- SECONDARY SUBJECTS ---
+    "PHYSICS": {
+        mcomp: ["Apply principles of mechanics and properties of matter", "Apply concepts of heat, light, sound, and waves", "Apply principles of electricity, magnetism, and electronics"],
+        scomp: ["Measure physical quantities accurately", "Apply Newton's laws of motion", "Analyse energy, work, and power", "Explain behaviour of light and sound waves", "Construct and analyse electric circuits", "Explain electromagnetic induction and modern physics"],
+        mact: "Conduct laboratory experiment and record observations",
+        res: ["Lab apparatus", "Ruler", "Stopwatch", "Ammeter", "Voltmeter", "Multimeter", "Prism", "Lenses", "Weights", "Spring balance", "Chart", "Diagram"],
+        ref: ["Tanzania Institute of Education (TIE), Physics for Secondary Schools Student's Book Form 1–6."]
+    },
+    "CHEMISTRY": {
+        mcomp: ["Demonstrate mastery of atomic structure and chemical bonding", "Apply principles of chemical reactions and stoichiometry", "Apply organic and inorganic chemistry in daily life"],
+        scomp: ["Perform qualitative and quantitative analysis", "Balance chemical equations", "Calculate molar concentrations and yields", "Prepare and test common gases", "Classify organic compounds and their reactions", "Apply industrial chemistry processes"],
+        mact: "Conduct volumetric titration and qualitative tests",
+        res: ["Test tubes", "Beakers", "Burette", "Pipette", "Periodic Table", "Reagents", "Bunsen burner", "Chart", "Lab safety gear"],
+        ref: ["Tanzania Institute of Education (TIE), Chemistry for Secondary Schools Student's Book Form 1–6."]
+    },
+    "BIOLOGY": {
+        mcomp: ["Understand cell structure, classification, and ecology", "Understand human anatomy, physiology, and health", "Apply principles of genetics, reproduction, and evolution"],
+        scomp: ["Observe cells under a microscope", "Classify living organisms into kingdoms", "Explain nutrition, respiration, and transport systems", "Describe reproduction and growth", "Analyse inheritance patterns", "Design ecological conservation strategies"],
+        mact: "Examine biological specimens and draw labelled diagrams",
+        res: ["Microscope", "Prepared slides", "Specimens", "Charts", "Models", "Hand lens", "First aid tools"],
+        ref: ["Tanzania Institute of Education (TIE), Biology for Secondary Schools Student's Book Form 1–6."]
+    },
+    "BASIC MATHEMATICS": {
+        mcomp: ["Apply algebraic, geometric, and trigonometric concepts", "Apply probability, statistics, and financial math", "Model and solve real-life problems mathematically"],
+        scomp: ["Solve linear and quadratic equations", "Apply ratios, proportions, and rates", "Calculate area, perimeter, and volume", "Use trigonometric ratios and identities", "Interpret statistical graphs and measures", "Compute matrices, vectors, and transformations"],
+        mact: "Solve structured problems and plot graphs",
+        res: ["Graph papers", "Geometric sets", "Mathematical tables", "Scientific calculator", "Ruler", "Chart"],
+        ref: ["Tanzania Institute of Education (TIE), Basic Mathematics for Secondary Schools Student's Book Form 1–4."]
+    },
+    "ADDITIONAL MATHEMATICS": {
+        mcomp: ["Apply advanced algebra, calculus, and coordinate geometry", "Solve problems involving vectors, mechanics, and probability"],
+        scomp: ["Differentiate and integrate functions", "Apply binomial and logarithmic theorems", "Solve differential equations", "Analyse probability distributions"],
+        mact: "Derive and apply calculus theorems",
+        res: ["Graph papers", "Scientific calculator", "Formula sheet", "Chart"],
+        ref: ["Tanzania Institute of Education (TIE), Additional Mathematics for Secondary Schools."]
+    },
+    "ADVANCED MATHEMATICS": {
+        mcomp: ["Apply pure and applied mathematics at A-Level", "Model real-world phenomena using calculus and linear algebra"],
+        scomp: ["Apply complex numbers and matrices", "Perform advanced differentiation and integration", "Analyse probability and statistics", "Solve differential equations and mechanics problems"],
+        mact: "Work through structured A-Level derivations",
+        res: ["Graph papers", "Scientific calculator", "Mathematical tables", "Chart"],
+        ref: ["Tanzania Institute of Education (TIE), Advanced Mathematics Form 5–6."]
+    },
+    "CIVICS": {
+        mcomp: ["Promote good governance, human rights, and democracy", "Apply economic and social development principles in Tanzania"],
+        scomp: ["Explain the structure of government", "Analyse democratic principles and elections", "Promote human rights and gender equality", "Evaluate poverty alleviation and development strategies"],
+        mact: "Group debate and case study analysis",
+        res: ["Constitution of Tanzania", "Charts", "News articles", "Reference books"],
+        ref: ["Tanzania Institute of Education (TIE), Civics for Secondary Schools Form 1–4."]
+    },
+    "HISTORY": {
+        mcomp: ["Analyse African and world historical developments", "Evaluate colonialism, liberation struggles, and post-independence growth"],
+        scomp: ["Describe pre-colonial African societies", "Analyse the impact of colonialism in Africa", "Evaluate nationalist movements and independence", "Assess world wars and globalization"],
+        mact: "Timeline construction and source analysis",
+        res: ["Historical maps", "Timelines", "Charts", "Primary source excerpts"],
+        ref: ["Tanzania Institute of Education (TIE), History for Secondary Schools Form 1–6."]
+    },
+    "BOOKKEEPING": {
+        mcomp: ["Record financial transactions accurately using double-entry", "Prepare trial balances and final accounts"],
+        scomp: ["Record entries in journals and ledgers", "Prepare cash books and bank reconciliations", "Prepare income statements and balance sheets"],
+        mact: "Post ledger accounts and balance trial balance",
+        res: ["Ledger sheets", "Calculator", "Sample invoices", "Receipt books"],
+        ref: ["Tanzania Institute of Education (TIE), Bookkeeping for Secondary Schools."]
+    },
+    "COMMERCE": {
+        mcomp: ["Apply business, trade, and entrepreneurship principles", "Understand banking, insurance, and warehousing"],
+        scomp: ["Classify production and trade activities", "Explain transport, communication, and insurance", "Analyse business ownership structures"],
+        mact: "Case study on local business enterprises",
+        res: ["Charts", "Sample business documents", "Case study sheets"],
+        ref: ["Tanzania Institute of Education (TIE), Commerce for Secondary Schools."]
+    },
+    "ECONOMICS": {
+        mcomp: ["Apply microeconomic and macroeconomic theory", "Evaluate Tanzanian and global economic policies"],
+        scomp: ["Analyse demand, supply, and market equilibrium", "Compute national income and inflation metrics", "Evaluate monetary and fiscal policies"],
+        mact: "Draw and interpret economic graphs",
+        res: ["Graph papers", "Economic data tables", "Charts", "Calculator"],
+        ref: ["Tanzania Institute of Education (TIE), Economics for Secondary Schools Form 5–6."]
+    },
+    "GENERAL STUDIES": {
+        mcomp: ["Develop critical thinking, ethics, and civic awareness", "Analyse contemporary global and Tanzanian issues"],
+        scomp: ["Analyse philosophy and religion in society", "Evaluate science, technology, and development", "Discuss international relations and democracy"],
+        mact: "Essay writing and seminar presentation",
+        res: ["Articles", "Policy documents", "Charts", "Reference texts"],
+        ref: ["Tanzania Institute of Education (TIE), General Studies for Secondary Schools Form 5–6."]
+    },
+    "ICT": {
+        mcomp: ["Use computer systems and productivity software effectively", "Apply programming, networking, and digital safety skills"],
+        scomp: ["Operate OS and office applications", "Design simple web pages or programs", "Maintain cybersecurity and safe internet use"],
+        mact: "Hands-on computer lab practical exercise",
+        res: ["Computers", "Projector", "Internet", "Software tools", "Diagrams"],
+        ref: ["Tanzania Institute of Education (TIE), Information and Computer Studies for Secondary Schools."]
+    },
+    "AGRICULTURE": {
+        mcomp: ["Apply modern crop and livestock production principles", "Practice sustainable soil and farm management"],
+        scomp: ["Analyse soil properties and conservation", "Demonstrate crop husbandry techniques", "Describe livestock management practices"],
+        mact: "Practical farm plot or specimen observation",
+        res: ["Soil samples", "Farm tools", "Seeds", "Charts", "Environment"],
+        ref: ["Tanzania Institute of Education (TIE), Agriculture for Secondary Schools."]
     }
 };
+
+// Unified Primary & Secondary Class List
+const ALL_CLASSES = [
+    "Standard I", "Standard II", "Standard III", "Standard IV", "Standard V", "Standard VI", "Standard VII",
+    "III", "IV", "V", "VI", "VII A", "VII B",
+    "Form I", "Form II", "Form III", "Form IV", "Form V", "Form VI"
+];
+
+const SECONDARY_TIMETABLE_CLASSES = ["Form I", "Form II", "Form III", "Form IV", "Form V", "Form VI"];
+const PRIMARY_TIMETABLE_CLASSES = ["III", "IV", "V", "VI", "VII A", "VII B"];
+
+const ALL_SUBJECTS = Object.keys(subjectData).concat([
+    "VOCATIONAL SKILLS",
+    "ACCOUNTANCY",
+    "LITERATURE IN ENGLISH",
+    "FRENCH",
+    "ARABIC",
+    "COMPUTER SCIENCE",
+    "FOOD AND NUTRITION",
+    "TEXTILE AND DRESSMAKING"
+]);
+
+function populateClassAndSubjectDropdowns() {
+    const classSelectIds = ['in-class', 'sis-student-class', 'filter-class', 'fee-class-filter', 'class-select'];
+    classSelectIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.tagName !== 'SELECT') return;
+        const existingValues = new Set(Array.from(el.options).map(o => o.value.trim().toUpperCase()));
+        ALL_CLASSES.forEach(cls => {
+            if (!existingValues.has(cls.toUpperCase())) {
+                const opt = document.createElement('option');
+                opt.value = cls;
+                opt.textContent = cls;
+                el.appendChild(opt);
+            }
+        });
+    });
+
+    const subjectSelectIds = ['in-subject', 'mark-subject-select', 'examSubject', 'spinnerSubject'];
+    subjectSelectIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.tagName !== 'SELECT') return;
+        const existingValues = new Set(Array.from(el.options).map(o => o.value.trim().toUpperCase()));
+        ALL_SUBJECTS.forEach(sub => {
+            if (!existingValues.has(sub.toUpperCase())) {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                el.appendChild(opt);
+            }
+        });
+    });
+}
 
 // Point this to your live Python server hosting ai.py (GitHub Pages cannot run Python directly)
 const AI_BACKEND_BASE = "https://pro-pdf-suite.onrender.com/ai.py";
@@ -114,13 +266,24 @@ function autoFillLesson(subject, start, end, className) {
         "SPORTS & ARTS": "ARTS AND SPORTS",
         "CIVIC & MORAL": "CIVIC AND MORAL",
         "CIVIC AND MORAL EDUCATION": "CIVIC AND MORAL",
-        "CIVICS": "CIVIC AND MORAL",
-        "HISTORY": "HISTORIA YA TANZANIA NA MAADILI",
         "HISTORIA": "HISTORIA YA TANZANIA NA MAADILI",
         "HISTORIA YA TANZANIA": "HISTORIA YA TANZANIA NA MAADILI",
         "HISTORIA NA MAADILI": "HISTORIA YA TANZANIA NA MAADILI",
         "MATH": "MATHEMATICS",
         "MATHS": "MATHEMATICS",
+        "BASIC MATH": "BASIC MATHEMATICS",
+        "B/MATH": "BASIC MATHEMATICS",
+        "ADD MATH": "ADDITIONAL MATHEMATICS",
+        "ADV MATH": "ADVANCED MATHEMATICS",
+        "PHY": "PHYSICS",
+        "CHEM": "CHEMISTRY",
+        "BIO": "BIOLOGY",
+        "GEOG": "GEOGRAPHY",
+        "HIST": "HISTORY",
+        "ENG": "ENGLISH",
+        "KISW": "KISWAHILI",
+        "COMPUTER": "ICT",
+        "ICS": "ICT",
         "VOCATIONAL": "VOCATIONAL SKILLS"
     };
 
@@ -137,7 +300,6 @@ function autoFillLesson(subject, start, end, className) {
         const incoming = normalizeText(subject);
         let matchFound = subjectAliases[incoming] || "";
 
-        // 1. Exact or normalized key match in subjectData
         if (!matchFound) {
             for (const key in subjectData) {
                 if (normalizeText(key) === incoming) {
@@ -147,7 +309,6 @@ function autoFillLesson(subject, start, end, className) {
             }
         }
 
-        // 2. Partial match against subjectData keys and select options
         if (!matchFound) {
             for (const key in subjectData) {
                 const normKey = normalizeText(key);
@@ -158,7 +319,6 @@ function autoFillLesson(subject, start, end, className) {
             }
         }
 
-        // 3. Fallback: match against <select id="in-subject"> option values/text
         if (!matchFound && subInput.options) {
             for (const opt of subInput.options) {
                 const normOptVal = normalizeText(opt.value || "");
@@ -190,7 +350,7 @@ function autoFillLesson(subject, start, end, className) {
 
     const formatForInput = (timeStr) => {
         if (!timeStr || typeof timeStr !== "string") return "";
-        const clean = timeStr.trim().split(/[-–]/)[0].trim(); // handles "08:00 - 08:40" if passed
+        const clean = timeStr.trim().split(/[-–]/)[0].trim();
         const parts = clean.split(':');
         if (parts.length < 2) return clean;
         const hh = parts[0].trim().padStart(2, '0');
@@ -246,6 +406,7 @@ function loadSettings() {
 }
 
 window.onload = function() {
+    populateClassAndSubjectDropdowns();
     loadSettings();
     updateSubjectData();
     loadExams();
@@ -342,7 +503,7 @@ function generateStages() {
         { n: labels.intro, t: times.intro, teach: introTeach, learn: introLearn, ass: labels.ready },
         { n: labels.dev, t: times.dev, teach: devTeach, learn: devLearn, ass: isSwahiliSubject ? "Wanafunzi wamejibu maswali kwa usahihi." : "Students answered questions correctly." },
         { n: labels.design, t: times.design, teach: designTeach, learn: designLearn, ass: isSwahiliSubject ? "Kazi imejibiwa kwa usahihi na kusahihishwa." : "Exercise tasks are answered correctly and marked." },
-        { n: labels.real, t: times.real, teach: realTeach, learn: realLearn, ass: isSwahiliSubject ? "Muhtasari wa somo umekamilika vizuri." : "Summary of the lesson is successifuly completed." }
+        { n: labels.real, t: times.real, teach: realTeach, learn: realLearn, ass: isSwahiliSubject ? "Muhtasari wa somo umekamilika vizuri." : "Summary of the lesson is successfully completed." }
     ];
 
     stages.forEach(s => {
@@ -460,6 +621,61 @@ function hideLoading() {
 Parse.initialize("Cx8RE2ZoVMcwtrceDovW22SZ92hfTrHNDjGvx17a", "Dm6ncdEYHlp4zprCL4FvTd8cVpvDQvEHIKe7oUMc");
 Parse.serverURL = "https://parseapi.back4app.com/";
 let isSignup = false;
+let isIndividualSignup = false;
+let currentFeeQueryKey = "";
+
+function isIndividualMode(user = Parse.User.current()) {
+    if (!user) return false;
+    return user.get("accountMode") === "individual" || user.get("role") === "Individual";
+}
+
+function getAccountScope(user = Parse.User.current()) {
+    if (!user) return { mode: "school", schoolName: "", ownerId: "", scopeKey: "" };
+    if (isIndividualMode(user)) {
+        const label = (user.get("fullName") || user.get("username") || "Personal").trim();
+        return {
+            mode: "individual",
+            owner: user,
+            ownerId: user.id,
+            schoolName: `SELF_${user.id}`,
+            displayLabel: `${label} (Individual)`,
+            scopeKey: `individual:${user.id}`
+        };
+    }
+    const schoolName = (user.get("schoolName") || "").trim();
+    return {
+        mode: "school",
+        owner: null,
+        ownerId: user.id,
+        schoolName,
+        displayLabel: schoolName,
+        scopeKey: `school:${schoolName}`
+    };
+}
+
+function applyAccountScopeToQuery(query, user = Parse.User.current()) {
+    const scope = getAccountScope(user);
+    if (scope.mode === "individual") {
+        query.equalTo("accountMode", "individual");
+        query.equalTo("owner", scope.owner);
+    } else {
+        query.equalTo("schoolName", scope.schoolName);
+    }
+    return scope;
+}
+
+function stampAccountScope(parseObj, user = Parse.User.current()) {
+    const scope = getAccountScope(user);
+    if (scope.mode === "individual") {
+        parseObj.set("accountMode", "individual");
+        parseObj.set("owner", scope.owner);
+        parseObj.set("schoolName", scope.schoolName);
+    } else {
+        parseObj.set("accountMode", "school");
+        parseObj.set("schoolName", scope.schoolName);
+    }
+    return scope;
+}
 
 // --- 3. SERVER-SIDE AI & FILE CONVERSION CLIENTS ---
 async function callGeminiAPI(contents, systemInstruction = "", responseSchema = null, responseMimeType = null) {
@@ -481,44 +697,49 @@ async function callGeminiAPI(contents, systemInstruction = "", responseSchema = 
     return data.text || "";
 }
 
-async function createWordOnServer(htmlContent, fileName) {
+async function createWordOnServer(htmlContent, fileName, manageLoader = false) {
     const hasAndroidBridge = Boolean(window.AndroidPrint && typeof window.AndroidPrint.saveWordToDevice === "function");
+    if (manageLoader) showLoading("Exporting Word", "Preparing document on server...");
 
-    const response = await fetch(`${AI_BACKEND_BASE}/convert/word`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            html: htmlContent,
-            filename: fileName,
-            asBase64: hasAndroidBridge
-        })
-    });
+    try {
+        const response = await fetch(`${AI_BACKEND_BASE}/convert/word`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                html: htmlContent,
+                filename: fileName,
+                asBase64: hasAndroidBridge
+            })
+        });
 
-    if (!response.ok) {
-        const err = await response.json().catch(() => ({}));
-        throw new Error(err.error || "Server Word conversion failed");
-    }
-
-    if (hasAndroidBridge) {
-        const payload = await response.json();
-        const decodedHtml = decodeURIComponent(escape(atob(payload.base64)));
-        if (window.AndroidPrint.saveWordToDevice.length >= 2) {
-            window.AndroidPrint.saveWordToDevice(decodedHtml, payload.filename || fileName);
-        } else {
-            window.AndroidPrint.saveWordToDevice(decodedHtml);
+        if (!response.ok) {
+            const err = await response.json().catch(() => ({}));
+            throw new Error(err.error || "Server Word conversion failed");
         }
-        return;
-    }
 
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
+        if (hasAndroidBridge) {
+            const payload = await response.json();
+            const decodedHtml = decodeURIComponent(escape(atob(payload.base64)));
+            if (window.AndroidPrint.saveWordToDevice.length >= 2) {
+                window.AndroidPrint.saveWordToDevice(decodedHtml, payload.filename || fileName);
+            } else {
+                window.AndroidPrint.saveWordToDevice(decodedHtml);
+            }
+            return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+    } finally {
+        if (manageLoader) hideLoading();
+    }
 }
 
 async function createExcelOnServer({ rawText = "", html = "", fileName = "Exported_Data.xlsx", sheetName = "Sheet1" }) {
@@ -570,7 +791,7 @@ function toggleChat() {
 const TEACHER_W_SYSTEM_PROMPT = `Your name is Teacher W. You are an expert academic assistant for teachers. Provide your response in plain text only, no markdown like ### or **** etc.
 App Overview: TimePro is an Integrated School Management, Automated Timetable Grid, Academic & Financial Ledger, and AI-assisted Lesson Plan, notes and exams generation, and teacher's advice Suite.
 Screens: Main screen (activity_main.xml), Login/Auth Screen, Dashboard Screen, TIMETABLE (#section-tt), STUDENTS / EXAM RESULTS (#section-sis), LESSON PLANS (#section-lp), FEES (#section-fees), ADMIN (#section-adm), and AI Assistant.
-Roles: Head of School, Academic Teacher / Academic Specialist, Class Teacher, Accountant, and Teacher.`;
+Roles: Head of School, Academic Teacher / Academic Specialist, Class Teacher, Accountant, Teacher, and Individual.`;
 
 async function sendChatMessage() {
     const input = document.getElementById('chat-input');
@@ -629,9 +850,9 @@ function fileToText(file) {
 }
 
 function switchEntryTab(mode) {
-    document.getElementById('entry-mode-manual').classList.add('hidden');
-    document.getElementById('entry-mode-image').classList.add('hidden');
-    document.getElementById('entry-mode-excel').classList.add('hidden');
+    document.getElementById('entry-mode-manual')?.classList.add('hidden');
+    document.getElementById('entry-mode-image')?.classList.add('hidden');
+    document.getElementById('entry-mode-excel')?.classList.add('hidden');
 
     document.querySelectorAll('.tab-mode-btn').forEach(btn => {
         btn.classList.remove('active-tab', 'bg-blue-600', 'text-white', 'border-blue-600');
@@ -639,16 +860,18 @@ function switchEntryTab(mode) {
     });
 
     const activeBtn = document.getElementById(`tab-btn-${mode}`);
-    activeBtn.classList.add('active-tab', 'bg-blue-600', 'text-white', 'border-blue-600');
-    activeBtn.classList.remove('text-slate-600', 'border-transparent');
+    if (activeBtn) {
+        activeBtn.classList.add('active-tab', 'bg-blue-600', 'text-white', 'border-blue-600');
+        activeBtn.classList.remove('text-slate-600', 'border-transparent');
+    }
 
-    document.getElementById(`entry-mode-${mode}`).classList.remove('hidden');
+    document.getElementById(`entry-mode-${mode}`)?.classList.remove('hidden');
 }
 
 function switchFeesEntryTab(mode) {
-    document.getElementById('entry-mode-fee-manual').classList.add('hidden');
-    document.getElementById('entry-mode-fee-image').classList.add('hidden');
-    document.getElementById('entry-mode-fee-excel').classList.add('hidden');
+    document.getElementById('entry-mode-fee-manual')?.classList.add('hidden');
+    document.getElementById('entry-mode-fee-image')?.classList.add('hidden');
+    document.getElementById('entry-mode-fee-excel')?.classList.add('hidden');
 
     document.querySelectorAll('.tab-mode-btn-fee').forEach(btn => {
         btn.classList.remove('active-tab', 'bg-yellow-600', 'text-white', 'border-yellow-600');
@@ -656,10 +879,12 @@ function switchFeesEntryTab(mode) {
     });
 
     const activeBtn = document.getElementById(`tab-btn-fee-${mode}`);
-    activeBtn.classList.add('active-tab', 'bg-yellow-600', 'text-white', 'border-yellow-600');
-    activeBtn.classList.remove('text-slate-600', 'border-transparent');
+    if (activeBtn) {
+        activeBtn.classList.add('active-tab', 'bg-yellow-600', 'text-white', 'border-yellow-600');
+        activeBtn.classList.remove('text-slate-600', 'border-transparent');
+    }
 
-    document.getElementById(`entry-mode-fee-${mode}`).classList.remove('hidden');
+    document.getElementById(`entry-mode-fee-${mode}`)?.classList.remove('hidden');
 }
 
 function handleSisButtonClick() {
@@ -694,12 +919,12 @@ async function scanRegisterBook() {
         const names = JSON.parse(cleanJson);
 
         const Student = Parse.Object.extend("Students");
-        const school = Parse.User.current().get("schoolName");
+        const user = Parse.User.current();
         const batch = names.map(name => {
             const st = new Student();
             st.set("studentName", name.toUpperCase().trim());
             st.set("assignedClass", targetClass);
-            st.set("schoolName", school);
+            stampAccountScope(st, user);
             return st;
         });
 
@@ -813,14 +1038,13 @@ async function processExcelMarks() {
 async function saveAllScannedMarks(data, examId, cls) {
     showLoading("Saving Records", "Synchronizing academic scores with database...");
     const user = Parse.User.current();
-    const school = user.get("schoolName");
     const Student = Parse.Object.extend("Students");
     const Marks = Parse.Object.extend("Marks");
 
     try {
         const sQuery = new Parse.Query(Student);
         sQuery.equalTo("assignedClass", cls);
-        sQuery.equalTo("schoolName", school);
+        applyAccountScopeToQuery(sQuery, user);
         let dbStudents = await sQuery.find();
 
         let saveBatch = [];
@@ -835,7 +1059,7 @@ async function saveAllScannedMarks(data, examId, cls) {
                 const newStudent = new Student();
                 newStudent.set("studentName", entry.name.toUpperCase().trim());
                 newStudent.set("assignedClass", cls);
-                newStudent.set("schoolName", school);
+                stampAccountScope(newStudent, user);
                 newStudentsToCreate.push(newStudent);
             }
         }
@@ -865,7 +1089,7 @@ async function saveAllScannedMarks(data, examId, cls) {
                         m.set("exam", { __type: "Pointer", className: "Exams", objectId: examId });
                         m.set("subject", normalizedSubject);
                         m.set("score", Number(score));
-                        m.set("schoolName", school);
+                        stampAccountScope(m, user);
                         saveBatch.push(m);
                     }
                 }
@@ -921,7 +1145,7 @@ async function scanAndUploadTimetable() {
         const promptText = `Analyze this timetable grid document image. Extract lessons mapping across classes, periods, and weekdays.
 Days must map explicitly to: "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY".
 Return ONLY a raw JSON array containing objects structured exactly like this example:
-[{"day": "MONDAY", "assignedClass": "Class 3", "periodNum": 1, "subject": "MATHEMATICS", "teacherNameString": "MR. BEN"}]
+[{"day": "MONDAY", "assignedClass": "Form I", "periodNum": 1, "subject": "MATHEMATICS", "teacherNameString": "MR. BEN"}]
 No markdown code tags.`;
 
         const responseText = await callGeminiAPI([{ parts: [{ text: promptText }, imagePart] }], systemRole);
@@ -932,13 +1156,13 @@ No markdown code tags.`;
         const timetableData = JSON.parse(cleanJson);
         if (!Array.isArray(timetableData)) throw new Error("Invalid structure returned from AI parsing engine.");
 
-        const school = Parse.User.current().get("schoolName");
+        const user = Parse.User.current();
         const Timetable = Parse.Object.extend("Timetable");
         let processedCount = 0;
 
         for (const entry of timetableData) {
             const query = new Parse.Query(Timetable);
-            query.equalTo("schoolName", school);
+            applyAccountScopeToQuery(query, user);
             query.equalTo("assignedClass", entry.assignedClass);
             query.equalTo("day", entry.day.toUpperCase());
             query.equalTo("periodNum", Number(entry.periodNum));
@@ -947,7 +1171,7 @@ No markdown code tags.`;
             let tSlot = await query.first();
             if (!tSlot) {
                 tSlot = new Timetable();
-                tSlot.set("schoolName", school);
+                stampAccountScope(tSlot, user);
                 tSlot.set("assignedClass", entry.assignedClass);
                 tSlot.set("day", entry.day.toUpperCase());
                 tSlot.set("periodNum", Number(entry.periodNum));
@@ -978,8 +1202,8 @@ No markdown code tags.`;
 function showSection(sectionId, btnId) {
     document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
     document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(sectionId).classList.remove('hidden');
-    document.getElementById(btnId).classList.add('active');
+    document.getElementById(sectionId)?.classList.remove('hidden');
+    document.getElementById(btnId)?.classList.add('active');
 }
 
 // --- 6. STUDENT INFORMATION SYSTEM (SIS) DATA TRANSACTIONS ---
@@ -994,7 +1218,7 @@ async function addStudent() {
     const st = new Student();
     st.set("studentName", name.toUpperCase().trim());
     st.set("assignedClass", cls);
-    st.set("schoolName", user.get("schoolName"));
+    stampAccountScope(st, user);
     try {
         await st.save();
         hideLoading();
@@ -1016,7 +1240,7 @@ async function loadStudentList() {
     try {
         const query = new Parse.Query("Students");
         query.equalTo("assignedClass", cls);
-        query.equalTo("schoolName", user.get("schoolName"));
+        applyAccountScopeToQuery(query, user);
         query.ascending("studentName");
 
         const results = await query.find();
@@ -1041,10 +1265,11 @@ async function createExam() {
     if (!name) return alert("Please enter an exam title.");
     showLoading("Creating Exam", "Registering new exam identifier...");
     try {
+        const user = Parse.User.current();
         const Exam = Parse.Object.extend("Exams");
         const ex = new Exam();
         ex.set("examName", name.toUpperCase().trim());
-        ex.set("schoolName", Parse.User.current().get("schoolName"));
+        stampAccountScope(ex, user);
         await ex.save();
         document.getElementById('new-exam-name').value = "";
         await populateExamDropdown();
@@ -1059,7 +1284,7 @@ async function populateExamDropdown() {
     const user = Parse.User.current();
     if (!user) return;
     const query = new Parse.Query("Exams");
-    query.equalTo("schoolName", user.get("schoolName"));
+    applyAccountScopeToQuery(query, user);
     const results = await query.find();
     const select = document.getElementById('mark-exam-select');
     if (!select) return;
@@ -1070,7 +1295,7 @@ async function populateExamDropdown() {
 async function loadMarkSheet() {
     const examId = document.getElementById('mark-exam-select').value;
     const cls = document.getElementById('filter-class').value;
-    const sub = document.getElementById('mark-subject-select').value;
+    const sub = document.getElementById('mark-subject-select').value.toUpperCase().trim();
     if (!examId) return alert("Please Select an Exam first.");
 
     showLoading("Loading Marksheet", "Fetching active student records...");
@@ -1078,28 +1303,37 @@ async function loadMarkSheet() {
         const user = Parse.User.current();
         const sQuery = new Parse.Query("Students");
         sQuery.equalTo("assignedClass", cls);
-        sQuery.equalTo("schoolName", user.get("schoolName"));
+        applyAccountScopeToQuery(sQuery, user);
         sQuery.ascending("studentName");
         const students = await sQuery.find();
 
         const mQuery = new Parse.Query("Marks");
+        applyAccountScopeToQuery(mQuery, user);
         mQuery.equalTo("exam", { __type: "Pointer", className: "Exams", objectId: examId });
         mQuery.equalTo("subject", sub);
+        mQuery.limit(1000);
         const marks = await mQuery.find();
         const marksMap = {};
+        const markIdMap = {};
         marks.forEach(m => {
-            if (m.get("student")) marksMap[m.get("student").id] = m.get("score");
+            const stuId = m.get("student")?.id;
+            if (stuId) {
+                marksMap[stuId] = m.get("score");
+                markIdMap[stuId] = m.id;
+            }
         });
 
         const tbody = document.querySelector("#marksheet-table tbody");
         tbody.innerHTML = "";
         students.forEach(st => {
+            const existingScore = marksMap[st.id] !== undefined ? marksMap[st.id] : '';
+            const existingMarkId = markIdMap[st.id] || '';
             tbody.innerHTML += `<tr class="hover:bg-slate-50 transition-colors">
                 <td class="px-4 py-2.5 text-sm font-medium text-slate-800">${st.get("studentName")}</td>
-                <td class="px-4 py-2.5"><input type="number" class="sis-score px-2 py-1 rounded border border-slate-200 text-sm focus:ring-1 focus:ring-blue-500 outline-none w-20" data-id="${st.id}" value="${marksMap[st.id] || ''}"></td>
+                <td class="px-4 py-2.5"><input type="number" class="sis-score px-2 py-1 rounded border border-slate-200 text-sm focus:ring-1 focus:ring-blue-500 outline-none w-20" data-id="${st.id}" data-mark-id="${existingMarkId}" value="${existingScore}"></td>
             </tr>`;
         });
-        document.getElementById('marks-entry-container').classList.remove('hidden');
+        document.getElementById('marks-entry-container')?.classList.remove('hidden');
     } catch (e) {
         alert(e.message);
     } finally {
@@ -1109,30 +1343,46 @@ async function loadMarkSheet() {
 
 async function saveMarks() {
     const examId = document.getElementById('mark-exam-select').value;
-    const sub = document.getElementById('mark-subject-select').value;
+    const sub = document.getElementById('mark-subject-select').value.toUpperCase().trim();
     const inputs = document.querySelectorAll('.sis-score');
     if (!examId || !sub) return alert("Please select an Exam and Subject first!");
     if (inputs.length === 0) return alert("No student inputs loaded.");
 
-    showLoading("Syncing Marks", "Saving academic entries to cloud ledger...");
+    showLoading("Syncing Marks", "Updating academic entries in cloud ledger...");
+    const user = Parse.User.current();
     const Marks = Parse.Object.extend("Marks");
-    const batch = [];
+    const toSave = [];
+    const toDelete = [];
 
     inputs.forEach(input => {
-        if (input.value.trim() === "") return;
+        const val = input.value.trim();
+        const existingMarkId = input.dataset.markId;
+
+        if (val === "") {
+            if (existingMarkId) {
+                const delObj = new Marks();
+                delObj.id = existingMarkId;
+                toDelete.push(delObj);
+            }
+            return;
+        }
+
         const m = new Marks();
+        if (existingMarkId) m.id = existingMarkId;
         m.set("student", { __type: "Pointer", className: "Students", objectId: input.dataset.id });
         m.set("exam", { __type: "Pointer", className: "Exams", objectId: examId });
         m.set("subject", sub);
-        m.set("score", Number(input.value));
-        m.set("schoolName", Parse.User.current().get("schoolName"));
-        batch.push(m);
+        m.set("score", Number(val));
+        stampAccountScope(m, user);
+        toSave.push(m);
     });
 
     try {
-        await Parse.Object.saveAll(batch);
+        if (toDelete.length > 0) await Parse.Object.destroyAll(toDelete);
+        if (toSave.length > 0) await Parse.Object.saveAll(toSave);
         hideLoading();
-        alert("Marks successfully saved to Cloud!");
+        alert(`Successfully saved/updated ${toSave.length} marks!`);
+        await loadMarkSheet();
     } catch (e) {
         hideLoading();
         alert("Failed to save marks: " + e.message);
@@ -1144,7 +1394,8 @@ function updateAllRemaining() {
     const total = Number(document.getElementById('fee-total-input').value) || 0;
     const rows = document.querySelectorAll('#fees-table-view tbody tr');
     rows.forEach(row => {
-        row.querySelector('.total-fee-display').innerText = total.toLocaleString();
+        const totalTd = row.querySelector('.total-fee-display');
+        if (totalTd) totalTd.innerText = total ? total.toLocaleString() : "-";
         const paidInput = row.querySelector('.fee-paid-input');
         if (paidInput) {
             const paid = Number(paidInput.value) || 0;
@@ -1169,50 +1420,62 @@ async function loadFeesData() {
     try {
         const user = Parse.User.current();
         const role = user.get("role");
-        const school = user.get("schoolName");
+        const individual = isIndividualMode(user);
 
         const sQuery = new Parse.Query("Students");
         sQuery.equalTo("assignedClass", cls);
-        sQuery.equalTo("schoolName", school);
+        applyAccountScopeToQuery(sQuery, user);
         sQuery.ascending("studentName");
         const students = await sQuery.find();
 
         const cQuery = new Parse.Query("Contributions");
-        cQuery.equalTo("schoolName", school);
+        applyAccountScopeToQuery(cQuery, user);
         cQuery.equalTo("assignedClass", cls);
         cQuery.equalTo("feeName", feeType);
+        cQuery.limit(1000);
         const contributions = await cQuery.find();
 
         const tbody = document.querySelector("#fees-table-view tbody");
         tbody.innerHTML = "";
 
-        const isReadOnly = (role !== "Accountant" && role !== "Head");
-        let firstTotal = contributions.length > 0 ? (contributions[0].get("totalAmount") || "") : "";
+        const isReadOnly = !individual && (role !== "Accountant" && role !== "Head" && role !== "Class Teacher");
+        const firstTotal = contributions.length > 0 ? (contributions[0].get("totalAmount") ?? "") : "";
         const feeTotalInput = document.getElementById('fee-total-input');
-        if (!feeTotalInput.value) feeTotalInput.value = firstTotal;
+
+        const queryKey = `${cls}::${feeType}`;
+        if (currentFeeQueryKey !== queryKey) {
+            feeTotalInput.value = firstTotal;
+            currentFeeQueryKey = queryKey;
+        } else if (feeTotalInput.value === "" && firstTotal !== "") {
+            feeTotalInput.value = firstTotal;
+        }
         feeTotalInput.disabled = isReadOnly;
 
-        students.forEach(st => {
-            const c = contributions.find(x => x.get("student").id === st.id);
-            const paid = c ? (c.get("paidAmount") !== undefined ? c.get("paidAmount") : (c.get("amount") || "")) : "";
-            const paidHtml = isReadOnly
-                ? `<span class="font-bold text-slate-800">${paid !== "" ? Number(paid).toLocaleString() : "-"}</span>`
-                : `<input type="number" class="fee-paid-input w-full px-3 py-1.5 rounded border border-slate-200 outline-none focus:border-yellow-500" data-id="${st.id}" value="${paid}" oninput="updateRemaining(this)">`;
+        const totalNum = Number(feeTotalInput.value || 0);
 
-            const totalVal = feeTotalInput.value || firstTotal || 0;
-            const remainText = (totalVal && paid !== "") ? (totalVal - paid).toLocaleString() : "-";
+        students.forEach(st => {
+            const c = contributions.find(x => x.get("student")?.id === st.id);
+            const rawPaid = c ? (c.get("paidAmount") ?? c.get("amount") ?? "") : "";
+            const hasPaid = rawPaid !== "" && rawPaid !== null && !Number.isNaN(Number(rawPaid));
+            const paidNum = hasPaid ? Number(rawPaid) : 0;
+            const contribId = c ? c.id : "";
+
+            const paidHtml = isReadOnly
+                ? `<span class="font-bold text-slate-800">${hasPaid ? paidNum.toLocaleString() : "-"}</span>`
+                : `<input type="number" class="fee-paid-input w-full px-3 py-1.5 rounded border border-slate-200 outline-none focus:border-yellow-500" data-id="${st.id}" data-contrib-id="${contribId}" value="${hasPaid ? paidNum : ""}" oninput="updateRemaining(this)">`;
+
+            const remainText = (totalNum > 0 || hasPaid) ? (totalNum - paidNum).toLocaleString() : "-";
 
             tbody.innerHTML += `<tr class="hover:bg-slate-50 transition-colors">
                 <td class="px-4 py-3 font-medium text-slate-900">${st.get("studentName")}</td>
-                <td class="px-4 py-3 total-fee-display text-slate-600 font-semibold">${totalVal ? Number(totalVal).toLocaleString() : "-"}</td>
+                <td class="px-4 py-3 total-fee-display text-slate-600 font-semibold">${totalNum ? totalNum.toLocaleString() : "-"}</td>
                 <td class="px-4 py-3">${paidHtml}</td>
                 <td class="px-4 py-3 font-bold text-rose-600 remain-display">${remainText}</td>
             </tr>`;
         });
 
         const saveBtn = document.getElementById('save-fees-btn');
-        if (!isReadOnly) saveBtn.classList.remove('hidden');
-        else saveBtn.classList.add('hidden');
+        if (saveBtn) saveBtn.classList.toggle('hidden', isReadOnly);
     } catch (e) {
         alert(e.message);
     } finally {
@@ -1334,44 +1597,53 @@ async function processExcelFees() {
 }
 
 async function saveFeesData() {
+    const user = Parse.User.current();
     const cls = document.getElementById('fee-class-filter').value;
     const feeType = document.getElementById('fee-type-input').value.trim().toUpperCase();
-    const totalAmt = Number(document.getElementById('fee-total-input').value);
+    const totalRaw = document.getElementById('fee-total-input').value;
+    const totalAmt = Number(totalRaw);
     const inputs = document.querySelectorAll('.fee-paid-input');
-    const school = Parse.User.current().get("schoolName");
 
     if (!feeType) return alert("Fee type missing.");
-    if (!totalAmt) return alert("Please specify the Total Fee Amount above before saving.");
+    if (totalRaw === "" || Number.isNaN(totalAmt) || totalAmt < 0) {
+        return alert("Please specify a valid Total Fee Amount above before saving.");
+    }
 
     showLoading("Synchronizing Ledger", "Saving fee contributions to database...");
-    const batch = [];
-
     try {
-        const cQuery = new Parse.Query("Contributions");
-        cQuery.equalTo("schoolName", school);
-        cQuery.equalTo("assignedClass", cls);
-        cQuery.equalTo("feeName", feeType);
-        const existing = await cQuery.find();
-        if (existing.length > 0) await Parse.Object.destroyAll(existing);
-
         const Contributions = Parse.Object.extend("Contributions");
+        const toSave = [];
+        const toDelete = [];
+
         inputs.forEach(input => {
-            if (input.value.trim() !== "") {
-                const c = new Contributions();
-                c.set("student", { __type: "Pointer", className: "Students", objectId: input.dataset.id });
-                c.set("assignedClass", cls);
-                c.set("feeName", feeType);
-                c.set("totalAmount", totalAmt);
-                c.set("paidAmount", Number(input.value));
-                c.set("amount", Number(input.value));
-                c.set("schoolName", school);
-                batch.push(c);
+            const val = input.value.trim();
+            const existingId = input.dataset.contribId;
+            if (val === "") {
+                if (existingId) {
+                    const delObj = new Contributions();
+                    delObj.id = existingId;
+                    toDelete.push(delObj);
+                }
+                return;
             }
+            const c = new Contributions();
+            if (existingId) c.id = existingId;
+            c.set("student", { __type: "Pointer", className: "Students", objectId: input.dataset.id });
+            c.set("assignedClass", cls);
+            c.set("feeName", feeType);
+            c.set("totalAmount", totalAmt);
+            c.set("paidAmount", Number(val));
+            c.set("amount", Number(val));
+            stampAccountScope(c, user);
+            toSave.push(c);
         });
 
-        await Parse.Object.saveAll(batch);
+        if (toDelete.length > 0) await Parse.Object.destroyAll(toDelete);
+        if (toSave.length > 0) await Parse.Object.saveAll(toSave);
+
         hideLoading();
-        alert(`Successfully synchronized ${batch.length} fee records to the cloud!`);
+        alert(`Successfully synchronized ${toSave.length} fee records!`);
+        await loadFeesData();
     } catch (e) {
         hideLoading();
         alert("Fee Synchronization Error: " + e.message);
@@ -1398,17 +1670,35 @@ function viewPdf(url) {
     }
 }
 
-function toggleAuth() {
-    isSignup = !isSignup;
+function toggleAuth(forceIndividual = null) {
+    if (typeof forceIndividual === "boolean") {
+        isIndividualSignup = forceIndividual;
+        isSignup = true;
+    } else {
+        isSignup = !isSignup;
+        if (!isSignup) isIndividualSignup = false;
+    }
+
     const signupFields = document.getElementById('signup-fields');
+    const schoolFieldWrap = document.getElementById('auth-school')?.closest('div') || document.getElementById('auth-school');
+    const roleFieldWrap = document.getElementById('auth-role')?.closest('div') || document.getElementById('auth-role');
     const authTitle = document.getElementById('auth-title');
     const authBtn = document.getElementById('auth-btn');
     const authToggleText = document.getElementById('auth-toggle-text');
 
-    if (signupFields) signupFields.classList.toggle('hidden');
-    if (authTitle) authTitle.innerText = isSignup ? "Head Signup" : "Login";
-    if (authBtn) authBtn.innerText = isSignup ? "Sign Up" : "Login";
-    if (authToggleText) authToggleText.innerText = isSignup ? "Already have an account? Login" : "Need a Head Account? Sign Up";
+    if (signupFields) signupFields.classList.toggle('hidden', !isSignup);
+    if (schoolFieldWrap) schoolFieldWrap.classList.toggle('hidden', isIndividualSignup);
+    if (roleFieldWrap) roleFieldWrap.classList.toggle('hidden', isIndividualSignup);
+
+    if (authTitle) {
+        authTitle.innerText = !isSignup ? "Login" : (isIndividualSignup ? "Individual Sign Up" : "Head Signup");
+    }
+    if (authBtn) {
+        authBtn.innerText = !isSignup ? "Login" : (isIndividualSignup ? "Create Personal Account" : "Sign Up");
+    }
+    if (authToggleText) {
+        authToggleText.innerText = isSignup ? "Already have an account? Login" : "Need a Head Account? Sign Up";
+    }
 }
 
 async function handleAuth() {
@@ -1427,17 +1717,30 @@ async function handleAuth() {
             const nameEl = document.getElementById('auth-name');
             const schoolEl = document.getElementById('auth-school');
             const roleEl = document.getElementById('auth-role');
-            if (!nameEl?.value || !schoolEl?.value) {
+            if (!nameEl?.value.trim()) {
                 hideLoading();
-                return alert("Please fill in all required signup details.");
+                return alert("Please enter your full name.");
             }
+            if (!isIndividualSignup && !schoolEl?.value.trim()) {
+                hideLoading();
+                return alert("Please enter a school name or choose Individual mode.");
+            }
+
             const user = new Parse.User();
             user.set("username", email);
             user.set("email", email);
             user.set("password", pass);
             user.set("fullName", nameEl.value.trim());
-            user.set("schoolName", schoolEl.value.trim());
-            user.set("role", roleEl.value);
+
+            if (isIndividualSignup) {
+                user.set("accountMode", "individual");
+                user.set("role", "Individual");
+                user.set("schoolName", `SELF_${email}`);
+            } else {
+                user.set("accountMode", "school");
+                user.set("role", roleEl?.value || "Teacher");
+                user.set("schoolName", schoolEl.value.trim());
+            }
             await user.signUp();
         } else {
             await Parse.User.logIn(email, pass);
@@ -1454,6 +1757,7 @@ async function handleAuth() {
 
 // --- 8. LIFECYCLE MANAGEMENT ---
 async function init() {
+    populateClassAndSubjectDropdowns();
     const authContainer = document.getElementById('auth-container');
     const dashboardContainer = document.getElementById('dashboard');
     const user = Parse.User.current();
@@ -1469,9 +1773,12 @@ async function init() {
     authContainer.classList.add('hidden');
     dashboardContainer.classList.remove('hidden');
 
+    const scope = getAccountScope(user);
+    const individual = scope.mode === "individual";
+
     if (document.getElementById('user-display')) document.getElementById('user-display').innerText = user.get("fullName") || "";
-    if (document.getElementById('role-display')) document.getElementById('role-display').innerText = user.get("role") || "";
-    if (document.getElementById('school-display')) document.getElementById('school-display').innerText = user.get("schoolName") || "";
+    if (document.getElementById('role-display')) document.getElementById('role-display').innerText = individual ? "Individual" : (user.get("role") || "");
+    if (document.getElementById('school-display')) document.getElementById('school-display').innerText = individual ? "Personal Self-Data" : (user.get("schoolName") || "");
 
     const userRole = user.get("role");
     const btnAdm = document.getElementById('btn-adm');
@@ -1487,6 +1794,20 @@ async function init() {
     if (btnTt) btnTt.classList.remove('hidden');
     if (btnSis) btnSis.classList.remove('hidden');
     if (adminControls) adminControls.classList.add('hidden');
+
+    if (individual) {
+        if (btnFees) btnFees.classList.remove('hidden');
+        if (btnSis) {
+            btnSis.innerHTML = '🎓 MY RECORDS';
+            btnSis.onclick = () => { showSection('section-sis', 'btn-sis'); };
+        }
+        document.getElementById('individual-tt-controls')?.classList.remove('hidden');
+        loadTimetable();
+        loadMyPlans();
+        loadStudentList();
+        populateExamDropdown();
+        return;
+    }
 
     if (userRole === "Head" || userRole === "Academic") {
         if (btnAdm) btnAdm.classList.remove('hidden');
@@ -1557,11 +1878,11 @@ async function deleteStaff(id) {
 }
 
 async function deleteTimetable() {
-    if (!confirm("CRITICAL: This will wipe the ENTIRE timetable for this school. Proceed?")) return;
+    if (!confirm("CRITICAL: This will wipe the ENTIRE timetable for this account. Proceed?")) return;
     showLoading("Clearing Timetable", "Wiping timetable entries...");
-    const school = Parse.User.current().get("schoolName");
+    const user = Parse.User.current();
     const query = new Parse.Query("Timetable");
-    query.equalTo("schoolName", school);
+    applyAccountScopeToQuery(query, user);
     query.limit(1000);
     try {
         const results = await query.find();
@@ -1590,6 +1911,7 @@ async function addStaff() {
     user.set("fullName", name);
     user.set("role", document.getElementById('st-role').value);
     user.set("schoolName", admin.get("schoolName"));
+    user.set("accountMode", "school");
 
     const acl = new Parse.ACL();
     acl.setPublicReadAccess(true);
@@ -1641,14 +1963,14 @@ async function uploadPDF() {
         plan.set("pdfFile", file);
         plan.set("subject", subject.toUpperCase().trim());
         plan.set("teacher", user);
-        plan.set("schoolName", user.get("schoolName"));
+        stampAccountScope(plan, user);
         await plan.save();
         hideLoading();
         alert("Upload successful!");
         document.getElementById('up-subject').value = "";
         fileInput.value = "";
         loadMyPlans();
-        if (user.get("role") !== "Teacher" && user.get("role") !== "Class Teacher") loadAllPlans();
+        if (!isIndividualMode(user) && user.get("role") !== "Teacher" && user.get("role") !== "Class Teacher") loadAllPlans();
     } catch (e) {
         hideLoading();
         alert("Error: " + e.message);
@@ -1675,8 +1997,9 @@ async function loadMyPlans() {
 }
 
 async function loadAllPlans() {
+    const user = Parse.User.current();
     const query = new Parse.Query("LessonPlans");
-    query.equalTo("schoolName", Parse.User.current().get("schoolName"));
+    applyAccountScopeToQuery(query, user);
     query.include("teacher");
     query.descending("createdAt");
     const results = await query.find();
@@ -1696,11 +2019,110 @@ async function loadAllPlans() {
     }
 }
 
-// --- 12. MASTER DYNAMIC TIMETABLE GRID MATRIX GENERATOR ---
+// --- 12. MASTER DYNAMIC TIMETABLE GRID MATRIX GENERATOR + EDITING ---
+async function generateIndividualTimetable(subjects = null, periodsPerDay = 6) {
+    const user = Parse.User.current();
+    if (!user) return alert("Please sign in first.");
+
+    const rawInput = subjects
+        || document.getElementById('ind-tt-subjects')?.value
+        || "MATHEMATICS, ENGLISH, KISWAHILI, PHYSICS, CHEMISTRY, BIOLOGY, GEOGRAPHY";
+    const subjectList = rawInput.split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
+    if (subjectList.length === 0) return alert("Enter at least one subject.");
+
+    const days = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"];
+    const targetClass = document.getElementById('ind-tt-label')?.value.trim() || "SELF";
+    const Timetable = Parse.Object.extend("Timetable");
+
+    showLoading("Generating Timetable", "Building your personal weekly schedule...");
+    try {
+        const existingQuery = new Parse.Query("Timetable");
+        applyAccountScopeToQuery(existingQuery, user);
+        existingQuery.limit(1000);
+        const existing = await existingQuery.find();
+        if (existing.length > 0) await Parse.Object.destroyAll(existing);
+
+        const batch = [];
+        let cursor = 0;
+        days.forEach((day, dIdx) => {
+            for (let p = 1; p <= periodsPerDay; p++) {
+                const slot = new Timetable();
+                stampAccountScope(slot, user);
+                slot.set("assignedClass", targetClass);
+                slot.set("day", day);
+                slot.set("periodNum", p);
+                slot.set("isEvent", false);
+                slot.set("subject", subjectList[(cursor + dIdx) % subjectList.length]);
+                slot.set("teacherNameString", user.get("fullName") || "Self");
+                batch.push(slot);
+                cursor++;
+            }
+        });
+
+        await Parse.Object.saveAll(batch);
+        hideLoading();
+        alert(`Generated ${batch.length} personal timetable slots.`);
+        await loadTimetable();
+    } catch (e) {
+        hideLoading();
+        alert("Timetable generation failed: " + e.message);
+    }
+}
+
+async function editTimetableCell(day, cls, periodNum, currentSubject = "", currentTeacher = "") {
+    const user = Parse.User.current();
+    if (!user) return;
+    const role = user.get("role");
+    if (!isIndividualMode(user) && role !== "Head" && role !== "Academic") {
+        return alert("Only Head, Academic, or Individual accounts can edit timetable slots.");
+    }
+
+    const newSubject = prompt(`Edit Subject for ${day} • ${cls} • P${periodNum}\n(Leave blank to clear slot):`, currentSubject === "FREE" ? "" : currentSubject);
+    if (newSubject === null) return;
+
+    const cleanSub = newSubject.trim().toUpperCase();
+    let newTeacher = "";
+    if (cleanSub) {
+        const tPrompt = prompt("Teacher / Note:", currentTeacher === "---" ? (user.get("fullName") || "") : currentTeacher);
+        if (tPrompt === null) return;
+        newTeacher = tPrompt.trim();
+    }
+
+    showLoading("Updating Timetable", "Saving slot changes...");
+    try {
+        const Timetable = Parse.Object.extend("Timetable");
+        const q = new Parse.Query(Timetable);
+        applyAccountScopeToQuery(q, user);
+        q.equalTo("day", day.toUpperCase());
+        q.equalTo("assignedClass", cls);
+        q.equalTo("periodNum", Number(periodNum));
+        q.equalTo("isEvent", false);
+
+        const existing = await q.first();
+        if (!cleanSub) {
+            if (existing) await existing.destroy();
+        } else {
+            const slot = existing || new Timetable();
+            stampAccountScope(slot, user);
+            slot.set("day", day.toUpperCase());
+            slot.set("assignedClass", cls);
+            slot.set("periodNum", Number(periodNum));
+            slot.set("isEvent", false);
+            slot.set("subject", cleanSub);
+            slot.set("teacherNameString", newTeacher || "---");
+            await slot.save();
+        }
+        hideLoading();
+        await loadTimetable();
+    } catch (e) {
+        hideLoading();
+        alert("Failed to update timetable cell: " + e.message);
+    }
+}
+
 async function loadTimetable() {
     const user = Parse.User.current();
     if (!user) return;
-    const school = user.get("schoolName");
     const currentUserName = user.get("fullName");
 
     const thead = document.querySelector("#timetable-view thead");
@@ -1709,7 +2131,7 @@ async function loadTimetable() {
 
     try {
         const query = new Parse.Query("Timetable");
-        query.equalTo("schoolName", school);
+        const scope = applyAccountScopeToQuery(query, user);
         query.limit(1000);
         const results = await query.find();
 
@@ -1725,7 +2147,7 @@ async function loadTimetable() {
 
         if (window.AndroidBridge) {
             const syncArray = results
-                .filter(r => !r.get("isEvent") && r.get("teacherNameString") === currentUserName)
+                .filter(r => !r.get("isEvent") && (scope.mode === "individual" || r.get("teacherNameString") === currentUserName))
                 .map(r => {
                     const pNum = r.get("periodNum");
                     const slot = timeSlots[pNum] || { time: "00:00 - 00:00" };
@@ -1772,8 +2194,14 @@ async function loadTimetable() {
         };
 
         const dayNames = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"];
-        const classes = ["III", "IV", "V", "VI", "VII A", "VII B"];
+        const foundClasses = Array.from(new Set(results.map(r => r.get("assignedClass")).filter(Boolean)));
+        const classes = foundClasses.length > 0
+            ? foundClasses
+            : (scope.mode === "individual" ? ["SELF"] : [...PRIMARY_TIMETABLE_CLASSES, ...SECONDARY_TIMETABLE_CLASSES]);
         let bodyHtml = "";
+
+        const canEdit = scope.mode === "individual" || user.get("role") === "Head" || user.get("role") === "Academic";
+        const escAttr = (str) => String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
 
         dayNames.forEach((day) => {
             const dayEntries = results.filter(r => (r.get("day") || "").toUpperCase() === day.toUpperCase());
@@ -1819,10 +2247,17 @@ async function loadTimetable() {
                                 }
                             }
                             const subjectStr = lesson.get("subject") || "FREE";
+                            const teacherStr = lesson.get("teacherNameString") || "---";
                             const colors = getStyleFlag(subjectStr, colItem.number + rIdx);
-                            bodyHtml += `<td colspan="${layoutColSpanCount}" rowspan="${rowSpanVal}" class="p-1 border-r border-slate-200/80 text-center ${colors.bg} ${borderClass}"><div class="rounded-lg p-1 border ${colors.border} shadow-sm bg-white/70 pb-2"><span class="block font-bold text-[11px] ${colors.text}">${subjectStr}</span><span class="block text-[9px] text-slate-400 font-medium mt-0.5">${lesson.get("teacherNameString") || "---"}</span></div></td>`;
+                            const clickAttr = canEdit
+                                ? `onclick="editTimetableCell('${escAttr(day)}','${escAttr(cls)}',${colItem.number},'${escAttr(subjectStr)}','${escAttr(teacherStr)}')" title="Click to edit"`
+                                : "";
+                            bodyHtml += `<td colspan="${layoutColSpanCount}" rowspan="${rowSpanVal}" ${clickAttr} class="p-1 border-r border-slate-200/80 text-center ${colors.bg} ${borderClass} ${canEdit ? 'cursor-pointer' : ''}"><div class="rounded-lg p-1 border ${colors.border} shadow-sm bg-white/70 pb-2"><span class="block font-bold text-[11px] ${colors.text}">${subjectStr}</span><span class="block text-[9px] text-slate-400 font-medium mt-0.5">${teacherStr}</span></div></td>`;
                         } else {
-                            bodyHtml += `<td class="p-1 border-r border-slate-200/80 text-center bg-slate-50/50 text-slate-300 text-xs ${borderClass}">-</td>`;
+                            const clickAttr = canEdit
+                                ? `onclick="editTimetableCell('${escAttr(day)}','${escAttr(cls)}',${colItem.number},'','')" title="Click to add lesson"`
+                                : "";
+                            bodyHtml += `<td ${clickAttr} class="p-1 border-r border-slate-200/80 text-center bg-slate-50/50 text-slate-300 text-xs ${borderClass} ${canEdit ? 'cursor-pointer hover:bg-blue-50' : ''}">-</td>`;
                             occupiedGrid[rIdx][cIdx] = true;
                         }
                     }
@@ -1863,6 +2298,7 @@ if (cameraInput) {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
+    populateClassAndSubjectDropdowns();
     await downloadZipFromGitHub();
     unlockAllActionButtons();
 });
@@ -2224,7 +2660,6 @@ window.processDocument = async function() {
         } else {
             output.innerHTML = textResult;
             setupDualActionExportRow('word');
-            
         }
     } catch (error) {
         console.error(error);
@@ -2271,7 +2706,12 @@ window.performContextualSpreadsheetDownload = async function() {
 window.currentExportTextProvider = () => currentExportPayloadText;
 
 // --- CLASSROOM WORKSPACE ---
-const subjectsList = ["Mathematics", "Computer Science", "Physics", "Chemistry", "Geography", "ICT", "English", "Kiswahili", "Historia ya Tanzania", "Arts and Sports"];
+const subjectsList = [
+    "Mathematics", "Basic Mathematics", "Additional Mathematics", "Advanced Mathematics",
+    "Physics", "Chemistry", "Biology", "Computer Science", "ICT",
+    "Geography", "History", "Civics", "Economics", "Bookkeeping", "Commerce", "General Studies",
+    "English", "Kiswahili", "Historia ya Tanzania", "Arts and Sports", "Agriculture"
+];
 const levelsList = ["Beginner Level", "Intermediate Level", "Advanced Expert Level"];
 
 let classUserName = "";
@@ -2656,13 +3096,14 @@ function collectActiveStylesHtml() {
     });
     return styleTags;
 }
+
 async function saveWordDocument() {
     const el = document.getElementById("outputBox");
-    if (!el) return;
+    if (!el || !el.innerHTML.trim()) return alert("No content available to export.");
 
+    showLoading("Creating Word File", "Matching PDF layout on server...");
     const containerClone = el.cloneNode(true);
 
-    // Convert inline SVGs to PNG data images with explicit dimensions
     const svgElements = Array.from(containerClone.querySelectorAll("svg"));
     for (const svg of svgElements) {
         try {
@@ -2676,8 +3117,7 @@ async function saveWordDocument() {
             }
 
             const xml = new XMLSerializer().serializeToString(svg);
-            const svgBase64 =
-                "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(xml)));
+            const svgBase64 = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(xml)));
 
             const pngDataUrl = await new Promise((resolve) => {
                 const tmpImg = new Image();
@@ -2758,7 +3198,6 @@ async function saveWordDocument() {
     );
     const useAndroidBase64 = hasBinaryBridge || hasLegacyWordBridge;
 
-    showLoading("Creating Word File", "Matching PDF layout on server...");
     try {
         const response = await fetch(`${AI_BACKEND_BASE}/convert/word`, {
             method: "POST",
@@ -2858,6 +3297,7 @@ async function loadExams() {
     if (!select) return;
     try {
         const query = new Parse.Query("Exams");
+        if (Parse.User.current()) applyAccountScopeToQuery(query, Parse.User.current());
         const results = await query.find();
         select.innerHTML = "";
         if (results.length === 0) {
@@ -2895,9 +3335,12 @@ async function triggerReportCompilation() {
 }
 
 async function fetchBaseDashboardData(classId, examId) {
+    const user = Parse.User.current();
     const sQuery = new Parse.Query("Students");
     sQuery.equalTo("assignedClass", classId);
+    if (user) applyAccountScopeToQuery(sQuery, user);
     sQuery.ascending("studentName");
+    sQuery.limit(1000);
     currentClassStudents = await sQuery.find();
     if (currentClassStudents.length === 0) throw new Error(`No students matched class identifier "${classId}".`);
 
@@ -2913,11 +3356,13 @@ async function fetchBaseDashboardData(classId, examId) {
     examPointer.id = examId;
     mQuery.equalTo("exam", examPointer);
     mQuery.include("student");
-    mQuery.limit(1000);
+    mQuery.limit(2000);
     currentClassMarks = await mQuery.find();
 
     const cQuery = new Parse.Query("Contributions");
-    cQuery.containedIn("student", currentClassStudents);
+    if (user) applyAccountScopeToQuery(cQuery, user);
+    cQuery.equalTo("assignedClass", classId);
+    cQuery.include("student");
     cQuery.limit(2000);
     currentClassContributions = await cQuery.find();
 
@@ -2925,7 +3370,7 @@ async function fetchBaseDashboardData(classId, examId) {
     currentClassMarks.forEach(m => { if (m.get("subject")) subs.add(m.get("subject").toUpperCase().trim()); });
     availableSubjects = Array.from(subs).sort();
     if (availableSubjects.length === 0) {
-        availableSubjects = ["MATHEMATICS", "ENGLISH", "KISWAHILI", "GEOGRAPHY", "ARTS AND SPORT", "SCIENCE", "HISTORIA YA TANZANIA"];
+        availableSubjects = ["MATHEMATICS", "ENGLISH", "KISWAHILI", "GEOGRAPHY", "ARTS AND SPORTS", "SCIENCE", "HISTORIA YA TANZANIA NA MAADILI"];
     }
 }
 
@@ -2970,18 +3415,24 @@ function processData() {
         const contributions = [];
 
         currentClassMarks.forEach(m => {
-            if (m.get("student")?.id === stu.id && m.get("subject")) {
+            const stuRef = m.get("student");
+            const stuId = stuRef ? (stuRef.id || stuRef.objectId) : null;
+            if (stuId === stu.id && m.get("subject")) {
                 marks[m.get("subject").toUpperCase().trim()] = Number(m.get("score")) || 0;
             }
         });
 
         currentClassContributions.forEach(c => {
-            if (c.get("student")?.id === stu.id) {
+            const stuRef = c.get("student");
+            const stuId = stuRef ? (stuRef.id || stuRef.objectId) : null;
+            if (stuId === stu.id) {
+                const tot = Number(c.get("totalAmount")) || 0;
+                const pd = Number(c.get("paidAmount") ?? c.get("amount")) || 0;
                 contributions.push({
                     name: c.get("feeName") || "Unknown Contribution",
-                    total: c.get("totalAmount") || 0,
-                    paid: c.get("paidAmount") || 0,
-                    remain: (c.get("totalAmount") || 0) - (c.get("paidAmount") || 0)
+                    total: tot,
+                    paid: pd,
+                    remain: tot - pd
                 });
             }
         });
@@ -3162,7 +3613,7 @@ function generatePrfTemplateHtml(s, totalStudents) {
     }
     contributionsHtml += `</tbody></table>`;
 
-    return `<div class="prf-card"><div class="prf-header-container"><div class="prf-logo-slot"></div><div class="prf-header-text"><p style="font-size:10px; margin:0; text-transform:uppercase; font-weight:bold;">${currentSchoolAddress}</p><h2>${currentSchoolName}</h2><p>${currentSchoolContact}</p><p style="font-weight:bold; margin-top:12px; font-size:12px; border-top:1px solid #000; padding-top:4px;">PUPIL'S PROGRESSIVE REPORT FORM</p><p style="font-weight:bold; margin:2px 0 10px 0; color: var(--school-brand-color, #800000);">${dynamicExamTermLabel}</p></div><div class="prf-logo-slot"></div></div>
+    return `<div class="prf-card"><div class="prf-header-container"><div class="prf-logo-slot">${loadedLogoBase64 ? `<img src="${loadedLogoBase64}" style="width:var(--logo1-width,60px); height:auto;">` : ""}</div><div class="prf-header-text"><p style="font-size:10px; margin:0; text-transform:uppercase; font-weight:bold;">${currentSchoolAddress}</p><h2>${currentSchoolName}</h2><p>${currentSchoolContact}</p><p style="font-weight:bold; margin-top:12px; font-size:12px; border-top:1px solid #000; padding-top:4px;">PUPIL'S PROGRESSIVE REPORT FORM</p><p style="font-weight:bold; margin:2px 0 10px 0; color: var(--school-brand-color, #800000);">${dynamicExamTermLabel}</p></div><div class="prf-logo-slot">${loadedLogo2Base64 ? `<img src="${loadedLogo2Base64}" style="width:var(--logo2-width,60px); height:auto;">` : ""}</div></div>
     <div class="prf-meta-row"><div>PUPIL'S NAME: <span style="text-decoration:underline; font-weight:bold; padding-left:5px;">${s.name.toUpperCase()}</span></div><div>CLASS: <span style="text-decoration:underline; font-weight:bold;">${classSelectLabel}</span></div></div>
     <div class="prf-section-title">A. ACADEMIC PROGRESSIVE RESULTS</div><table class="wps-prf-table"><thead><tr><th style="text-align:left; width:40%;">SUBJECT</th><th style="width:20%;">SCORE</th><th style="width:20%;">GRADE</th><th style="width:20%;">REMARKS</th></tr></thead><tbody>
     ${availableSubjects.map(sub => {
@@ -3189,7 +3640,11 @@ function drawPRF() {
 }
 
 function printSinglePRF() {
-    document.getElementById('print-area').innerHTML = document.getElementById('prf-output').innerHTML;
+    const roster = processData();
+    const sel = document.getElementById('p-sel');
+    const student = sel ? roster.find(s => s.id === sel.value) : roster[0];
+    if (!student) return;
+    document.getElementById('print-area').innerHTML = generatePrfTemplateHtml(student, roster.length);
     document.body.className = "print-all-mode";
     triggerNativeSystemPrint();
 }
