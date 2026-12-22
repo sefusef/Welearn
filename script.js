@@ -660,8 +660,8 @@ function getAccountScope(user = Parse.User.current()) {
             mode: "individual",
             owner: user,
             ownerId: user.id,
-            schoolName: `SELF_${user.id}`,
-            displayLabel: `${label} (Individual)`,
+            schoolName: label,
+            displayLabel: label,
             scopeKey: `individual:${user.id}`
         };
     }
@@ -1820,7 +1820,7 @@ async function handleAuth() {
             if (isIndividualSignup) {
                 user.set("accountMode", "individual");
                 user.set("role", "Individual");
-                user.set("schoolName", `SELF_${email}`);
+                user.set("schoolName", nameEl.value.trim());
             } else {
                 user.set("accountMode", "school");
                 user.set("role", roleEl?.value || "Teacher");
@@ -1863,7 +1863,7 @@ async function init() {
 
     if (document.getElementById('user-display')) document.getElementById('user-display').innerText = user.get("fullName") || "";
     if (document.getElementById('role-display')) document.getElementById('role-display').innerText = individual ? "Individual" : (user.get("role") || "");
-    if (document.getElementById('school-display')) document.getElementById('school-display').innerText = individual ? "Personal Self-Data" : (user.get("schoolName") || "");
+    if (document.getElementById('school-display')) document.getElementById('school-display').innerText = individual ? (user.get("fullName") || user.get("schoolName") || "") : (user.get("schoolName") || "");
 
     const userRole = user.get("role");
     const btnAdm = document.getElementById('btn-adm');
@@ -1882,13 +1882,16 @@ async function init() {
 
     if (individual) {
         if (btnFees) btnFees.classList.remove('hidden');
+        if (btnLp) btnLp.classList.remove('hidden');
+        if (adminControls) adminControls.classList.remove('hidden');
         if (btnSis) {
-            btnSis.innerHTML = '🎓 MY RECORDS';
+            btnSis.innerHTML = '🎓 STUDENTS';
             btnSis.onclick = () => { showSection('section-sis', 'btn-sis'); };
         }
         document.getElementById('individual-tt-controls')?.classList.remove('hidden');
         loadTimetable();
         loadMyPlans();
+        loadAllPlans();
         loadStudentList();
         populateExamDropdown();
         return;
@@ -2055,7 +2058,7 @@ async function uploadPDF() {
         document.getElementById('up-subject').value = "";
         fileInput.value = "";
         loadMyPlans();
-        if (!isIndividualMode(user) && user.get("role") !== "Teacher" && user.get("role") !== "Class Teacher") loadAllPlans();
+        if (isIndividualMode(user) || (user.get("role") !== "Teacher" && user.get("role") !== "Class Teacher")) loadAllPlans();
     } catch (e) {
         hideLoading();
         alert("Error: " + e.message);
