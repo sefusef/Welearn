@@ -1414,7 +1414,6 @@ function updateRemaining(inputEl) {
 async function loadFeesData() {
     const cls = document.getElementById('fee-class-filter').value;
     const feeType = document.getElementById('fee-type-input').value.trim().toUpperCase();
-    if (!feeType) return alert("Please enter a Contribution/Fee Type first (e.g., Tuition Fee, Graduation)!");
 
     showLoading("Loading Fees Data", "Fetching financial records...");
     try {
@@ -1430,18 +1429,82 @@ async function loadFeesData() {
 
         const cQuery = new Parse.Query("Contributions");
         applyAccountScopeToQuery(cQuery, user);
-        cQuery.equalTo("assignedClass", cls);
-        cQuery.equalTo("feeName", feeType);
-        cQuery.limit(1000);
+        if (students.length > 0) {
+            cQuery.containedIn("student", students);
+        } else {
+            cQuery.equalTo("assignedClass", cls);
+        }
+        if (feeType) {
+            cQuery.equalTo("feeName", feeType);
+        }
+        cQuery.limit(5000);
         const contributions = await cQuery.find();
 
         const tbody = document.querySelector("#fees-table-view tbody");
         tbody.innerHTML = "";
 
         const isReadOnly = !individual && (role !== "Accountant" && role !== "Head" && role !== "Class Teacher");
-        const firstTotal = contributions.length > 0 ? (contributions[0].get("totalAmount") ?? "") : "";
         const feeTotalInput = document.getElementById('fee-total-input');
+        const saveBtn = document.getElementById('save-fees-btn');
 
+        // ALL-FEES VIEW (when Fee Name is left blank)
+        if (!feeType) {
+            feeTotalInput.value = "";
+            feeTotalInput.disabled = true;
+            if (saveBtn) saveBtn.classList.add('hidden');
+
+            if (contributions.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">No fee records found for ${cls}.</td></tr>`;
+                return;
+            }
+
+            let grandTotal = 0;
+            let grandPaid = 0;
+            let grandRemain = 0;
+
+            students.forEach(st => {
+                const stuFees = contributions
+                    .filter(x => x.get("student")?.id === st.id)
+                    .sort((a, b) => (a.get("feeName") || "").localeCompare(b.get("feeName") || ""));
+
+                if (stuFees.length === 0) {
+                    tbody.innerHTML += `<tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-4 py-3 font-medium text-slate-900">${st.get("studentName")}</td>
+                        <td class="px-4 py-3 text-slate-400">-</td>
+                        <td class="px-4 py-3 text-slate-400">-</td>
+                        <td class="px-4 py-3 text-slate-400">-</td>
+                    </tr>`;
+                } else {
+                    stuFees.forEach(c => {
+                        const totalNum = Number(c.get("totalAmount")) || 0;
+                        const paidNum = Number(c.get("paidAmount") ?? c.get("amount")) || 0;
+                        const remainNum = totalNum - paidNum;
+                        grandTotal += totalNum;
+                        grandPaid += paidNum;
+                        grandRemain += remainNum;
+                        const feeLabel = c.get("feeName") || "FEE";
+
+                        tbody.innerHTML += `<tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-4 py-3 font-medium text-slate-900">${st.get("studentName")} <span class="text-xs font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded ml-1">${feeLabel}</span></td>
+                            <td class="px-4 py-3 total-fee-display text-slate-600 font-semibold">${totalNum.toLocaleString()}</td>
+                            <td class="px-4 py-3 font-bold text-slate-800">${paidNum.toLocaleString()}</td>
+                            <td class="px-4 py-3 font-bold text-rose-600 remain-display">${remainNum.toLocaleString()}</td>
+                        </tr>`;
+                    });
+                }
+            });
+
+            tbody.innerHTML += `<tr class="bg-slate-100 font-bold">
+                <td class="px-4 py-3 text-right text-slate-800">CLASS TOTAL:</td>
+                <td class="px-4 py-3 text-slate-900">${grandTotal.toLocaleString()}</td>
+                <td class="px-4 py-3 text-emerald-700">${grandPaid.toLocaleString()}</td>
+                <td class="px-4 py-3 text-rose-700">${grandRemain.toLocaleString()}</td>
+            </tr>`;
+            return;
+        }
+
+        // SINGLE-FEE EDIT VIEW (when a specific Fee Name is entered)
+        const firstTotal = contributions.length > 0 ? (contributions[0].get("totalAmount") ?? "") : "";
         const queryKey = `${cls}::${feeType}`;
         if (currentFeeQueryKey !== queryKey) {
             feeTotalInput.value = firstTotal;
@@ -1474,7 +1537,6 @@ async function loadFeesData() {
             </tr>`;
         });
 
-        const saveBtn = document.getElementById('save-fees-btn');
         if (saveBtn) saveBtn.classList.toggle('hidden', isReadOnly);
     } catch (e) {
         alert(e.message);
@@ -3361,9 +3423,9 @@ async function fetchBaseDashboardData(classId, examId) {
 
     const cQuery = new Parse.Query("Contributions");
     if (user) applyAccountScopeToQuery(cQuery, user);
-    cQuery.equalTo("assignedClass", classId);
+    cQuery.containedIn("student", currentClassStudents);
     cQuery.include("student");
-    cQuery.limit(2000);
+    cQuery.limit(5000);
     currentClassContributions = await cQuery.find();
 
     const subs = new Set();
@@ -3436,6 +3498,7 @@ function processData() {
                 });
             }
         });
+        contributions.sort((a, b) => a.name.localeCompare(b.name));
 
         availableSubjects.forEach(sub => {
             if (marks[sub] !== undefined) { total += marks[sub]; count++; }
