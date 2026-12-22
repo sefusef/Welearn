@@ -166,7 +166,6 @@ const subjectData = {
 // Unified Primary & Secondary Class List
 const ALL_CLASSES = [
     "Standard I", "Standard II", "Standard III", "Standard IV", "Standard V", "Standard VI", "Standard VII",
-    "Class 3", "Class 4", "Class 5", "Class 6", "Class 7",
     "III", "IV", "V", "VI", "VII A", "VII B",
     "Form I", "Form II", "Form III", "Form IV", "Form V", "Form VI"
 ];
@@ -410,11 +409,7 @@ window.onload = function() {
     populateClassAndSubjectDropdowns();
     loadSettings();
     updateSubjectData();
-    if (document.getElementById('class-select')) {
-        populateWorkspaceClassesFromBack4App().then(loadExams);
-    } else {
-        loadExams();
-    }
+    loadExams();
 
     const memoryFields = ['in-school', 'in-teacher', 'in-rg', 'in-rb', 'in-pb', 'in-pg'];
     memoryFields.forEach(id => {
@@ -663,7 +658,7 @@ function applyAccountScopeToQuery(query, user = Parse.User.current()) {
     if (scope.mode === "individual") {
         query.equalTo("accountMode", "individual");
         query.equalTo("owner", scope.owner);
-    } else if (scope.schoolName) {
+    } else {
         query.equalTo("schoolName", scope.schoolName);
     }
     return scope;
@@ -1419,7 +1414,6 @@ function updateRemaining(inputEl) {
 async function loadFeesData() {
     const cls = document.getElementById('fee-class-filter').value;
     const feeType = document.getElementById('fee-type-input').value.trim().toUpperCase();
-    if (!feeType) return alert("Please enter a Contribution/Fee Type first (e.g., Tuition Fee, Graduation)!");
 
     showLoading("Loading Fees Data", "Fetching financial records...");
     try {
@@ -1435,18 +1429,83 @@ async function loadFeesData() {
 
         const cQuery = new Parse.Query("Contributions");
         applyAccountScopeToQuery(cQuery, user);
-        cQuery.equalTo("assignedClass", cls);
-        cQuery.equalTo("feeName", feeType);
-        cQuery.limit(1000);
+        if (students.length > 0) {
+            cQuery.containedIn("student", students);
+        } else {
+            cQuery.equalTo("assignedClass", cls);
+        }
+        if (feeType) {
+            cQuery.equalTo("feeName", feeType);
+        }
+        cQuery.limit(5000);
         const contributions = await cQuery.find();
 
         const tbody = document.querySelector("#fees-table-view tbody");
         tbody.innerHTML = "";
 
         const isReadOnly = !individual && (role !== "Accountant" && role !== "Head" && role !== "Class Teacher");
-        const firstTotal = contributions.length > 0 ? (contributions[0].get("totalAmount") ?? "") : "";
         const feeTotalInput = document.getElementById('fee-total-input');
+        const saveBtn = document.getElementById('save-fees-btn');
 
+        // ALL-FEES VIEW (when Fee Name is left blank)
+        if (!feeType) {
+            feeTotalInput.value = "";
+            feeTotalInput.disabled = true;
+            if (saveBtn) saveBtn.classList.add('hidden');
+
+            if (contributions.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">No fee records found for ${cls}.</td></tr>`;
+                return;
+            }
+
+            // Build class-wide map of all fee types and their total required amounts
+            const classFeeTotals = {};
+            contributions.forEach(c => {
+                const name = (c.get("feeName") || "FEE").trim().toUpperCase();
+                const tot = Number(c.get("totalAmount")) || 0;
+                if (classFeeTotals[name] === undefined || tot > classFeeTotals[name]) {
+                    classFeeTotals[name] = tot;
+                }
+            });
+            const allFeeNames = Object.keys(classFeeTotals).sort();
+
+            let grandTotal = 0;
+            let grandPaid = 0;
+            let grandRemain = 0;
+
+            students.forEach(st => {
+                const stuFees = contributions.filter(x => x.get("student")?.id === st.id);
+
+                allFeeNames.forEach(feeLabel => {
+                    const c = stuFees.find(x => (x.get("feeName") || "FEE").trim().toUpperCase() === feeLabel);
+                    const totalNum = c ? (Number(c.get("totalAmount")) || classFeeTotals[feeLabel]) : classFeeTotals[feeLabel];
+                    const paidNum = c ? (Number(c.get("paidAmount") ?? c.get("amount")) || 0) : 0;
+                    const remainNum = totalNum - paidNum;
+
+                    grandTotal += totalNum;
+                    grandPaid += paidNum;
+                    grandRemain += remainNum;
+
+                    tbody.innerHTML += `<tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-4 py-3 font-medium text-slate-900">${st.get("studentName")} <span class="text-xs font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded ml-1">${feeLabel}</span></td>
+                        <td class="px-4 py-3 total-fee-display text-slate-600 font-semibold">${totalNum.toLocaleString()}</td>
+                        <td class="px-4 py-3 font-bold text-slate-800">${paidNum.toLocaleString()}</td>
+                        <td class="px-4 py-3 font-bold text-rose-600 remain-display">${remainNum.toLocaleString()}</td>
+                    </tr>`;
+                });
+            });
+
+            tbody.innerHTML += `<tr class="bg-slate-100 font-bold">
+                <td class="px-4 py-3 text-right text-slate-800">CLASS TOTAL:</td>
+                <td class="px-4 py-3 text-slate-900">${grandTotal.toLocaleString()}</td>
+                <td class="px-4 py-3 text-emerald-700">${grandPaid.toLocaleString()}</td>
+                <td class="px-4 py-3 text-rose-700">${grandRemain.toLocaleString()}</td>
+            </tr>`;
+            return;
+        }
+
+        // SINGLE-FEE EDIT VIEW (when a specific Fee Name is entered)
+        const firstTotal = contributions.length > 0 ? (contributions[0].get("totalAmount") ?? "") : "";
         const queryKey = `${cls}::${feeType}`;
         if (currentFeeQueryKey !== queryKey) {
             feeTotalInput.value = firstTotal;
@@ -1460,14 +1519,14 @@ async function loadFeesData() {
 
         students.forEach(st => {
             const c = contributions.find(x => x.get("student")?.id === st.id);
-            const rawPaid = c ? (c.get("paidAmount") ?? c.get("amount") ?? "") : "";
+            const rawPaid = c ? (c.get("paidAmount") ?? c.get("amount") ?? 0) : 0;
             const hasPaid = rawPaid !== "" && rawPaid !== null && !Number.isNaN(Number(rawPaid));
             const paidNum = hasPaid ? Number(rawPaid) : 0;
             const contribId = c ? c.id : "";
 
             const paidHtml = isReadOnly
-                ? `<span class="font-bold text-slate-800">${hasPaid ? paidNum.toLocaleString() : "-"}</span>`
-                : `<input type="number" class="fee-paid-input w-full px-3 py-1.5 rounded border border-slate-200 outline-none focus:border-yellow-500" data-id="${st.id}" data-contrib-id="${contribId}" value="${hasPaid ? paidNum : ""}" oninput="updateRemaining(this)">`;
+                ? `<span class="font-bold text-slate-800">${paidNum.toLocaleString()}</span>`
+                : `<input type="number" class="fee-paid-input w-full px-3 py-1.5 rounded border border-slate-200 outline-none focus:border-yellow-500" data-id="${st.id}" data-contrib-id="${contribId}" value="${paidNum}" oninput="updateRemaining(this)">`;
 
             const remainText = (totalNum > 0 || hasPaid) ? (totalNum - paidNum).toLocaleString() : "-";
 
@@ -1479,7 +1538,6 @@ async function loadFeesData() {
             </tr>`;
         });
 
-        const saveBtn = document.getElementById('save-fees-btn');
         if (saveBtn) saveBtn.classList.toggle('hidden', isReadOnly);
     } catch (e) {
         alert(e.message);
@@ -2304,13 +2362,7 @@ if (cameraInput) {
 
 window.addEventListener('DOMContentLoaded', async () => {
     populateClassAndSubjectDropdowns();
-    if (document.getElementById('archiveStatus')) {
-        await downloadZipFromGitHub();
-    }
-    if (document.getElementById('class-select')) {
-        await populateWorkspaceClassesFromBack4App();
-        await loadExams();
-    }
+    await downloadZipFromGitHub();
     unlockAllActionButtons();
 });
 
@@ -3273,12 +3325,6 @@ let currentSchoolContact = "";
 let subjectChartInstance = null;
 let summaryChartInstance1 = null;
 
-function extractStudentId(ref) {
-    if (!ref) return null;
-    if (typeof ref === "string") return ref;
-    return ref.id || ref.objectId || null;
-}
-
 function toggleControlPanel() {
     document.getElementById('config-control-panel')?.classList.toggle('collapsed');
 }
@@ -3309,104 +3355,24 @@ function applyGlobalTemplateTheme() {
     if (activeTabContext === 'prf') drawPRF();
 }
 
-async function populateWorkspaceClassesFromBack4App() {
-    const select = document.getElementById('class-select');
-    if (!select) return;
-
-    const previousValue = select.value || localStorage.getItem('prf_last_class') || "";
-    const discoveredClasses = new Set(ALL_CLASSES);
-    const dbOnly = new Set();
-    const user = Parse.User.current();
-
-    const collections = ["Students", "Contributions", "Timetable"];
-    for (const className of collections) {
-        try {
-            const q = new Parse.Query(className);
-            if (user) applyAccountScopeToQuery(q, user);
-            q.select("assignedClass");
-            q.limit(2000);
-            const rows = await q.find();
-            rows.forEach(r => {
-                const cls = (r.get("assignedClass") || "").trim();
-                if (cls) {
-                    discoveredClasses.add(cls);
-                    if (className === "Students") dbOnly.add(cls);
-                }
-            });
-        } catch (e) {
-            // Ignore collection permission errors on optional tables
-        }
-    }
-
-    const ordered = [
-        ...Array.from(dbOnly).sort((a, b) => a.localeCompare(b)),
-        ...Array.from(discoveredClasses)
-            .filter(c => !dbOnly.has(c))
-            .sort((a, b) => a.localeCompare(b))
-    ];
-
-    select.innerHTML = "";
-    ordered.forEach(cls => {
-        const opt = document.createElement('option');
-        opt.value = cls;
-        opt.textContent = cls;
-        select.appendChild(opt);
-    });
-
-    if (previousValue && Array.from(select.options).some(o => o.value === previousValue)) {
-        select.value = previousValue;
-    } else if (dbOnly.size > 0) {
-        select.value = Array.from(dbOnly)[0];
-    }
-
-    if (!select.dataset.prfBound) {
-        select.addEventListener('change', () => {
-            localStorage.setItem('prf_last_class', select.value);
-        });
-        select.dataset.prfBound = "true";
-    }
-}
-
 async function loadExams() {
     const select = document.getElementById('exam-select');
     if (!select) return;
-    const previousExam = select.value || localStorage.getItem('prf_last_exam') || "";
     try {
-        const user = Parse.User.current();
         const query = new Parse.Query("Exams");
-        if (user) applyAccountScopeToQuery(query, user);
-        query.descending("createdAt");
-        query.limit(500);
-        let results = await query.find();
-
-        if (results.length === 0) {
-            const fallbackQ = new Parse.Query("Exams");
-            fallbackQ.descending("createdAt");
-            fallbackQ.limit(500);
-            results = await fallbackQ.find();
-        }
-
+        if (Parse.User.current()) applyAccountScopeToQuery(query, Parse.User.current());
+        const results = await query.find();
         select.innerHTML = "";
         if (results.length === 0) {
-            select.innerHTML = "<option value=''>No exam entries found</option>";
-            if (document.getElementById('compile-btn')) document.getElementById('compile-btn').disabled = true;
+            select.innerHTML = "<option>No exam entries found</option>";
             return;
         }
         results.forEach(exam => {
             const opt = document.createElement('option');
             opt.value = exam.id;
-            opt.innerHTML = exam.get("examName") || exam.get("name") || "Terminal Examination";
+            opt.innerHTML = exam.get("examName") || "Terminal Examination";
             select.appendChild(opt);
         });
-        if (previousExam && Array.from(select.options).some(o => o.value === previousExam)) {
-            select.value = previousExam;
-        }
-        if (!select.dataset.prfBound) {
-            select.addEventListener('change', () => {
-                localStorage.setItem('prf_last_exam', select.value);
-            });
-            select.dataset.prfBound = "true";
-        }
         if (document.getElementById('compile-btn')) document.getElementById('compile-btn').disabled = false;
         if (document.getElementById('status-message')) document.getElementById('status-message').innerHTML = "Database online. Select runtime configurations and compile.";
     } catch (err) {
@@ -3439,14 +3405,6 @@ async function fetchBaseDashboardData(classId, examId) {
     sQuery.ascending("studentName");
     sQuery.limit(1000);
     currentClassStudents = await sQuery.find();
-
-    if (currentClassStudents.length === 0 && user) {
-        const sFallback = new Parse.Query("Students");
-        sFallback.equalTo("assignedClass", classId);
-        sFallback.ascending("studentName");
-        sFallback.limit(1000);
-        currentClassStudents = await sFallback.find();
-    }
     if (currentClassStudents.length === 0) throw new Error(`No students matched class identifier "${classId}".`);
 
     const schoolNameInput = document.getElementById('cfg-school-name');
@@ -3461,36 +3419,15 @@ async function fetchBaseDashboardData(classId, examId) {
     examPointer.id = examId;
     mQuery.equalTo("exam", examPointer);
     mQuery.include("student");
-    mQuery.limit(5000);
+    mQuery.limit(2000);
     currentClassMarks = await mQuery.find();
 
-    const contribMap = new Map();
-
-    const cByStudent = new Parse.Query("Contributions");
-    cByStudent.containedIn("student", currentClassStudents);
-    cByStudent.include("student");
-    cByStudent.limit(5000);
-    const byStudentRows = await cByStudent.find().catch(() => []);
-    byStudentRows.forEach(c => contribMap.set(c.id, c));
-
-    const cByClass = new Parse.Query("Contributions");
-    if (user) applyAccountScopeToQuery(cByClass, user);
-    cByClass.equalTo("assignedClass", classId);
-    cByClass.include("student");
-    cByClass.limit(5000);
-    const byClassRows = await cByClass.find().catch(() => []);
-    byClassRows.forEach(c => contribMap.set(c.id, c));
-
-    if (contribMap.size === 0) {
-        const cLoose = new Parse.Query("Contributions");
-        cLoose.equalTo("assignedClass", classId);
-        cLoose.include("student");
-        cLoose.limit(5000);
-        const looseRows = await cLoose.find().catch(() => []);
-        looseRows.forEach(c => contribMap.set(c.id, c));
-    }
-
-    currentClassContributions = Array.from(contribMap.values());
+    const cQuery = new Parse.Query("Contributions");
+    if (user) applyAccountScopeToQuery(cQuery, user);
+    cQuery.containedIn("student", currentClassStudents);
+    cQuery.include("student");
+    cQuery.limit(5000);
+    currentClassContributions = await cQuery.find();
 
     const subs = new Set();
     currentClassMarks.forEach(m => { if (m.get("subject")) subs.add(m.get("subject").toUpperCase().trim()); });
@@ -3535,35 +3472,57 @@ function switchTab(tab) {
 }
 
 function processData() {
+    // Build a class-wide map of every fee type and its total required amount
+    const classFeeTotals = {};
+    currentClassContributions.forEach(c => {
+        const feeName = (c.get("feeName") || "Unknown Contribution").trim().toUpperCase();
+        const tot = Number(c.get("totalAmount")) || 0;
+        if (classFeeTotals[feeName] === undefined || tot > classFeeTotals[feeName]) {
+            classFeeTotals[feeName] = tot;
+        }
+    });
+    const allFeeNames = Object.keys(classFeeTotals).sort();
+
     const roster = currentClassStudents.map(stu => {
-        const stuNameNorm = (stu.get("studentName") || "").trim().toUpperCase();
         const marks = {};
         let total = 0, count = 0;
-        const contributions = [];
 
         currentClassMarks.forEach(m => {
-            const stuId = extractStudentId(m.get("student"));
+            const stuRef = m.get("student");
+            const stuId = stuRef ? (stuRef.id || stuRef.objectId) : null;
             if (stuId === stu.id && m.get("subject")) {
                 marks[m.get("subject").toUpperCase().trim()] = Number(m.get("score")) || 0;
             }
         });
 
+        const stuContribMap = {};
         currentClassContributions.forEach(c => {
-            const stuId = extractStudentId(c.get("student"));
-            const cNameNorm = (c.get("studentName") || "").trim().toUpperCase();
-            if (stuId === stu.id || (!stuId && cNameNorm && cNameNorm === stuNameNorm)) {
-                const tot = Number(c.get("totalAmount") ?? c.get("totalFee") ?? 0) || 0;
-                const pd = Number(c.get("paidAmount") ?? c.get("amount") ?? 0) || 0;
-                const rem = c.get("balance") !== undefined ? Number(c.get("balance")) : (tot - pd);
-                contributions.push({
-                    name: c.get("feeName") || c.get("contributionName") || "Unknown Contribution",
+            const stuRef = c.get("student");
+            const stuId = stuRef ? (stuRef.id || stuRef.objectId) : null;
+            if (stuId === stu.id) {
+                const feeName = (c.get("feeName") || "Unknown Contribution").trim().toUpperCase();
+                const tot = Number(c.get("totalAmount")) || classFeeTotals[feeName] || 0;
+                const pd = Number(c.get("paidAmount") ?? c.get("amount")) || 0;
+                stuContribMap[feeName] = {
+                    name: feeName,
                     total: tot,
                     paid: pd,
-                    remain: rem
-                });
+                    remain: tot - pd
+                };
             }
         });
-        contributions.sort((a, b) => a.name.localeCompare(b.name));
+
+        // Include every fee type in the class; unpaid students show 0 paid and full debt
+        const contributions = allFeeNames.map(feeName => {
+            if (stuContribMap[feeName]) return stuContribMap[feeName];
+            const tot = classFeeTotals[feeName];
+            return {
+                name: feeName,
+                total: tot,
+                paid: 0,
+                remain: tot
+            };
+        });
 
         availableSubjects.forEach(sub => {
             if (marks[sub] !== undefined) { total += marks[sub]; count++; }
@@ -3727,7 +3686,7 @@ function generatePrfTemplateHtml(s, totalStudents) {
     const headSignDate = document.getElementById('cfg-head-date').value;
     const localEval = getLocalEvaluationData(s.avg, classTeacher, headTeacher);
 
-    let contributionsHtml = `<div class="prf-section-title">C. FEES & CONTRIBUTIONS RECORD</div><table class="wps-prf-table"><thead><tr><th style="text-align:left;">FEE DESCRIPTION</th><th>TOTAL REQUIRED</th><th>AMOUNT PAID</th><th>BALANCE</th></tr></thead><tbody>`;
+    let contributionsHtml = `<div class="prf-section-title">C. FEES & CONTRIBUTIONS RECORD</div><table class="wps-prf-table"><thead><tr><th style="text-align:left;">FEE DESCRIPTION</th><th>TOTAL REQUIRED</th><th>AMOUNT PAID</th><th>BALANCE (DEBT)</th></tr></thead><tbody>`;
     if (s.contributions && s.contributions.length > 0) {
         s.contributions.forEach(c => {
             contributionsHtml += `<tr><td style="text-align:left;">${c.name}</td><td>${c.total.toLocaleString()}</td><td>${c.paid.toLocaleString()}</td><td>${c.remain.toLocaleString()}</td></tr>`;
@@ -3737,7 +3696,7 @@ function generatePrfTemplateHtml(s, totalStudents) {
         const totRem = s.contributions.reduce((sum, c) => sum + c.remain, 0);
         contributionsHtml += `<tr class="wps-prf-summary-row"><td style="text-align:right;">NET TOTAL:</td><td>${totAmt.toLocaleString()}</td><td>${totPaid.toLocaleString()}</td><td>${totRem.toLocaleString()}</td></tr>`;
     } else {
-        contributionsHtml += `<tr><td colspan="4">No contributions or fee records found for this term.</td></tr>`;
+        contributionsHtml += `<tr><td style="text-align:left;">ALL TERM FEES</td><td>0</td><td>0</td><td>0</td></tr>`;
     }
     contributionsHtml += `</tbody></table>`;
 
