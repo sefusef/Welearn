@@ -1881,6 +1881,7 @@ async function init() {
     if (adminControls) adminControls.classList.add('hidden');
 
     if (individual) {
+        if (btnAdm) btnAdm.classList.remove('hidden');
         if (btnFees) btnFees.classList.remove('hidden');
         if (btnLp) btnLp.classList.remove('hidden');
         if (adminControls) adminControls.classList.remove('hidden');
@@ -1888,10 +1889,11 @@ async function init() {
             btnSis.innerHTML = '🎓 STUDENTS';
             btnSis.onclick = () => { showSection('section-sis', 'btn-sis'); };
         }
-        document.getElementById('individual-tt-controls')?.classList.remove('hidden');
+        document.getElementById('individual-tt-controls')?.classList.add('hidden');
+        loadAllStaff();
+        loadAllPlans();
         loadTimetable();
         loadMyPlans();
-        loadAllPlans();
         loadStudentList();
         populateExamDropdown();
         return;
@@ -2020,8 +2022,9 @@ async function addStaff() {
 }
 
 async function loadAllStaff() {
+    const user = Parse.User.current();
     const query = new Parse.Query(Parse.User);
-    query.equalTo("schoolName", Parse.User.current().get("schoolName"));
+    applyAccountScopeToQuery(query, user);
     const results = await query.find();
     const tbody = document.querySelector("#staff-table tbody");
     if (!tbody) return;
@@ -2285,7 +2288,7 @@ async function loadTimetable() {
         const foundClasses = Array.from(new Set(results.map(r => r.get("assignedClass")).filter(Boolean)));
         const classes = foundClasses.length > 0
             ? foundClasses
-            : (scope.mode === "individual" ? ["SELF"] : [...PRIMARY_TIMETABLE_CLASSES, ...SECONDARY_TIMETABLE_CLASSES]);
+            : [...PRIMARY_TIMETABLE_CLASSES, ...SECONDARY_TIMETABLE_CLASSES];
         let bodyHtml = "";
 
         const canEdit = scope.mode === "individual" || user.get("role") === "Head" || user.get("role") === "Academic";
