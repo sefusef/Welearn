@@ -165,13 +165,13 @@ const subjectData = {
 
 // Unified Primary & Secondary Class List
 const ALL_CLASSES = [
-    "Standard I", "Standard II", "Standard III", "Standard IV", "Standard V", "Standard VI", "Standard VII",
-    "III", "IV", "V", "VI", "VII A", "VII B",
-    "Form I", "Form II", "Form III", "Form IV", "Form V", "Form VI"
+    "Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7",
+    "Class 7 A", "Class 7 B",
+    "Form 1", "Form 2", "Form 3", "Form 4", "Form 5", "Form 6"
 ];
 
-const SECONDARY_TIMETABLE_CLASSES = ["Form I", "Form II", "Form III", "Form IV", "Form V", "Form VI"];
-const PRIMARY_TIMETABLE_CLASSES = ["III", "IV", "V", "VI", "VII A", "VII B"];
+const SECONDARY_TIMETABLE_CLASSES = ["Form 1", "Form 2", "Form 3", "Form 4", "Form 5", "Form 6"];
+const PRIMARY_TIMETABLE_CLASSES = ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7 A", "Class 7 B"];
 
 const ALL_SUBJECTS = Object.keys(subjectData).concat([
     "VOCATIONAL SKILLS",
@@ -1168,7 +1168,7 @@ async function scanAndUploadTimetable() {
         const promptText = `Analyze this timetable grid document image. Extract lessons mapping across classes, periods, and weekdays.
 Days must map explicitly to: "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY".
 Return ONLY a raw JSON array containing objects structured exactly like this example:
-[{"day": "MONDAY", "assignedClass": "Form I", "periodNum": 1, "subject": "MATHEMATICS", "teacherNameString": "MR. BEN"}]
+[{"day": "MONDAY", "assignedClass": "Form 1", "periodNum": 1, "subject": "MATHEMATICS", "teacherNameString": "MR. BEN"}]
 No markdown code tags.`;
 
         const responseText = await callGeminiAPI([{ parts: [{ text: promptText }, imagePart] }], systemRole);
