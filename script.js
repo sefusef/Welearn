@@ -64,36 +64,96 @@ const subjectData = {
     },
     // --- SECONDARY SUBJECTS ---
     "PHYSICS": {
-        mcomp: ["Apply principles of mechanics and properties of matter", "Apply concepts of heat, light, sound, and waves", "Apply principles of electricity, magnetism, and electronics"],
-        scomp: ["Measure physical quantities accurately", "Apply Newton's laws of motion", "Analyse energy, work, and power", "Explain behaviour of light and sound waves", "Construct and analyse electric circuits", "Explain electromagnetic induction and modern physics"],
+        mcomp: [
+            "Apply knowledge of Physics in various contexts",
+            "Conduct experiments in Physics",
+            "Evaluate and use information in Physics"
+        ],
+        scomp: [
+            "Demonstrate mastery of basic concepts, theories and principles of Physics",
+            "Demonstrate mastery of basic terminologies, measurements and symbols in Physics",
+            "Use mathematics to explain physical principles and phenomena",
+            "Demonstrate mastery of basic experimental skills in Physics",
+            "Demonstrate mastery of data analysis, presentation and report writing in Physics",
+            "Collect, describe and relate physical data",
+            "Carry out a project in Physics"
+        ],
         mact: "Conduct laboratory experiment and record observations",
         res: ["Lab apparatus", "Ruler", "Stopwatch", "Ammeter", "Voltmeter", "Multimeter", "Prism", "Lenses", "Weights", "Spring balance", "Chart", "Diagram"],
         ref: ["Tanzania Institute of Education (TIE), Physics for Secondary Schools Student's Book Form 1–6."]
     },
     "CHEMISTRY": {
-        mcomp: ["Demonstrate mastery of atomic structure and chemical bonding", "Apply principles of chemical reactions and stoichiometry", "Apply organic and inorganic chemistry in daily life"],
-        scomp: ["Perform qualitative and quantitative analysis", "Balance chemical equations", "Calculate molar concentrations and yields", "Prepare and test common gases", "Classify organic compounds and their reactions", "Apply industrial chemistry processes"],
+        mcomp: [
+            "Demonstrate mastery of basic concepts, theories and principles in Chemistry",
+            "Demonstrate mastery of basic terminologies in Chemistry",
+            "Conduct experiments in Chemistry",
+            "Demonstrate mastery of basic principles of extraction of metals",
+            "Conduct a project in Chemistry"
+        ],
+        scomp: [
+            "Demonstrate mastery of concepts, theories and principles in Chemistry",
+            "Demonstrate an understanding of the physical and chemical properties of elements on the basis of their arrangements in the periodic table",
+            "Use the International Union of Pure and Applied Chemistry nomenclature to name chemical species",
+            "Use chemical symbols, formulae and equations to represent chemical reactions",
+            "Conduct experiments in Chemistry",
+            "Demonstrate mastery of the principles of extraction of metals",
+            "Conduct a project in Chemistry"
+        ],
         mact: "Conduct volumetric titration and qualitative tests",
         res: ["Test tubes", "Beakers", "Burette", "Pipette", "Periodic Table", "Reagents", "Bunsen burner", "Chart", "Lab safety gear"],
         ref: ["Tanzania Institute of Education (TIE), Chemistry for Secondary Schools Student's Book Form 1–6."]
     },
     "BIOLOGY": {
-        mcomp: ["Understand cell structure, classification, and ecology", "Understand human anatomy, physiology, and health", "Apply principles of genetics, reproduction, and evolution"],
-        scomp: ["Observe cells under a microscope", "Classify living organisms into kingdoms", "Explain nutrition, respiration, and transport systems", "Describe reproduction and growth", "Analyse inheritance patterns", "Design ecological conservation strategies"],
+        mcomp: [
+            "Demonstrate mastery of the concepts, principles and processes of Biology",
+            "Communicating using scientific biological terminologies",
+            "Conduct biological investigations"
+        ],
+        scomp: [
+            "Describe the physiological, anatomical and ecological processes of living organisms",
+            "Demonstrate mastery of scientific biological terminologies",
+            "Demonstrate mastery of basic skills for conducting biological investigations",
+            "Prepare and present results of biological investigations",
+            "Carry out a biological project work using biological principles"
+        ],
         mact: "Examine biological specimens and draw labelled diagrams",
         res: ["Microscope", "Prepared slides", "Specimens", "Charts", "Models", "Hand lens", "First aid tools"],
         ref: ["Tanzania Institute of Education (TIE), Biology for Secondary Schools Student's Book Form 1–6."]
     },
     "BASIC MATHEMATICS": {
-        mcomp: ["Apply algebraic, geometric, and trigonometric concepts", "Apply probability, statistics, and financial math", "Model and solve real-life problems mathematically"],
-        scomp: ["Solve linear and quadratic equations", "Apply ratios, proportions, and rates", "Calculate area, perimeter, and volume", "Use trigonometric ratios and identities", "Interpret statistical graphs and measures", "Compute matrices, vectors, and transformations"],
+        mcomp: [
+            "Demonstrate mastery of mathematical language",
+            "Demonstrate mastery of basic concepts in geometry and algebra",
+            "Demonstrate mastery of basic concepts in coordinate geometry, trigonometry, circles, vectors, probability and statistics"
+        ],
+        scomp: [
+            "Use numerical skills in different contexts",
+            "Use ratios and proportions in daily life",
+            "Use rates and variations in different contexts",
+            "Use geometry, approximations, relations, and functions in various contexts",
+            "Use algebra and matrices in problem solving",
+            "Use sets, sequences and series in problem solving",
+            "Use basic coordinate geometry, trigonometry, and vectors skills in daily life",
+            "Use probability in problem solving",
+            "Use statistics in problem solving"
+        ],
         mact: "Solve structured problems and plot graphs",
         res: ["Graph papers", "Geometric sets", "Mathematical tables", "Scientific calculator", "Ruler", "Chart"],
         ref: ["Tanzania Institute of Education (TIE), Basic Mathematics for Secondary Schools Student's Book Form 1–4."]
     },
     "ADDITIONAL MATHEMATICS": {
-        mcomp: ["Apply advanced algebra, calculus, and coordinate geometry", "Solve problems involving vectors, mechanics, and probability"],
-        scomp: ["Differentiate and integrate functions", "Apply binomial and logarithmic theorems", "Solve differential equations", "Analyse probability distributions"],
+        mcomp: [
+            "Use advanced mathematical knowledge and skills in daily life",
+            "Demonstrate mastery of some advanced concepts in algebra and calculus in problem solving"
+        ],
+        scomp: [
+            "Use some advanced skills in coordinate geometry, trigonometry and vectors in daily life",
+            "Apply statistical skills in the fields of business and economics",
+            "Demonstrate mastery of logic in decision making",
+            "Apply the basic skills of probability in daily life",
+            "Use algebra and calculus to solve problems in different contexts",
+            "Apply set theory skills in decision making"
+        ],
         mact: "Derive and apply calculus theorems",
         res: ["Graph papers", "Scientific calculator", "Formula sheet", "Chart"],
         ref: ["Tanzania Institute of Education (TIE), Additional Mathematics for Secondary Schools."]
@@ -113,15 +173,53 @@ const subjectData = {
         ref: ["Tanzania Institute of Education (TIE), Civics for Secondary Schools Form 1–4."]
     },
     "HISTORY": {
-        mcomp: ["Analyse African and world historical developments", "Evaluate colonialism, liberation struggles, and post-independence growth"],
-        scomp: ["Describe pre-colonial African societies", "Analyse the impact of colonialism in Africa", "Evaluate nationalist movements and independence", "Assess world wars and globalization"],
+        mcomp: [
+            "Demonstrate mastery of African history before colonialism",
+            "Demonstrate mastery of the relationship between capitalism and Africa",
+            "Demonstrate mastery of the history of nation-building in post-colonial Africa",
+            "Demonstrate mastery of the history of Africa's participation in regional and international affairs"
+        ],
+        scomp: [
+            "Demonstrate an understanding of the concept of History and sources of historical information",
+            "Demonstrate an understanding of theories of the origin of human beings",
+            "Demonstrate an understanding of the economic, political, social and technological development in pre-colonial Africa",
+            "Demonstrate an understanding of interactions among African societies during the pre-colonial era",
+            "Demonstrate an understanding of the early contacts among the people of Africa, the Middle East, the Far East and Europe from the 1st Century to the 19th Century",
+            "Demonstrate an understanding of the development of capitalism and its impact on Africa",
+            "Demonstrate an understanding of colonial systems in Africa",
+            "Demonstrate an understanding of the history of nationalist movements in Africa",
+            "Demonstrate mastery of the history of nation-building in post-colonial Africa",
+            "Demonstrate an understanding of the successes and challenges of nation-building in post-colonial Africa",
+            "Demonstrate an understanding of the formation of African regional integration",
+            "Demonstrate an understanding of the history of Africa's participation in the United Nations Organisation"
+        ],
         mact: "Timeline construction and source analysis",
         res: ["Historical maps", "Timelines", "Charts", "Primary source excerpts"],
         ref: ["Tanzania Institute of Education (TIE), History for Secondary Schools Form 1–6."]
     },
     "BOOKKEEPING": {
-        mcomp: ["Record financial transactions accurately using double-entry", "Prepare trial balances and final accounts"],
-        scomp: ["Record entries in journals and ledgers", "Prepare cash books and bank reconciliations", "Prepare income statements and balance sheets"],
+        mcomp: [
+            "Demonstrate mastery of the principles of Book-keeping",
+            "Prepare basic financial statements",
+            "Prepare financial statements for non-commercial institutions",
+            "Demonstrate mastery of financial assets control",
+            "Demonstrate mastery of the use of ICT in Book-keeping"
+        ],
+        scomp: [
+            "Demonstrate an understanding of the basic principles and theories of Book-keeping",
+            "Record business transactions using source documents",
+            "Prepare a trial balance",
+            "Prepare basic profit or loss statements",
+            "Prepare basic business financial position statements",
+            "Prepare basic Statement of Cashflows",
+            "Prepare basic financial statements for audit",
+            "Demonstrate an understanding of commercial and non-commercial organisations",
+            "Prepare financial statements of non-commercial organisations",
+            "Prepare bank reconciliation statements",
+            "Prepare a financial budget",
+            "Adjust records in financial statements",
+            "Use basic accounting packages"
+        ],
         mact: "Post ledger accounts and balance trial balance",
         res: ["Ledger sheets", "Calculator", "Sample invoices", "Receipt books"],
         ref: ["Tanzania Institute of Education (TIE), Bookkeeping for Secondary Schools."]
@@ -155,11 +253,328 @@ const subjectData = {
         ref: ["Tanzania Institute of Education (TIE), Information and Computer Studies for Secondary Schools."]
     },
     "AGRICULTURE": {
-        mcomp: ["Apply modern crop and livestock production principles", "Practice sustainable soil and farm management"],
-        scomp: ["Analyse soil properties and conservation", "Demonstrate crop husbandry techniques", "Describe livestock management practices"],
+        mcomp: [
+            "Demonstrate mastery of the principles of agriculture",
+            "Use basic agricultural skills",
+            "Conduct a project in Agriculture"
+        ],
+        scomp: [
+            "Demonstrate an understanding of the principles of agriculture",
+            "Apply basic principles of husbandry in crop production",
+            "Apply basic principles of husbandry in animal production",
+            "Apply basic principles of husbandry in aquaculture",
+            "Carry out a project in Agriculture"
+        ],
         mact: "Practical farm plot or specimen observation",
         res: ["Soil samples", "Farm tools", "Seeds", "Charts", "Environment"],
         ref: ["Tanzania Institute of Education (TIE), Agriculture for Secondary Schools."]
+    },
+    "SPORT STUDIES": {
+        mcomp: [
+            "Demonstrate mastery of the concepts, safety and ethical conduct in sports",
+            "Demonstrate mastery of the role of physical and mental fitness in sports",
+            "Play various sports",
+            "Demonstrate mastery of the fundamentals of health and safety in sports"
+        ],
+        scomp: [
+            "Demonstrate an understanding of the importance of sports",
+            "Demonstrate an understanding of ethical conduct in sports",
+            "Demonstrate an understanding of the principles of building physical and mental fitness in sports",
+            "Perform physical exercises",
+            "Develop skills and techniques in sports",
+            "Demonstrate an understanding of risky behaviour in sports",
+            "Demonstrate an understanding of the relationship between nutrition and health in sports"
+        ],
+        mact: "Perform practical sports exercises and safety drills",
+        res: ["Sports equipment", "Whistle", "First aid tools", "Stopwatch", "Charts", "Playing field"],
+        ref: ["Tanzania Institute of Education (TIE), Sport Studies for Secondary Schools Form 1–4."]
+    },
+    "HISTORIA YA TANZANIA NA MAADILI (SEKONDARI)": {
+        mcomp: [
+            "Kulinda historia, urithi na maadili ya Taifa",
+            "Kumudu historia ya jamii za Kitanzania na maadili yake kabla ya ukoloni",
+            "Kumudu historia ya Tanzania na maadili wakati wa ukoloni, 1890 - 1960",
+            "Kumudu historia ya ujenzi wa Taifa la Tanzania na maadili katika kipindi cha 1961 - 1966",
+            "Kutathmini ujenzi wa Taifa na maadili wakati wa Azimio la Arusha, 1967 - 1985",
+            "Kutathmini historia ya Tanzania na maadili wakati wa uliberali, 1986 hadi sasa",
+            "Kumudu muundo na kazi za Serikali ya Jamhuri ya Muungano wa Tanzania",
+            "Kufanya kazimradi ya historia ya Tanzania na maadili"
+        ],
+        scomp: [
+            "Kuelezea chimbuko la jamii za Kitanzania na maadili yake",
+            "Kumudu maarifa na ujuzi wa maadili na urithi wa jamii za Kitanzania",
+            "Kutumia maarifa na ujuzi wa historia na urithi kubuni fursa mbalimbali zilizopo katika jamii za Kitanzania",
+            "Kubaini fursa mbalimbali za kujenga ushirikiano na kukuza uchumi wa kitaifa",
+            "Kuchambua mifumo ya kijamii (elimu, afya, utamaduni, uchumi) iliyokuza na kuendeleza maadili ya jamii za Kitanzania kabla ya ukoloni",
+            "Kuchambua mifumo iliyokuza na kuendeleza uchumi na siasa katika jamii za Kitanzania kabla ya ukoloni",
+            "Kutathmini vichocheo vya mabadiliko ya sayansi na teknolojia katika jamii za Kitanzania kabla ya ukoloni",
+            "Kutumia maarifa na ujuzi wa chimbuko na ukuaji wa mfumo wa ukoloni kuelewa uhusiano wa kihistoria kati ya Tanzania na mataifa yaliyoitawala",
+            "Kutathmini athari za mfumo wa ukoloni kwenye maadili ya jamii za Kitanzania",
+            "Kuchambua jitihada za jamii za Kitanzania kupinga ukoloni na maadili ya kikoloni",
+            "Kuchambua mifumo ya uchumi, siasa, utamaduni, jamii na maadili iliyojengwa 1961 - 1966",
+            "Kumudu historia ya Mapinduzi Matukufu ya Zanzibar",
+            "Kumudu historia ya Muungano wa Tanganyika na Zanzibar",
+            "Kuchambua chimbuko la Azimio la Arusha na matokeo yake kiuchumi, kisiasa, kiutamaduni na kimaadili",
+            "Kueleza nafasi ya Tanzania katika kujenga uhusiano wa kikanda",
+            "Kuchambua chimbuko la uliberali na utandawazi",
+            "Kuishi maadili mema ya Kitanzania wakati wa uliberali na utandawazi",
+            "Kueleza muundo na kazi za Serikali ya Jamhuri ya Muungano wa Tanzania na Serikali ya Mapinduzi ya Zanzibar",
+            "Kubaini muundo na kazi za serikali za mitaa",
+            "Kufanya kazimradi ya historia ya Tanzania na maadili"
+        ],
+        mact: "Kuchambua matukio ya kihistoria na maadili ya Kitanzania",
+        res: ["Ramani za kihistoria", "Chati", "Picha", "Matini za kihistoria", "Katiba ya Tanzania"],
+        ref: ["Taasisi ya Elimu Tanzania (TET), Historia ya Tanzania na Maadili Kitabu cha Mwanafunzi Kidato cha 1–4."]
+    },
+    "KISWAHILI (SEKONDARI)": {
+        mcomp: [
+            "Kumudu misingi ya Kiswahili",
+            "Kumudu lugha ya mazungumzo na ya maandishi",
+            "Kuwasiliana katika miktadha mbalimbali",
+            "Kuthamini kazi za fasihi ya Kiswahili",
+            "Kutoa huduma ya lugha ya Kiswahili katika jamii"
+        ],
+        scomp: [
+            "Kutambua Kiswahili kama kielelezo cha utaifa na utambulisho wa Mtanzania",
+            "Kukuza uelewa wa sarufi ya Kiswahili",
+            "Kusikiliza na kuelewa mazungumzo",
+            "Kusoma matini kwa ufasaha na ufahamu",
+            "Kutumia kamusi katika miktadha mbalimbali",
+            "Kuwasiliana kwa ufasaha kwa njia ya mazungumzo",
+            "Kuwasiliana kwa njia ya maandishi katika miktadha mbalimbali",
+            "Kukuza uelewa wa misingi ya fasihi ya Kiswahili",
+            "Kuhakiki kazi za fasihi ya Kiswahili",
+            "Kubuni kazi za fasihi ya Kiswahili",
+            "Kufanya tafsiri sahili katika lugha ya Kiswahili",
+            "Kuhariri matini mbalimbali za Kiswahili",
+            "Kufanya ukalimani sahili kwa lugha ya Kiswahili"
+        ],
+        mact: "Kuchambua matini na kufanya mazoezi ya mawasiliano",
+        res: ["Kamusi", "Chati", "Vitabu vya fasihi", "Kadi za maneno", "Matini"],
+        ref: ["Taasisi ya Elimu Tanzania (TET), Kiswahili Kitabu cha Mwanafunzi Kidato cha 1–4."]
+    },
+    "FASIHI YA KISWAHILI": {
+        mcomp: [
+            "Kuthamini kazi za fasihi ya Kiswahili",
+            "Kujenga ujumi kutokana na kazi za fasihi",
+            "Kubuni kazi za fasihi"
+        ],
+        scomp: [
+            "Kuonesha uelewa wa kazi za fasihi ya Kiswahili ya kitaifa",
+            "Kuhakiki kazi mbalimbali za fasihi ya Kiswahili",
+            "Kujenga ujumi na falsafa ya Kiafrika katika kazi za fasihi",
+            "Kutumia kazi za fasihi katika kujenga hoja zenye mantiki",
+            "Kutathmini mbinu za kisanaa za utunzi wa kazi za kifasihi",
+            "Kutunga kazi sahili za kifasihi",
+            "Kutambua fursa zinazotokana na fasihi ya Kiswahili"
+        ],
+        mact: "Kuhakiki na kubuni kazi za fasihi ya Kiswahili",
+        res: ["Riwaya", "Tamthiliya", "Diwani za mashairi", "Chati", "Matini"],
+        ref: ["Taasisi ya Elimu Tanzania (TET), Fasihi ya Kiswahili Kidato cha 3–4."]
+    },
+    "ARABIC": {
+        mcomp: [
+            "Kuonesha uelewa wa stadi za msingi za lugha ya Kiarabu",
+            "Kuonesha uelewa wa taarifa zilizowasilishwa kwa mdomo na kwa maandishi",
+            "Kuwasiliana kwa ufanisi katika miktadha mbalimbali"
+        ],
+        scomp: [
+            "Kukuza stadi za kusikiliza lugha ya Kiarabu",
+            "Kumudu msamiati kutokana na mazungumzo na maandishi",
+            "Kuwasilisha ujumbe fasaha mfupi wa maneno kwa kutumia matamshi sahihi",
+            "Kutumia msamiati na sarufi sahihi katika mazungumzo na maandishi",
+            "Kukuza umahiri wa kusikiliza na kuelewa taarifa zilizowasilishwa kwa mdomo",
+            "Kukuza umahiri wa kusoma na kuelewa matini mbalimbali",
+            "Kuonesha mwitiko sahihi katika miktadha mbalimbali ya kimawasiliano",
+            "Kukuza umahiri wa kusoma na kuelewa matini mbalimbali kwa usahihi",
+            "Kuunda matini fasaha katika miktadha mbalimbali"
+        ],
+        mact: "Kukuza stadi za kusikiliza, kuzungumza, kusoma na kuandika Kiarabu",
+        res: ["Kamusi ya Kiarabu", "Kadi za maneno", "Chati", "Matini za Kiarabu"],
+        ref: ["Taasisi ya Elimu Tanzania (TET), Lugha ya Kiarabu Sekondari Kidato cha 1–4."]
+    },
+    "ELIMU YA DINI YA KIISLAMU": {
+        mcomp: [
+            "Kumtambua, kumpenda, kumtukuza na kumsifu Allaah (S.W)",
+            "Kumtumikia Allaah (S.W) katika kila kipengele cha maisha",
+            "Kulingania na kusimamisha Haki na Uadilifu katika jamii"
+        ],
+        scomp: [
+            "Kutambua uwepo wa Allaah (S.W) na sifa zake",
+            "Kuisoma Qur'an kwa mazingatio ya hukumu na ujumbe",
+            "Kuishi kwa kuzingatia Sunnah ya Mtume Muhammad (S.A.W)",
+            "Kutekeleza nguzo za Uislamu kwa kuzingatia lengo la kila nguzo",
+            "Kuchunga mipaka ya Allaah (S.W) katika kuendesha maisha ya binafsi na jamii",
+            "Kutumia Qur'an na Sunnah kulingania jamii",
+            "Kutumia historia ya Uislamu kujenga mwenendo mwema wa jamii"
+        ],
+        mact: "Kujadili mafundisho ya Qur'an, Sunnah na historia ya Uislamu",
+        res: ["Msahafu (Qur'an)", "Vitabu vya Hadithi", "Chati", "Rejea za Kiislamu"],
+        ref: ["Taasisi ya Elimu Tanzania (TET), Muhtasari wa Elimu ya Dini ya Kiislamu Kidato cha 1–4 (2023)."]
+    },
+    "LITERATURE IN ENGLISH": {
+        mcomp: [
+            "Develop awareness of and empathy with national and global literary works",
+            "Appreciate different implications and layers of meaning in literary works",
+            "Compose literary works"
+        ],
+        scomp: [
+            "Demonstrate empathy for other people's experiences nationally and globally",
+            "Appreciate multiculturalism and develop self-consciousness",
+            "Reflect values, perspectives and identities, and the impact of beliefs and actions on society",
+            "Appreciate the use of literary devices in the works of art",
+            "Apply critical thinking when reading, discussing and writing about literary texts",
+            "Justify interpretations based on evidence and logic",
+            "Synthesize literary characteristics, themes, and/or approaches in several literary texts",
+            "Recognise ambiguity and uncertainty as necessary in creating literary works",
+            "Create imaginative and original literary works"
+        ],
+        mact: "Analyse literary texts and compose creative pieces",
+        res: ["Novels", "Plays", "Poetry collections", "Charts", "Reference books"],
+        ref: ["Tanzania Institute of Education (TIE), Literature in English for Secondary Schools Form 3–4."]
+    },
+    "GEOGRAPHY (SECONDARY)": {
+        mcomp: [
+            "Demonstrate mastery of the structure of the Earth",
+            "Demonstrate mastery of basic skills and techniques in Geography",
+            "Demonstrate mastery of human geography"
+        ],
+        scomp: [
+            "Demonstrate an understanding of the origin and the structure of the Earth and earth systems",
+            "Demonstrate an understanding of the major features of the Earth surface",
+            "Demonstrate an understanding of the relationship between relief, climate and natural vegetation",
+            "Demonstrate an understanding of the basic techniques of map and photograph interpretation",
+            "Demonstrate an understanding of the basic techniques in land surveying",
+            "Demonstrate an understanding of the relationship between geography, human settlement, economic activities and environmental health",
+            "Carry out a project in Geography"
+        ],
+        mact: "Interpret maps, photographs and conduct field surveys",
+        res: ["Topographical maps", "Photographs", "Globe", "Surveying tools", "Charts", "Environment"],
+        ref: ["Tanzania Institute of Education (TIE), Geography for Secondary Schools Form 1–4."]
+    },
+    "FINE ART": {
+        mcomp: [
+            "Demonstrate mastery of concepts, theories and principles of Fine Art",
+            "Create simple works of Fine Art",
+            "Demonstrate mastery of the principles of occupational health and environmental care in Fine Art",
+            "Use ICT to market works of Fine Art"
+        ],
+        scomp: [
+            "Demonstrate an understanding of the concepts, theories and the principles of Fine Art",
+            "Demonstrate an understanding of Traditional forms of Fine Art in Tanzania",
+            "Make decorations",
+            "Use traditional and modern techniques to create works of art",
+            "Create realistic art content",
+            "Dispose waste from Fine Art activities",
+            "Demonstrate an understanding of ethical conduct in Fine Art",
+            "Use ICT to market works of Fine Art"
+        ],
+        mact: "Create artworks using traditional and modern techniques",
+        res: ["Drawing papers", "Pencils", "Paints", "Brushes", "Clay", "Charts", "Computers"],
+        ref: ["Tanzania Institute of Education (TIE), Fine Art for Secondary Schools Form 1–4."]
+    },
+    "ENGLISH (SECONDARY)": {
+        mcomp: [
+            "Manage information search from different sources for lifelong learning",
+            "Demonstrate mastery of English language skills",
+            "Comprehend oral and written information",
+            "Communicate effectively in different contexts",
+            "Provide basic English language services to the community",
+            "Appreciate and create literary works"
+        ],
+        scomp: [
+            "Use ICT tools to search for information from different sources",
+            "Organise information obtained from different sources",
+            "Develop listening skills",
+            "Produce short and coherent oral messages with intelligible pronunciation and fluency",
+            "Develop vocabulary from conversations and written texts",
+            "Use appropriate grammar and vocabulary in oral and in written language tasks",
+            "Read texts for comprehension",
+            "Comprehend oral messages with increasing difficulty",
+            "Respond appropriately in a variety of oral and written communication contexts",
+            "Construct meaning from a variety of texts",
+            "Use appropriate grammar and vocabulary for oral communication in a variety of contexts",
+            "Create a variety of texts for different communicative purposes using the appropriate tone and register",
+            "Conduct a socio-cultural analysis of functional texts",
+            "Apply principles of editing and proofreading in a variety of texts",
+            "Apply principles of interpretation to provide simple authentic interpretations",
+            "Apply principles of translation to produce simple authentic translation",
+            "Manage short translation and editing projects using Computer-Assisted Tools",
+            "Appreciate the aesthetics and value of literature",
+            "Evaluate the context in which literary texts are written, read and understood",
+            "Analyse genres of literature and appreciate their conventions",
+            "Create simple literary works"
+        ],
+        mact: "Develop reading, writing, listening, speaking and translation skills",
+        res: ["Dictionary", "Textbooks", "Audio clips", "Charts", "Computers", "Literary texts"],
+        ref: ["Tanzania Institute of Education (TIE), English for Secondary Schools Form 1–4."]
+    },
+    "COMPUTER SCIENCE": {
+        mcomp: [
+            "Demonstrate mastery of the basic Concepts of Computer Science",
+            "Demonstrate mastery of the basic principles of Computer Science",
+            "Demonstrate mastery of the basic principles of data management"
+        ],
+        scomp: [
+            "Demonstrate an understanding the field of Computer Science and its related fields",
+            "Demonstrate an understanding of computer systems",
+            "Demonstrate mastery of maintenance and troubleshooting of computer systems",
+            "Demonstrate mastery of basics of system administration",
+            "Demonstrate mastery of the Internet, and basics of cyber security",
+            "Demonstrate mastery of the basic principles of problem solving (concept of problem solving, steps of problem solving, concept of algorithms)",
+            "Demonstrate an understanding of basic principles of computer programming (using an appropriate structured programming language such as C, python, etc)",
+            "Demonstrate an understanding of the basic principles of computer architecture",
+            "Demonstrate an understanding of the basics of computer networks",
+            "Demonstrate mastery of basic principles of web development (HTML, CSS, and JavaScript)",
+            "Demonstrate mastery of basic principles of mobile App",
+            "Demonstrate the mastery of basic principles of databases and database management systems",
+            "Demonstrate the mastery of the basic principles of data analysis (data collection, pre-processing, processing, visualization, interpretation)"
+        ],
+        mact: "Conduct programming, networking and database practical exercises",
+        res: ["Computers", "Projector", "Internet", "Code editor", "Database tools", "Diagrams"],
+        ref: ["Tanzania Institute of Education (TIE), Computer Science Syllabus for Secondary Schools Form 1–4."]
+    },
+    "CHINESE": {
+        mcomp: [
+            "Master basic Chinese language skills",
+            "Demonstrate understanding of information in conversation and writing",
+            "Communicate effectively in a variety of contexts",
+            "Translate and interpret simple information"
+        ],
+        scomp: [
+            "Develop awareness of Chinese phonemes, initial, final, tone and characters",
+            "Master the correct Chinese vocabulary in various contexts",
+            "Develop the use of appropriate grammar and vocabulary in conversation and writing",
+            "Develop the ability to listen and understand information",
+            "Develop the ability to read and understand various texts",
+            "Show the right response in various communicative contexts",
+            "Develop the ability to read correctly various texts",
+            "Develop an understanding of the characteristics of spoken and written language",
+            "Develop the ability to communicate orally",
+            "Develop the ability to communicate accurately in writing in various contexts",
+            "Provide simple and accurate translation",
+            "Provide simple and correct interpretation"
+        ],
+        mact: "Practice Chinese listening, speaking, reading, writing and translation",
+        res: ["Chinese dictionary", "Flashcards", "Audio recordings", "Charts", "Reading texts"],
+        ref: ["Tanzania Institute of Education (TIE), Chinese Language Syllabus for Secondary Schools Form 1–4."]
+    },
+    "BUSINESS STUDIES": {
+        mcomp: [
+            "Demonstrate mastery of business knowledge",
+            "Solve social challenges using business skills",
+            "Apply business knowledge in various contexts"
+        ],
+        scomp: [
+            "Demonstrate mastery of the concepts, theories and principles of Business Education",
+            "Demonstrate mastery of the basic skills of operating a small-scale business",
+            "Demonstrate mastery of the basic skills of trading locally and internationally",
+            "Apply business theories into practice",
+            "Demonstrate mastery of basic business ethics"
+        ],
+        mact: "Analyse business case studies and small-scale enterprise plans",
+        res: ["Business plan templates", "Sample documents", "Charts", "Case study sheets"],
+        ref: ["Tanzania Institute of Education (TIE), Business Studies for Secondary Schools Form 1–4."]
     }
 };
 
