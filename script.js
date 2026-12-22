@@ -604,17 +604,40 @@ function generateAndPrint() {
 }
 
 function showLoading(title = "Processing Request", msg = "Please wait a moment...") {
-    const overlay = document.getElementById('global-loading-overlay');
+    let overlay = document.getElementById('global-loading-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'global-loading-overlay';
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.65);backdrop-filter:blur(2px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;';
+        overlay.innerHTML = `
+            <div style="background:#ffffff;border-radius:16px;padding:24px 28px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.25);font-family:Arial,sans-serif;">
+                <div style="width:40px;height:40px;border:4px solid #e2e8f0;border-top-color:#2563eb;border-radius:50%;margin:0 auto 14px;animation:tpSpin 0.8s linear infinite;"></div>
+                <div id="loading-overlay-title" style="font-weight:800;font-size:16px;color:#0f172a;margin-bottom:6px;"></div>
+                <div id="loading-overlay-msg" style="font-size:13px;color:#475569;"></div>
+            </div>
+        `;
+        if (!document.getElementById('tp-spin-style')) {
+            const spinStyle = document.createElement('style');
+            spinStyle.id = 'tp-spin-style';
+            spinStyle.textContent = '@keyframes tpSpin { to { transform: rotate(360deg); } }';
+            document.head.appendChild(spinStyle);
+        }
+        document.body.appendChild(overlay);
+    }
     const titleEl = document.getElementById('loading-overlay-title');
     const msgEl = document.getElementById('loading-overlay-msg');
     if (titleEl) titleEl.innerText = title;
     if (msgEl) msgEl.innerText = msg;
-    if (overlay) overlay.classList.remove('hidden');
+    overlay.classList.remove('hidden');
+    overlay.style.display = 'flex';
 }
 
 function hideLoading() {
     const overlay = document.getElementById('global-loading-overlay');
-    if (overlay) overlay.classList.add('hidden');
+    if (overlay) {
+        overlay.classList.add('hidden');
+        overlay.style.display = 'none';
+    }
 }
 
 // --- 1. INITIALIZE PARSE DATABASE BACKEND ---
@@ -1454,40 +1477,45 @@ async function loadFeesData() {
             if (saveBtn) saveBtn.classList.add('hidden');
 
             if (contributions.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">No fee records found for ${cls}.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">No fees or contributions configured for ${cls}. Enter a Fee Name and Total Amount above to add one.</td></tr>`;
                 return;
             }
 
-            // Build class-wide map of all fee types and their total required amounts
-            const classFeeTotals = {};
+            // Build a map of every fee type configured in this class so students with no saved record still show 0 paid and full debt
+            const classFeeDefaults = {};
             contributions.forEach(c => {
-                const name = (c.get("feeName") || "FEE").trim().toUpperCase();
-                const tot = Number(c.get("totalAmount")) || 0;
-                if (classFeeTotals[name] === undefined || tot > classFeeTotals[name]) {
-                    classFeeTotals[name] = tot;
+                const fName = (c.get("feeName") || "FEE").trim().toUpperCase();
+                const fTotal = Number(c.get("totalAmount")) || 0;
+                if (classFeeDefaults[fName] === undefined || fTotal > classFeeDefaults[fName]) {
+                    classFeeDefaults[fName] = fTotal;
                 }
             });
-            const allFeeNames = Object.keys(classFeeTotals).sort();
+            const classFeeNames = Object.keys(classFeeDefaults).sort();
 
             let grandTotal = 0;
             let grandPaid = 0;
             let grandRemain = 0;
 
             students.forEach(st => {
-                const stuFees = contributions.filter(x => x.get("student")?.id === st.id);
+                const stuFeeMap = {};
+                contributions
+                    .filter(x => x.get("student")?.id === st.id)
+                    .forEach(c => {
+                        const fName = (c.get("feeName") || "FEE").trim().toUpperCase();
+                        stuFeeMap[fName] = c;
+                    });
 
-                allFeeNames.forEach(feeLabel => {
-                    const c = stuFees.find(x => (x.get("feeName") || "FEE").trim().toUpperCase() === feeLabel);
-                    const totalNum = c ? (Number(c.get("totalAmount")) || classFeeTotals[feeLabel]) : classFeeTotals[feeLabel];
+                classFeeNames.forEach(fName => {
+                    const c = stuFeeMap[fName];
+                    const totalNum = c ? (Number(c.get("totalAmount")) || classFeeDefaults[fName]) : classFeeDefaults[fName];
                     const paidNum = c ? (Number(c.get("paidAmount") ?? c.get("amount")) || 0) : 0;
                     const remainNum = totalNum - paidNum;
-
                     grandTotal += totalNum;
                     grandPaid += paidNum;
                     grandRemain += remainNum;
 
                     tbody.innerHTML += `<tr class="hover:bg-slate-50 transition-colors">
-                        <td class="px-4 py-3 font-medium text-slate-900">${st.get("studentName")} <span class="text-xs font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded ml-1">${feeLabel}</span></td>
+                        <td class="px-4 py-3 font-medium text-slate-900">${st.get("studentName")} <span class="text-xs font-bold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded ml-1">${fName}</span></td>
                         <td class="px-4 py-3 total-fee-display text-slate-600 font-semibold">${totalNum.toLocaleString()}</td>
                         <td class="px-4 py-3 font-bold text-slate-800">${paidNum.toLocaleString()}</td>
                         <td class="px-4 py-3 font-bold text-rose-600 remain-display">${remainNum.toLocaleString()}</td>
@@ -1520,19 +1548,19 @@ async function loadFeesData() {
         students.forEach(st => {
             const c = contributions.find(x => x.get("student")?.id === st.id);
             const rawPaid = c ? (c.get("paidAmount") ?? c.get("amount") ?? 0) : 0;
-            const hasPaid = rawPaid !== "" && rawPaid !== null && !Number.isNaN(Number(rawPaid));
-            const paidNum = hasPaid ? Number(rawPaid) : 0;
+            const parsedPaid = Number(rawPaid);
+            const paidNum = Number.isNaN(parsedPaid) ? 0 : parsedPaid;
             const contribId = c ? c.id : "";
 
             const paidHtml = isReadOnly
                 ? `<span class="font-bold text-slate-800">${paidNum.toLocaleString()}</span>`
                 : `<input type="number" class="fee-paid-input w-full px-3 py-1.5 rounded border border-slate-200 outline-none focus:border-yellow-500" data-id="${st.id}" data-contrib-id="${contribId}" value="${paidNum}" oninput="updateRemaining(this)">`;
 
-            const remainText = (totalNum > 0 || hasPaid) ? (totalNum - paidNum).toLocaleString() : "-";
+            const remainText = (totalNum - paidNum).toLocaleString();
 
             tbody.innerHTML += `<tr class="hover:bg-slate-50 transition-colors">
                 <td class="px-4 py-3 font-medium text-slate-900">${st.get("studentName")}</td>
-                <td class="px-4 py-3 total-fee-display text-slate-600 font-semibold">${totalNum ? totalNum.toLocaleString() : "-"}</td>
+                <td class="px-4 py-3 total-fee-display text-slate-600 font-semibold">${totalNum ? totalNum.toLocaleString() : "0"}</td>
                 <td class="px-4 py-3">${paidHtml}</td>
                 <td class="px-4 py-3 font-bold text-rose-600 remain-display">${remainText}</td>
             </tr>`;
@@ -1676,32 +1704,26 @@ async function saveFeesData() {
     try {
         const Contributions = Parse.Object.extend("Contributions");
         const toSave = [];
-        const toDelete = [];
 
         inputs.forEach(input => {
             const val = input.value.trim();
             const existingId = input.dataset.contribId;
-            if (val === "") {
-                if (existingId) {
-                    const delObj = new Contributions();
-                    delObj.id = existingId;
-                    toDelete.push(delObj);
-                }
-                return;
-            }
+            // Automatically save students left blank with 0 paid so they show full remaining debt
+            const parsedVal = val === "" ? 0 : Number(val);
+            const paidAmt = Number.isNaN(parsedVal) ? 0 : parsedVal;
+
             const c = new Contributions();
             if (existingId) c.id = existingId;
             c.set("student", { __type: "Pointer", className: "Students", objectId: input.dataset.id });
             c.set("assignedClass", cls);
             c.set("feeName", feeType);
             c.set("totalAmount", totalAmt);
-            c.set("paidAmount", Number(val));
-            c.set("amount", Number(val));
+            c.set("paidAmount", paidAmt);
+            c.set("amount", paidAmt);
             stampAccountScope(c, user);
             toSave.push(c);
         });
 
-        if (toDelete.length > 0) await Parse.Object.destroyAll(toDelete);
         if (toSave.length > 0) await Parse.Object.saveAll(toSave);
 
         hideLoading();
@@ -3164,7 +3186,14 @@ async function saveWordDocument() {
     const el = document.getElementById("outputBox");
     if (!el || !el.innerHTML.trim()) return alert("No content available to export.");
 
-    showLoading("Creating Word File", "Matching PDF layout on server...");
+    const saveBtn = document.querySelector('#result-action-group button[onclick="saveWordDocument()"]');
+    const originalBtnText = saveBtn ? saveBtn.innerText : "";
+    if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.innerText = "Converting...";
+    }
+
+    showLoading("Creating Word File", "Converting document on server, please wait...");
     const containerClone = el.cloneNode(true);
 
     const svgElements = Array.from(containerClone.querySelectorAll("svg"));
@@ -3307,6 +3336,10 @@ async function saveWordDocument() {
     } catch (err) {
         alert("Save Word Error: " + err.message);
     } finally {
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerText = originalBtnText;
+        }
         hideLoading();
     }
 }
@@ -3472,20 +3505,22 @@ function switchTab(tab) {
 }
 
 function processData() {
-    // Build a class-wide map of every fee type and its total required amount
-    const classFeeTotals = {};
+    // Collect all fee types configured across the class so every student shows 0 paid & full debt for missing fees
+    const classFeeMap = {};
     currentClassContributions.forEach(c => {
-        const feeName = (c.get("feeName") || "Unknown Contribution").trim().toUpperCase();
+        const fName = (c.get("feeName") || "Unknown Contribution").trim().toUpperCase();
         const tot = Number(c.get("totalAmount")) || 0;
-        if (classFeeTotals[feeName] === undefined || tot > classFeeTotals[feeName]) {
-            classFeeTotals[feeName] = tot;
+        if (classFeeMap[fName] === undefined || tot > classFeeMap[fName]) {
+            classFeeMap[fName] = tot;
         }
     });
-    const allFeeNames = Object.keys(classFeeTotals).sort();
+    const allClassFeeNames = Object.keys(classFeeMap).sort();
 
     const roster = currentClassStudents.map(stu => {
         const marks = {};
         let total = 0, count = 0;
+        const contributions = [];
+        const seenFees = new Set();
 
         currentClassMarks.forEach(m => {
             const stuRef = m.get("student");
@@ -3495,34 +3530,35 @@ function processData() {
             }
         });
 
-        const stuContribMap = {};
         currentClassContributions.forEach(c => {
             const stuRef = c.get("student");
             const stuId = stuRef ? (stuRef.id || stuRef.objectId) : null;
             if (stuId === stu.id) {
-                const feeName = (c.get("feeName") || "Unknown Contribution").trim().toUpperCase();
-                const tot = Number(c.get("totalAmount")) || classFeeTotals[feeName] || 0;
+                const fName = (c.get("feeName") || "Unknown Contribution").trim().toUpperCase();
+                const tot = Number(c.get("totalAmount")) || classFeeMap[fName] || 0;
                 const pd = Number(c.get("paidAmount") ?? c.get("amount")) || 0;
-                stuContribMap[feeName] = {
-                    name: feeName,
+                seenFees.add(fName);
+                contributions.push({
+                    name: fName,
                     total: tot,
                     paid: pd,
                     remain: tot - pd
-                };
+                });
             }
         });
 
-        // Include every fee type in the class; unpaid students show 0 paid and full debt
-        const contributions = allFeeNames.map(feeName => {
-            if (stuContribMap[feeName]) return stuContribMap[feeName];
-            const tot = classFeeTotals[feeName];
-            return {
-                name: feeName,
-                total: tot,
-                paid: 0,
-                remain: tot
-            };
+        // For any fee saved in this class that this student has no record for, show 0 paid and full remaining debt
+        allClassFeeNames.forEach(fName => {
+            if (!seenFees.has(fName)) {
+                contributions.push({
+                    name: fName,
+                    total: classFeeMap[fName],
+                    paid: 0,
+                    remain: classFeeMap[fName]
+                });
+            }
         });
+        contributions.sort((a, b) => a.name.localeCompare(b.name));
 
         availableSubjects.forEach(sub => {
             if (marks[sub] !== undefined) { total += marks[sub]; count++; }
@@ -3686,7 +3722,7 @@ function generatePrfTemplateHtml(s, totalStudents) {
     const headSignDate = document.getElementById('cfg-head-date').value;
     const localEval = getLocalEvaluationData(s.avg, classTeacher, headTeacher);
 
-    let contributionsHtml = `<div class="prf-section-title">C. FEES & CONTRIBUTIONS RECORD</div><table class="wps-prf-table"><thead><tr><th style="text-align:left;">FEE DESCRIPTION</th><th>TOTAL REQUIRED</th><th>AMOUNT PAID</th><th>BALANCE (DEBT)</th></tr></thead><tbody>`;
+    let contributionsHtml = `<div class="prf-section-title">C. FEES & CONTRIBUTIONS RECORD</div><table class="wps-prf-table"><thead><tr><th style="text-align:left;">FEE DESCRIPTION</th><th>TOTAL REQUIRED</th><th>AMOUNT PAID</th><th>BALANCE</th></tr></thead><tbody>`;
     if (s.contributions && s.contributions.length > 0) {
         s.contributions.forEach(c => {
             contributionsHtml += `<tr><td style="text-align:left;">${c.name}</td><td>${c.total.toLocaleString()}</td><td>${c.paid.toLocaleString()}</td><td>${c.remain.toLocaleString()}</td></tr>`;
@@ -3696,7 +3732,7 @@ function generatePrfTemplateHtml(s, totalStudents) {
         const totRem = s.contributions.reduce((sum, c) => sum + c.remain, 0);
         contributionsHtml += `<tr class="wps-prf-summary-row"><td style="text-align:right;">NET TOTAL:</td><td>${totAmt.toLocaleString()}</td><td>${totPaid.toLocaleString()}</td><td>${totRem.toLocaleString()}</td></tr>`;
     } else {
-        contributionsHtml += `<tr><td style="text-align:left;">ALL TERM FEES</td><td>0</td><td>0</td><td>0</td></tr>`;
+        contributionsHtml += `<tr><td colspan="4">No fees or contributions configured for this class this term.</td></tr>`;
     }
     contributionsHtml += `</tbody></table>`;
 
