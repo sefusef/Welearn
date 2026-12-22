@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T23:15:44.986772+00:00",
+  "updated_at": "2026-12-22T04:02:14.575184+00:00",
   "max_items_per_source": 3,
-  "newly_detected_count": 3,
+  "newly_detected_count": 4,
   "live_football": [
     {
       "id": "401915283",
@@ -342,55 +342,74 @@
   ],
   "new_updates": [
     {
-      "heading": "Boat carrying ‘over a dozen migrants’ reaches San Diego beach",
-      "body": "Boat carrying ‘over a dozen migrants’ reaches San Diego beach\n\nBoat carrying ‘over a dozen migrants’ reaches San Diego beach\n\nA boat allegedly carrying “over a dozen migrants” has reached a San Diego beach, where people were seen running along the coastline. The landing follows a series of suspected maritime crossings off the Southern California coast.\n\nPublished On 21 Dec 2026",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/21/boat-carrying-over-a-dozen-migrants-reaches-san-diego-beach?traffic_source=rss",
+      "heading": "New York mass shooter convicted of hate crimes, may face death penalty",
+      "body": "New York mass shooter convicted of hate crimes, may face death penalty\n\nGunman convicted of racial hate crimes for killing 10 Black people at a New York grocery store in 2022.\n\nA white supremacist who fatally shot 10 Black people at an upstate New York grocery store in May 2022 has been convicted of racial hate crimes, a verdict that could lead to the federal death penalty.\n\nA federal jury in Buffalo found Payton Gendron guilty on more than 20 counts on Monday after about an hour of deliberation following eight days of testimony.\n\nThe same panel will return to court on January 11 to decide whether the 23-year-old will receive a death...",
+      "link": "https://www.aljazeera.com/news/2026/12/22/new-york-mass-shooter-convicted-of-hate-crimes-may-face-death-penalty?traffic_source=rss",
       "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/wide-clean-1797890776.jpg?resize=1920%2C1080&quality=80",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b29d31a8a9f8-1797903130.jpg?resize=1920%2C1440",
       "source": "Al Jazeera",
       "category": "News & Media",
-      "published_at": "2026-12-21T22:07:32+00:00",
+      "published_at": "2026-12-22T03:40:06+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-21T23:15:44.986772+00:00",
+      "detected_at": "2026-12-22T04:02:14.575184+00:00",
       "order_index": 0,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
     },
     {
-      "heading": "US House votes to tighten AI chip exports to China amid Nvidia scandal",
-      "body": "US House votes to tighten AI chip exports to China amid Nvidia scandal\n\nThe new measures would give Congress greater oversight of AI chip exports and require companies to track certain chips.\n\nThe United States House of Representatives has passed sweeping legislation to prevent advanced American artificial intelligence (AI) chips from being diverted to China, after weeks of intense scrutiny of Nvidia, the world’s leading AI chipmaker, and its CEO, Jensen Huang.\n\nThe legislation, known as the Export Controls Modernization Act, passed by a vote of 331-0 on Monday, after the Senate unanimously approved it early on Sunday. Now that it has...",
-      "link": "https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal?traffic_source=rss",
-      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1440",
-      "source": "Al Jazeera",
+      "heading": "Kwa nini Yesu Kristo alizaliwa kabla ya Kristo?",
+      "body": "Kwa nini Yesu Kristo alizaliwa kabla ya Kristo?\n\nHuenda Yesu Kristo alizaliwa miaka kadhaa kabla ya mwaka unaotambuliwa rasmi kuwa mwanzo wa kalenda ya Kikristo, kwa mujibu wa tafiti za wanahistoria na wataalamu wa masuala ya dini.\n\nIngawa kauli kwamba Yesu alizaliwa kabla ya Kristo inaweza kuonekana kuwa ya kushangaza, wataalamu wa historia wanaeleza kuwa kuna uwezekano mkubwa Yesu alizaliwa kati ya mwaka wa sita na wa nne kabla ya Kristo, badala ya mwaka wa kwanza wa kalenda ya Kikristo.\n\nTofauti hiyo inatokana na makadirio yaliyofanywa katika karne ya sita na mtawa wa Kikristo, Dionysius Exiguus, aliyeishi kati ya mwaka 475 na 544 baada...",
+      "link": "https://www.bbc.com/swahili/articles/c9drrjdy87e5o?at_campaign=rss&at_medium=RSS",
+      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_swahili/ba63/live/3d53f170-fdb7-11f1-857b-116d6e26972c.jpg",
+      "source": "BBC News Swahili",
       "category": "News & Media",
-      "published_at": "2026-12-21T21:55:59+00:00",
+      "published_at": "2026-12-22T03:30:22+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-21T23:15:44.986772+00:00",
+      "detected_at": "2026-12-22T04:02:14.575184+00:00",
+      "order_index": 0,
+      "priority_score": 0,
+      "is_priority": false,
+      "tags": []
+    },
+    {
+      "heading": "Anthropic updates Claude ‘constitution’ to curb AI misuse",
+      "body": "Anthropic updates Claude ‘constitution’ to curb AI misuse\n\nRevised document sets out rules for Claude when working with other AI systems.\n\nAnthropic has updated the so-called “constitution” governing its artificial intelligence (AI) models to better regulate actions taken by agents when they work in groups.\n\nThe changes announced on Monday highlight growing concerns over how to keep powerful AI systems under human control as they increasingly work independently, collaborate with other machines and make decisions without direct supervision.\n\n“Autonomous, multi-agent collaboration is becoming central to Claude’s work”, but the stakes are high...",
+      "link": "https://www.aljazeera.com/economy/2026/12/22/anthropic-updates-claude-constitution-to-curb-ai-misuse?traffic_source=rss",
+      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-15T011841Z_991886815_RC22ROAENKRJ_RTRMADP_3_AI-MACQUARIE-TECH-ANTHROPIC-PBC-1797908092.jpg?resize=1920%2C1440",
+      "source": "Al Jazeera",
+      "category": "News & Media",
+      "published_at": "2026-12-22T03:24:09+00:00",
+      "dated": true,
+      "is_new": true,
+      "detected_at": "2026-12-22T04:02:14.575184+00:00",
       "order_index": 1,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
     },
     {
-      "heading": "Famine threatens South Sudan as millions face worsening hunger",
-      "body": "Famine threatens South Sudan as millions face worsening hunger\n\nFamine threatens South Sudan as millions face worsening hunger\n\nA UN-backed panel warns famine could hit parts of South Sudan by March 2027, as millions face severe hunger. Renewed fighting, displacement, and insecurity are worsening the crisis, leaving families surviving on wild fruits and struggling to feed their children.\n\nPublished On 21 Dec 2026",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/21/famine-threatens-south-sudan-as-millions-face-worsening-hunger?traffic_source=rss",
+      "heading": "UN Security Council recommends Catherine Pollard as interim chief",
+      "body": "UN Security Council recommends Catherine Pollard as interim chief\n\nDeep divisions stall UNSC search for successor to outgoing Secretary-General Antonio Guterres.\n\nThe United Nations Security Council has unanimously recommended senior official Catherine Pollard as caretaker secretary-general after 11 failed attempts to choose a permanent chief.\n\nLiberia’s UN ambassador, Lewis Brown II, the council president, announced that the resolution was adopted on Monday during a private meeting by acclamation, meaning unanimously without a vote.\n\nPollard, 66, will become the first woman to lead the UN in its 81-year history if ratified by the 193-member...",
+      "link": "https://www.aljazeera.com/news/2026/12/22/un-security-council-recommends-catherine-pollard-as-interim-chief?traffic_source=rss",
       "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1797889241.jpg?resize=1920%2C1080&quality=80",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-21T215152Z_1077104380_RC2ICPALJ0S6_RTRMADP_3_UN-SECRETARYGENERAL-1797902718.jpg?resize=1920%2C1440",
       "source": "Al Jazeera",
       "category": "News & Media",
-      "published_at": "2026-12-21T21:41:29+00:00",
+      "published_at": "2026-12-22T03:03:14+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-21T23:15:44.986772+00:00",
+      "detected_at": "2026-12-22T04:02:14.575184+00:00",
       "order_index": 2,
-      "priority_score": 0,
-      "is_priority": false,
-      "tags": []
+      "priority_score": 10,
+      "is_priority": true,
+      "tags": [
+        "president"
+      ]
     },
     {
       "heading": "Alianza na nyoka mmoja akiwa na miaka 12, leo taifa zima linamtafuta!",
@@ -404,31 +423,10 @@
       "dated": true,
       "is_new": false,
       "detected_at": null,
-      "order_index": 1,
+      "order_index": 2,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
-    },
-    {
-      "heading": "Manchester United ikiburuza mkia EPL wakati wa Krismasi – historia inasema nini?",
-      "body": "Manchester United ikiburuza mkia EPL wakati wa Krismasi – historia inasema nini?\n\n- Nafasi, BBC Sport statistician\n\n- Muda wa kusoma: Dakika 4\n\nManchester United, klabu iliyotwaa ubingwa wa Ligi Kuu England mara 13, itasherehekea Krismasi ikiwa mkiani mwa msimamo wa ligi hiyo, huku Arsenal ikiwa kileleni baada ya kuifunga United mabao 3-2.\n\nWakati msimu ukikaribia kufikia nusu yake, historia inaonyesha nini kuhusu uwezekano wa Manchester United kunusurika kushuka daraja na Arsenal kutwaa ubingwa?\n\nManchester United imeshinda mechi mbili pekee kati ya 16 za mwanzo za ligi msimu huu. Hii ni mara ya kwanza tangu mwaka 1936 kwa klabu hiyo kuwa...",
-      "link": "https://www.bbc.com/swahili/articles/c6ewwl4q5elqo?at_campaign=rss&at_medium=RSS",
-      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_swahili/9ae1/live/a59298a0-fcee-11f1-857b-116d6e26972c.jpg",
-      "source": "BBC News Swahili",
-      "category": "News & Media",
-      "published_at": "2026-12-21T03:47:57+00:00",
-      "dated": true,
-      "is_new": false,
-      "detected_at": null,
-      "order_index": 2,
-      "priority_score": 30,
-      "is_priority": true,
-      "tags": [
-        "nafasi",
-        "ligi",
-        "mechi"
-      ]
     },
     {
       "heading": "Dec 11, 2026 07:53",
@@ -577,25 +575,6 @@
       "tags": []
     },
     {
-      "heading": "Iran yaandaa hatua za kijeshi dhidi ya mzingiro wa Marekani",
-      "body": "Iran yaandaa hatua za kijeshi dhidi ya mzingiro wa Marekani\n\nNaibu Kamanda Mkuu wa Jeshi la Walinzi wa Mapinduzi ya Kiislamu nchini Iran, Mostafa Ezadi amesema hatua hizo zitaanza kutekelezwa baada ya kubainishwa kwa uongozi wa operesheni za kijeshi.\n\n- Watu 12 wafariki, 31 wajeruhiwa katika ajali ya barabarani UAE\n\n- Mtoto wa rais atoka jela baada ya kurejesha fedha za ndege\n\nWatu 12 wafariki, 31 wajeruhiwa katika ajali ya barabarani UAE\n\n- Watu 12 wamefariki dunia na\n\nwengine 31 kujeruhiwa baada ya lori kugongana na basi katika barabara kuu ya\n\nSharjah, nchini Falme za Kiarabu (UAE), kwa mujibu wa polisi.\n\n- Katika taarifa yake, Polisi\n\nwa...",
-      "link": "https://www.bbc.co.uk/swahili/live/cmlyy9lx40n5t?at_campaign=rss&at_medium=RSS",
-      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
-      "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/c77e/live/4a3b73a0-fd2a-11f1-857b-116d6e26972c.jpg",
-      "source": "BBC News Swahili",
-      "category": "News & Media",
-      "published_at": null,
-      "dated": false,
-      "is_new": false,
-      "detected_at": null,
-      "order_index": 0,
-      "priority_score": 10,
-      "is_priority": true,
-      "tags": [
-        "rais"
-      ]
-    },
-    {
       "heading": "Scores",
       "body": "LiveScore - Latest Football Scores, Results, Fixtures and Tables\n\nKeep up to date with today's football fixtures and results with LiveScore! We cover all countries, leagues, and competitions in unbeatable detail.\n\nThe number one destination for real time scores for Football, Cricket, Tennis, Basketball, Hockey and more. LiveScore.com is the go-to destination for latest football scores and news from around the world.\n\nUp to date tables, fixtures and scores from all the major leagues and competitions throughout the world live as they happen including the Premier League, Scottish Premiership, EFL Championship, La Liga, Serie A, Bundesliga,...",
       "link": "https://www.livescore.com/en",
@@ -652,6 +631,25 @@
       "is_priority": true,
       "tags": [
         "tcu"
+      ]
+    },
+    {
+      "heading": "Iran yaandaa hatua za kijeshi dhidi ya mzingiro wa Marekani",
+      "body": "Iran yaandaa hatua za kijeshi dhidi ya mzingiro wa Marekani\n\nNaibu Kamanda Mkuu wa Jeshi la Walinzi wa Mapinduzi ya Kiislamu nchini Iran, Mostafa Ezadi amesema hatua hizo zitaanza kutekelezwa baada ya kubainishwa kwa uongozi wa operesheni za kijeshi.\n\n- Watu 12 wafariki, 31 wajeruhiwa katika ajali ya barabarani UAE\n\n- Mtoto wa rais atoka jela baada ya kurejesha fedha za ndege\n\nWatu 12 wafariki, 31 wajeruhiwa katika ajali ya barabarani UAE\n\n- Watu 12 wamefariki dunia na\n\nwengine 31 kujeruhiwa baada ya lori kugongana na basi katika barabara kuu ya\n\nSharjah, nchini Falme za Kiarabu (UAE), kwa mujibu wa polisi.\n\n- Katika taarifa yake, Polisi\n\nwa...",
+      "link": "https://www.bbc.co.uk/swahili/live/cmlyy9lx40n5t?at_campaign=rss&at_medium=RSS",
+      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
+      "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/c77e/live/4a3b73a0-fd2a-11f1-857b-116d6e26972c.jpg",
+      "source": "BBC News Swahili",
+      "category": "News & Media",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 1,
+      "priority_score": 10,
+      "is_priority": true,
+      "tags": [
+        "rais"
       ]
     },
     {
