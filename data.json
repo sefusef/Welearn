@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T22:13:04.983464+00:00",
+  "updated_at": "2026-12-24T02:39:45.107954+00:00",
   "max_items_per_source": 3,
-  "newly_detected_count": 6,
+  "newly_detected_count": 4,
   "live_football": [
     {
       "id": "401878737",
@@ -426,53 +426,75 @@
   ],
   "new_updates": [
     {
-      "heading": "South Korean students protest ousting of Supreme Court chief justice",
-      "body": "South Korean students protest government push to oust Supreme Court chief justice\n\nSouth Korean students protest ousting of Supreme Court chief justice\n\nThousands of university students in South Korea marched to protest the ruling party’s push to oust the Supreme Court chief justice. Near Seoul’s Yonsei University, they chanted slogans accusing the Democratic Party of undermining judicial independence.\n\nPublished On 23 Dec 2026",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/23/south-korean-students-protest-ousting-of-supreme-court-chief-justice?traffic_source=rss",
-      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798062176.jpg?resize=1920%2C1080&quality=80",
-      "source": "Al Jazeera",
+      "heading": "Kutoka Netanyahu hadi Eisenkot: Je, Israel itakuwa na furaha?",
+      "body": "Kutoka Netanyahu hadi Eisenkot: Je, Israel itakuwa na furaha?\n\n- Nafasi, روزنامه‌نگار\n\n- Muda wa kusoma: Dakika 5\n\nChini ya wiki moja baada ya Gadi Eisenkot kuanza kazi kama Waziri Mkuu wa Israel, viongozi wawili waandamizi wa serikali iliyopita walimshutumu kwa kuzuia nafasi ya kuishambulia Iran. Chama chake, katika kumtetea, kilisema Eisenkot alimweleza Rais wa Marekani Donald Trump kuwa yuko tayari kuunga mkono mashambulizi dhidi ya Iran.\n\nSiku ya Jumanne, Januari Mosi, Trump anatarajiwa kukutana na Waziri Mkuu wa Israel ambaye si Benjamin Netanyahu kwa mara ya kwanza katika mihula yake miwili ya urais. Mazungumzo hayo yanatarajiwa...",
+      "link": "https://www.bbc.com/swahili/articles/cqlyy8wl248do?at_campaign=rss&at_medium=RSS",
+      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_swahili/0c03/live/258ade20-fc7f-11f1-a601-dfcf3c550564.jpg",
+      "source": "BBC News Swahili",
       "category": "News & Media",
-      "published_at": "2026-12-23T21:43:40+00:00",
+      "published_at": "2026-12-24T02:35:28+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-23T22:13:04.983464+00:00",
+      "detected_at": "2026-12-24T02:39:45.107954+00:00",
+      "order_index": 1,
+      "priority_score": 40,
+      "is_priority": true,
+      "tags": [
+        "nafasi",
+        "rais",
+        "waziri",
+        "waziri mkuu"
+      ]
+    },
+    {
+      "heading": "SpaceX says it slowed Starlink in Ukraine over ‘unauthorized drone use’",
+      "body": "SpaceX says it slowed Starlink in Ukraine over ‘unauthorized drone use’\n\nElon Musk’s company says Ukraine violated contractual terms, but Kyiv says it was never told it misused the service.\n\nSpaceX, the United States aerospace company, has acknowledged for the first time that it imposed speed limits on Ukraine’s use of its Starlink satellite internet service in October, saying that Kyiv did not have permission to use the network for drone warfare.\n\nThe company, which is owned by Elon Musk, said in a statement on Wednesday that it had acted after learning that satellite connections supplied under a US Air Force contract were possibly being...",
+      "link": "https://www.aljazeera.com/news/2026/12/24/spacex-says-it-slowed-starlink-in-ukraine-over-unauthorized-drone-use?traffic_source=rss",
+      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2c5cd91dc03-1798069465.jpg?resize=1920%2C1440",
+      "source": "Al Jazeera",
+      "category": "News & Media",
+      "published_at": "2026-12-24T02:10:17+00:00",
+      "dated": true,
+      "is_new": true,
+      "detected_at": "2026-12-24T02:39:45.107954+00:00",
       "order_index": 0,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
     },
     {
-      "heading": "International force to deploy to Gaza by February: Board of Peace official",
-      "body": "International force to deploy to Gaza by February: Board of Peace official\n\nBoard of Peace senior adviser Josh Gruenbaum says Hamas must demilitarise, diplomatic pathway has ‘concrete timeline’.\n\nAn International Stabilisation Force (ISF) is expected to deploy to Gaza by February 2027, Josh Gruenbaum, a senior adviser to the US-backed Board of Peace and former White House official, told Al Jazeera.\n\nBut Gruenbaum, speaking during an exclusive interview with Al Jazeera Arabic on Wednesday, said any pathway to reconstruction “is going to start and end” with the demilitarisation of Hamas.\n\nThe senior adviser added that he did not see the Board...",
-      "link": "https://www.aljazeera.com/news/2026/12/23/international-force-to-deploy-to-gaza-by-february-board-of-peace-official?traffic_source=rss",
+      "heading": "US judge halts Trump administration’s bid to expel Somali refugees",
+      "body": "US judge halts Trump administration’s bid to expel Somali refugees\n\nCampaigners welcome stay order, slamming the Trump administration’s bid to expel Somali refugees as a ‘baseless attack’.\n\nA federal judge in the United States has temporarily halted a push by President Donald Trump’s administration to deport more than 4,400 Somali refugees, a day after a top immigration official told them to leave by February 15 or face immediate deportation.\n\nIn a brief order issued on Wednesday, Boston-based US District Judge Myong Joun granted an administrative stay blocking the directive – which was first announced on Friday by Secretary of State Marco...",
+      "link": "https://www.aljazeera.com/news/2026/12/24/us-judge-halts-trump-administrations-bid-to-expel-somali-refugees?traffic_source=rss",
       "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2c07680a6d-1798047592.jpg?resize=1920%2C1440",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2c452f-1798063407.jpg?resize=1920%2C1440",
       "source": "Al Jazeera",
       "category": "News & Media",
-      "published_at": "2026-12-23T21:43:13+00:00",
+      "published_at": "2026-12-24T01:12:41+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-23T22:13:04.983464+00:00",
+      "detected_at": "2026-12-24T02:39:45.107954+00:00",
       "order_index": 1,
       "priority_score": 10,
       "is_priority": true,
       "tags": [
-        "interview"
+        "president"
       ]
     },
     {
-      "heading": "Borrowing to eat: How Yemeni families are surviving on credit",
-      "body": "Borrowing to eat: How Yemeni families are surviving on credit\n\nGrocery shop owners in Yemen grapple with unpaid debts, forcing tough choices between helping others and staying afloat.\n\nMukalla, Yemen – For the first time in his 20 years as a grocer, Ahmed Omer has seriously considered closing his shop in Yemen’s port city of Mukalla. His business is struggling; nearly half of his customers have failed to settle their debts.\n\nHe has called, sent messages and approached several of the people in person, urging them to pay what they owe. But so far, he hasn’t had any luck, as the economic fallout from Yemen’s return to all-out war mounts.\n\n“I...",
-      "link": "https://www.aljazeera.com/news/2026/12/23/borrowing-to-eat-how-yemeni-families-are-surviving-on-credit?traffic_source=rss",
+      "heading": "Catherine Pollard becomes first woman to lead UN on interim basis",
+      "body": "Catherine Pollard becomes first woman to lead UN on interim basis\n\nCatherine Pollard becomes first woman to lead UN on interim basis\n\nThe United Nations has appointed Catherine Pollard of Guyana as caretaker secretary-general, making her the first woman to lead the organisation. She will serve for two months after the Security Council failed to agree on a permanent successor to Antonio Guterres.\n\nPublished On 24 Dec 2026",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-catherine-pollard-first-woman-un-leader?traffic_source=rss",
       "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/Ahmed-Omer-a-grocer-in-Al-Mukalla-Yemen-records-credit-purchases.-He-fears-mounting-unpaid-debts-could-force-him-to-close-his-shop.-Saeed-Al-BatatiAl-Jazeera1-1798054356.jpeg?resize=1920%2C1440",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798072758.jpg?resize=1620%2C1080&quality=80",
       "source": "Al Jazeera",
       "category": "News & Media",
-      "published_at": "2026-12-23T21:34:45+00:00",
+      "published_at": "2026-12-24T00:40:39+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-23T22:13:04.983464+00:00",
+      "detected_at": "2026-12-24T02:39:45.107954+00:00",
       "order_index": 2,
       "priority_score": 0,
       "is_priority": false,
@@ -488,54 +510,14 @@
       "category": "Education",
       "published_at": "2026-12-23T09:52:00+00:00",
       "dated": true,
-      "is_new": true,
-      "detected_at": "2026-12-23T22:13:04.983464+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 1,
       "priority_score": 24,
       "is_priority": true,
       "tags": [
         "matokeo",
         "necta"
-      ]
-    },
-    {
-      "heading": "MATOKEO YA UPIMAJI WA KITAIFA WA DARASA LA NNE (SFNA) 2026",
-      "body": "| ARUSHA | DAR ES SALAAM | DODOMA |\n\n| GEITA | IRINGA | KAGERA |\n\n| KATAVI | KIGOMA | KILIMANJARO |\n\n| LINDI | MANYARA | MARA |\n\n| MBEYA | MOROGORO | MTWARA |\n\n| MWANZA | NJOMBE | PWANI |\n\n| RUKWA | RUVUMA | SHINYANGA |\n\n| SIMIYU | SINGIDA | SONGWE |\n\n| TABORA | TANGA |  |",
-      "link": "https://matokeo.necta.go.tz/results/2026/sfna/sfna.htm",
-      "home_link": "https://www.necta.go.tz/news/all",
-      "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
-      "source": "NECTA",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-23T22:13:04.983464+00:00",
-      "order_index": 0,
-      "priority_score": 14,
-      "is_priority": true,
-      "tags": [
-        "matokeo"
-      ]
-    },
-    {
-      "heading": "MATOKEO YA UPIMAJI WA KITAIFA WA KIDATO CHA PILI (FTNA) 2026",
-      "body": "| CLICK ANY LETTER BELOW TO FILTER CENTRES BY ALPHABET |\n\n| ALL CENTRES | A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z |",
-      "link": "https://matokeo.necta.go.tz/results/2026/ftna/ftna.htm",
-      "home_link": "https://www.necta.go.tz/news/all",
-      "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
-      "source": "NECTA",
-      "category": "Education",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-23T22:13:04.983464+00:00",
-      "order_index": 2,
-      "priority_score": 34,
-      "is_priority": true,
-      "tags": [
-        "matokeo",
-        "ftna",
-        "kidato"
       ]
     },
     {
@@ -550,32 +532,11 @@
       "dated": true,
       "is_new": false,
       "detected_at": null,
-      "order_index": 1,
+      "order_index": 2,
       "priority_score": 10,
       "is_priority": true,
       "tags": [
         "nafasi"
-      ]
-    },
-    {
-      "heading": "Mambo makuu kutoka kwa mkutano wa Trump na Einsekot",
-      "body": "Mambo makuu kutoka kwa mkutano wa Trump na Einsekot\n\nWaziri Mkuu mpya wa Israel, Gadi Eisenkot, amekutana kwa mara ya kwanza na Rais wa Marekani, Donald Trump, mjini Florida, tangu alipoingia madarakani siku 12 zilizopita.\n\nSuala la Iran limekuwa kiini cha mazungumzo kati ya viongozi hao wawili.\n\nMkutano huo unafanyika wakati mvutano ukizidi kuongezeka Mashariki ya Kati, huku uwezekano wa mashambulizi mapya dhidi ya Iran ukiwa miongoni mwa masuala muhimu yaliyojadiliwa.\n\nEisenkot, kama Trump, anaonekana kutokuwa na shauku kubwa kama mtangulizi wake, Benjamin Netanyahu, ya kuanzisha tena mashambulizi dhidi ya Iran kwa haraka.\n\nHata hivyo,...",
-      "link": "https://www.bbc.com/swahili/articles/c67448v3g7kqo?at_campaign=rss&at_medium=RSS",
-      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_swahili/8013/live/2b212fe0-fe75-11f1-b47d-9fa1cadb0892.jpg",
-      "source": "BBC News Swahili",
-      "category": "News & Media",
-      "published_at": "2026-12-23T03:08:02+00:00",
-      "dated": true,
-      "is_new": false,
-      "detected_at": null,
-      "order_index": 2,
-      "priority_score": 30,
-      "is_priority": true,
-      "tags": [
-        "rais",
-        "waziri",
-        "waziri mkuu"
       ]
     },
     {
@@ -648,6 +609,25 @@
         "heslb",
         "rais",
         "makamu wa rais"
+      ]
+    },
+    {
+      "heading": "MATOKEO YA UPIMAJI WA KITAIFA WA DARASA LA NNE (SFNA) 2026",
+      "body": "| ARUSHA | DAR ES SALAAM | DODOMA |\n\n| GEITA | IRINGA | KAGERA |\n\n| KATAVI | KIGOMA | KILIMANJARO |\n\n| LINDI | MANYARA | MARA |\n\n| MBEYA | MOROGORO | MTWARA |\n\n| MWANZA | NJOMBE | PWANI |\n\n| RUKWA | RUVUMA | SHINYANGA |\n\n| SIMIYU | SINGIDA | SONGWE |\n\n| TABORA | TANGA |  |",
+      "link": "https://matokeo.necta.go.tz/results/2026/sfna/sfna.htm",
+      "home_link": "https://www.necta.go.tz/news/all",
+      "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
+      "source": "NECTA",
+      "category": "Education",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 0,
+      "priority_score": 14,
+      "is_priority": true,
+      "tags": [
+        "matokeo"
       ]
     },
     {
@@ -798,6 +778,27 @@
       "priority_score": 4,
       "is_priority": false,
       "tags": []
+    },
+    {
+      "heading": "MATOKEO YA UPIMAJI WA KITAIFA WA KIDATO CHA PILI (FTNA) 2026",
+      "body": "| CLICK ANY LETTER BELOW TO FILTER CENTRES BY ALPHABET |\n\n| ALL CENTRES | A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z |",
+      "link": "https://matokeo.necta.go.tz/results/2026/ftna/ftna.htm",
+      "home_link": "https://www.necta.go.tz/news/all",
+      "image": "https://www.necta.go.tz/img/emblem.png?1722415484",
+      "source": "NECTA",
+      "category": "Education",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 2,
+      "priority_score": 34,
+      "is_priority": true,
+      "tags": [
+        "matokeo",
+        "ftna",
+        "kidato"
+      ]
     },
     {
       "heading": "Orodha ya waombaji waliodahiliwa zaidi ya Chuo kimoja au Program zaidi ya moja katika awamu ya tatu ya udahili na wale ambao hawakuthibitisha awamu zilizopita kwa mwaka wa masomo 2026/2027",
