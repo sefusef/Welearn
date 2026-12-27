@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27T08:04:02.965855+00:00",
+  "updated_at": "2026-12-27T15:18:31.955634+00:00",
   "max_items_per_source": 3,
-  "newly_detected_count": 6,
+  "newly_detected_count": 3,
   "live_football": [
     {
       "id": "401878736",
@@ -12,9 +12,9 @@
       "home_score": "0",
       "away_team": "Chelsea",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-      "away_score": "0",
-      "state": "pre",
-      "status_text": "Scheduled",
+      "away_score": "2",
+      "state": "in",
+      "status_text": "62'",
       "kickoff": "2026-12-27T14:00Z"
     },
     {
@@ -426,40 +426,55 @@
   ],
   "new_updates": [
     {
-      "heading": "Why Sheikh Hasina wants to return to Bangladesh despite a death sentence",
-      "body": "Why Sheikh Hasina wants to return to Bangladesh despite a death sentence\n\nMore than two years after her government was toppled, the ex-PM plans return from India exile as Dhaka reiterates she faces immediate arrest.\n\nUndeterred by a death warrant, Bangladesh’s ousted and exiled former Prime Minister Sheikh Hasina plans to return, while the government has dismissed her plan as political theatre and tightened security along a border town.\n\nHasina’s party, the Awami League, said the 79-year-old leader will attempt to enter Bangladesh on Monday through the Benapole crossing on the border with India, where she had been in exile since fleeing a...",
-      "link": "https://www.aljazeera.com/news/2026/12/27/why-sheikh-hasina-wants-to-return-to-bangladesh-despite-a-death-sentence?traffic_source=rss",
+      "heading": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+      "body": "Sailors killed and oil spills mount as Iran war engulfs Hormuz\n\nSailors killed and oil spills mount as Iran war engulfs Hormuz\n\nAt least 27 seafarers have been killed since the US-Israeli war on Iran began. Along Oman’s coastline, authorities are tracking oil spills and pollution from damaged ships. Al Jazeera’s Malik Traina reports from a boat in the Strait of Hormuz as vessels come under attack.\n\nPublished On 27 Dec 2026",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
       "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2fb051e6cd-1798287441.jpg?resize=1920%2C1440",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798383893.jpg?resize=1920%2C1080&quality=80",
       "source": "Al Jazeera",
       "category": "News & Media",
-      "published_at": "2026-12-27T07:17:03+00:00",
+      "published_at": "2026-12-27T15:06:02+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-27T08:04:02.965855+00:00",
+      "detected_at": "2026-12-27T15:18:31.955634+00:00",
       "order_index": 0,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
     },
     {
-      "heading": "Trump has not lost his power to shape US politics",
-      "body": "Trump has not lost his power to shape US politics\n\nEven as a lame-duck president, he has the capacity to determine the future of the GOP.\n\nIn a week’s time, the new US Congress will be sworn in, marking the start of Donald Trump’s two years as lame-duck president. The Democratic Party is expected to use its majority in the House and Senate to block the Trump administration’s agenda, limit the reach of its executive powers and embroil it in a series of investigations and potential political scandals.\n\nSome observers have already written the president off, particularly after the House Republicans mobilised to override his veto of a major bill...",
-      "link": "https://www.aljazeera.com/opinions/2026/12/27/trump-has-not-lost-his-power-to-shape-us-politics?traffic_source=rss",
+      "heading": "Jerusalem Daily: Israel kills a Hezbollah leader as protests in Tel Aviv in",
+      "body": "Jerusalem Daily: Israel kills a Hezbollah leader as protests in Tel Aviv intensify\n\nJerusalem Daily: Israel kills a Hezbollah leader as protests in Tel Aviv in\n\nIsrael has killed a Hezbollah commander in Lebanon and a Hamas official in Gaza, in some of the first major attacks under Prime Minister Gadi Eisenkot. Violent protests against the new Israeli government have raged on for a third week in Tel Aviv.\n\nPublished On 27 Dec 2026",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/jerusalem-daily-israel-kills-a-hezbollah-leader-as-protests-in-tel-aviv-in?traffic_source=rss",
       "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2da3a7b92f-1798153127_d96f6f-1798355072.jpg?resize=1200%2C630&quality=80",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798383581.jpg?resize=1920%2C1080&quality=80",
       "source": "Al Jazeera",
       "category": "News & Media",
-      "published_at": "2026-12-27T07:04:44+00:00",
+      "published_at": "2026-12-27T15:00:43+00:00",
       "dated": true,
       "is_new": true,
-      "detected_at": "2026-12-27T08:04:02.965855+00:00",
+      "detected_at": "2026-12-27T15:18:31.955634+00:00",
       "order_index": 1,
-      "priority_score": 10,
-      "is_priority": true,
-      "tags": [
-        "president"
-      ]
+      "priority_score": 0,
+      "is_priority": false,
+      "tags": []
+    },
+    {
+      "heading": "‘The first wish is to feel safe’: Gaza’s youth write their hopes for 2027",
+      "body": "Gaza City, the Gaza Strip – Yasmin Enaya could not hide her excitement as she finally held a new paper diary in her hands. The last time she did so was in 2023.\n\nBefore Israel's genocidal war against Palestinians in the Gaza Strip began more than three years ago, Enaya used to buy a diary at the beginning of every year. She would use it to record important moments, write down her thoughts and decorate its pages with stickers.\n\nWhen she was forced from her home in 2023, along with hundreds of thousands of others displaced by Israeli attacks, she took her diary with her. As she moved from place to place, Enaya kept writing, worried she might...",
+      "link": "https://www.aljazeera.com/features/longform/2026/12/27/the-first-wish-is-to-feel-safe-gazas-youth-write-their-hopes-for-2027?traffic_source=rss",
+      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/873A3149-copy-1798362947.jpeg?resize=1920%2C1440",
+      "source": "Al Jazeera",
+      "category": "News & Media",
+      "published_at": "2026-12-27T14:54:31+00:00",
+      "dated": true,
+      "is_new": true,
+      "detected_at": "2026-12-27T15:18:31.955634+00:00",
+      "order_index": 2,
+      "priority_score": 0,
+      "is_priority": false,
+      "tags": []
     },
     {
       "heading": "''Vita ya wananchi wote\": Jinsi Cuba ilivyojiandaa kwa miongo kadhaa kukabiliana na Marekani",
@@ -471,8 +486,8 @@
       "category": "News & Media",
       "published_at": "2026-12-27T07:01:56+00:00",
       "dated": true,
-      "is_new": true,
-      "detected_at": "2026-12-27T08:04:02.965855+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 1,
       "priority_score": 20,
       "is_priority": true,
@@ -480,23 +495,6 @@
         "nafasi",
         "sare"
       ]
-    },
-    {
-      "heading": "One killed as two trains collide in northern Egypt",
-      "body": "One killed as two trains collide in northern Egypt\n\nOne killed as two trains collide in northern Egypt\n\nAt least one person was killed and another injured after two trains collided in Egypt’s Dakahlia governorate on Saturday. Authorities dispatched 10 ambulances and placed nearby hospitals on heightened alert.\n\nPublished On 27 Dec 2026",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/one-killed-as-two-trains-collide-in-northern-egypt?traffic_source=rss",
-      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798354729.jpg?resize=1920%2C1080&quality=80",
-      "source": "Al Jazeera",
-      "category": "News & Media",
-      "published_at": "2026-12-27T06:59:13+00:00",
-      "dated": true,
-      "is_new": true,
-      "detected_at": "2026-12-27T08:04:02.965855+00:00",
-      "order_index": 2,
-      "priority_score": 0,
-      "is_priority": false,
-      "tags": []
     },
     {
       "heading": "Nchimbi ana deni gani kwa Watanzania?",
@@ -508,8 +506,8 @@
       "category": "News & Media",
       "published_at": "2026-12-27T05:52:54+00:00",
       "dated": true,
-      "is_new": true,
-      "detected_at": "2026-12-27T08:04:02.965855+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 2,
       "priority_score": 30,
       "is_priority": true,
@@ -518,23 +516,6 @@
         "rais",
         "makamu wa rais"
       ]
-    },
-    {
-      "heading": "Kamanda mkuu wa kijeshi wa Hezbollah auawa katika shambulio la anga la Israel",
-      "body": "Moja kwa moja , Kamanda mkuu wa kijeshi wa Hezbollah auawa katika shambulio la anga la Israel\n\nHezbollah imethibitisha kuwa kamanda mkuu wa jeshi lake, Bilal Abu Issa, ameuawa katika shambulio la anga la Israel lililofanyika katika eneo la milima ya Lebanon.\n\n- Pango linaloaminika kuwa mahali alipozaliwa Yesu lafanyiwa ukarabati kwa mara ya kwanza baada ya miaka 600\n\n- Video, Familia: 'Mwaka mmoja bila Polepole umekuwa mgumu sana', Muda 2,33\n\n- Video, Bilionea wa Zimbabwe Wicknell Chivayo afariki kwa ajali ya ndege, Muda 2,15\n\n- Video, Tooro kumpata Mfalme mpya, Muda 1,16\n\n- Video, Mke wangu aliridhia nioe mke wa pili, Muda 2,46\n\n- Video,...",
-      "link": "https://www.bbc.co.uk/swahili/live/c5j991ly3mlet?at_campaign=rss&at_medium=RSS",
-      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
-      "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/de23/live/cb7ad7f0-01c4-11f2-857b-116d6e26972c.jpg",
-      "source": "BBC News Swahili",
-      "category": "News & Media",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2026-12-27T08:04:02.965855+00:00",
-      "order_index": 0,
-      "priority_score": 0,
-      "is_priority": false,
-      "tags": []
     },
     {
       "heading": "Dec 23, 2026 09:52",
@@ -682,6 +663,25 @@
       "priority_score": 0,
       "is_priority": false,
       "tags": []
+    },
+    {
+      "heading": "Israel: Tutaendelea kushambulia maadui bila kusita",
+      "body": "Moja kwa moja , Israel: Tutaendelea kushambulia maadui bila kusita\n\nWaziri wa Ulinzi wa Israel amesema nchi hiyo haitaruhusu maadui zake kujipanga upya na kuimarisha nguvu zao hadi kufikia hatua ya kuwa tishio tena kwa Israel.\n\n- Wanaanga wawili watembea angani kurekebisha hitilafu katika kituo cha kimataifa cha anga za juu\n\n- Kiongozi wa Awami League adai Hasina anatarajiwa kuwasili Kolkata leo usiku\n\n- Sudan: Maelfu ya watu wakimbia makazi yao kufuatia mapigano karibu na mpaka wa Ethiopia\n\n- Tovuti za serikali Zambia zadukuliwa kufuatia mjadala wa ukomo wa urais\n\n- Macron: Abiy Ahmed amenihakikishia kuwa Ethiopia haitajiingiza katika vita...",
+      "link": "https://www.bbc.co.uk/swahili/live/c5j991ly3mlet?at_campaign=rss&at_medium=RSS",
+      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
+      "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/0bbc/live/3305d5f0-0201-11f2-857b-116d6e26972c.jpg",
+      "source": "BBC News Swahili",
+      "category": "News & Media",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 0,
+      "priority_score": 10,
+      "is_priority": true,
+      "tags": [
+        "waziri"
+      ]
     },
     {
       "heading": "Scores",
