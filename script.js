@@ -615,7 +615,7 @@ function populateClassAndSubjectDropdowns() {
         });
     });
 
-    const subjectSelectIds = ['in-subject', 'mark-subject-select', 'examSubject', 'spinnerSubject'];
+    const subjectSelectIds = ['in-subject', 'mark-subject-select', 'examSubject'];
     subjectSelectIds.forEach(id => {
         const el = document.getElementById(id);
         if (!el || el.tagName !== 'SELECT') return;
@@ -2797,7 +2797,222 @@ let uploadedImagesArray = [];
 const video = document.getElementById('liveVideo');
 const tickOverlay = document.getElementById('tickOverlay');
 const cameraInput = document.getElementById('cameraInput');
-const GITHUB_ZIP_URL = 'https://raw.githubusercontent.com/Sefusef/Welearn/main/cleaned_data.zip';
+const NECTA_FORMATS_URL = 'necta_exam_formats.json';
+let nectaFormatsData = null;
+
+// --- NECTA EXAM FORMATS & WEIGHTED COMPETENCE ENGINE ---
+function mapLevelToNectaExam(levelStr) {
+    const raw = String(levelStr || "").trim().toUpperCase();
+    if (["SFNA", "PSLE", "FTNA", "CSEE", "ACSEE"].includes(raw)) return raw;
+    if (/^(CLASS|STD|STANDARD|DARASA)\s*[1-4]\b/.test(raw)) return "SFNA";
+    if (/^(CLASS|STD|STANDARD|DARASA)\s*[5-7]\b/.test(raw)) return "PSLE";
+    if (/^(FORM|KIDATO)\s*[12]\b/.test(raw)) return "FTNA";
+    if (/^(FORM|KIDATO)\s*[34]\b/.test(raw)) return "CSEE";
+    if (/^(FORM|KIDATO)\s*[56]\b/.test(raw)) return "ACSEE";
+    if (raw.includes("A-LEVEL") || raw.includes("ADVANCED")) return "ACSEE";
+    if (raw.includes("O-LEVEL") || raw.includes("SECONDARY")) return "CSEE";
+    if (raw.includes("PRIMARY")) return "PSLE";
+    return "CSEE";
+}
+
+function normalizeNectaSubjectName(str) {
+    return String(str || "")
+        .trim()
+        .toUpperCase()
+        .replace(/\((SECONDARY|SEKONDARI)\)/g, "")
+        .replace(/\s*&\s*/g, " AND ")
+        .replace(/[^A-Z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function getNectaSubjectAliases(examKey, subjectName) {
+    const norm = normalizeNectaSubjectName(subjectName);
+    const shared = {
+        "MATH": ["MATHEMATICS", "BASIC MATHEMATICS", "HISABATI"],
+        "MATHS": ["MATHEMATICS", "BASIC MATHEMATICS", "HISABATI"],
+        "MATHEMATICS": examKey === "SFNA"
+            ? ["HISABATI", "MATHEMATICS"]
+            : examKey === "CSEE"
+                ? ["BASIC MATHEMATICS", "MATHEMATICS"]
+                : examKey === "ACSEE"
+                    ? ["ADVANCED MATHEMATICS", "BASIC APPLIED MATHEMATICS"]
+                    : ["MATHEMATICS", "HISABATI"],
+        "BASIC MATH": ["BASIC MATHEMATICS", "MATHEMATICS"],
+        "B MATH": ["BASIC MATHEMATICS", "MATHEMATICS"],
+        "ADD MATH": ["ADDITIONAL MATHEMATICS"],
+        "ADV MATH": ["ADVANCED MATHEMATICS"],
+        "BAM": ["BASIC APPLIED MATHEMATICS"],
+        "SCIENCE": examKey === "SFNA"
+            ? ["SAYANSI"]
+            : examKey === "PSLE"
+                ? ["SCIENCE AND TECHNOLOGY"]
+                : ["PHYSICS", "BIOLOGY", "CHEMISTRY"],
+        "GEOGRAPHY": examKey === "SFNA" ? ["JIOGRAFIA NA MAZINGIRA SANAA NA MICHEZO"] : ["GEOGRAPHY"],
+        "ARTS AND SPORTS": examKey === "SFNA" ? ["JIOGRAFIA NA MAZINGIRA SANAA NA MICHEZO"] : ["FINE ART", "SPORT STUDIES"],
+        "HISTORIA": ["HISTORIA YA TANZANIA NA MAADILI"],
+        "HISTORIA YA TANZANIA": ["HISTORIA YA TANZANIA NA MAADILI"],
+        "SOCIAL STUDIES": ["SOCIAL STUDIES AND VOCATIONAL SKILLS"],
+        "CIVIC AND MORAL": ["CIVIC AND MORAL EDUCATION"],
+        "ENGLISH": ["ENGLISH LANGUAGE", "ENGLISH"],
+        "FRENCH": ["FRENCH LANGUAGE", "FRENCH"],
+        "ARABIC": ["ARABIC LANGUAGE", "LUGHA YA KIARABU"],
+        "CHINESE": ["CHINESE LANGUAGE", "LUGHA YA KICHINA"],
+        "BOOKKEEPING": ["BOOK KEEPING"],
+        "ICT": ["INFORMATION AND COMPUTER STUDIES", "COMPUTER SCIENCE"],
+        "COMPUTER": ["COMPUTER SCIENCE", "INFORMATION AND COMPUTER STUDIES"],
+        "ICS": ["INFORMATION AND COMPUTER STUDIES"],
+        "FOOD AND NUTRITION": ["FOOD AND HUMAN NUTRITION"],
+        "TEXTILE AND DRESSMAKING": ["TEXTILES AND GARMENT CONSTRUCTION"],
+        "SPORT STUDIES": ["SPORT STUDIES", "PHYSICAL EDUCATION"]
+    };
+    return [norm, ...(shared[norm] || [])];
+}
+
+function getNectaBlueprint(levelStr, subjectName, paperCode = null) {
+    if (!nectaFormatsData || !nectaFormatsData.exams) return null;
+    const examKey = mapLevelToNectaExam(levelStr);
+    const examObj = nectaFormatsData.exams[examKey];
+    if (!examObj || !Array.isArray(examObj.subjects)) return null;
+
+    const candidates = getNectaSubjectAliases(examKey, subjectName);
+    let subject = null;
+
+    for (const cand of candidates) {
+        subject = examObj.subjects.find(s => normalizeNectaSubjectName(s.name) === cand);
+        if (subject) break;
+    }
+    if (!subject) {
+        for (const cand of candidates) {
+            if (cand.length < 4) continue;
+            subject = examObj.subjects.find(s => {
+                const sn = normalizeNectaSubjectName(s.name);
+                return sn.includes(cand) || cand.includes(sn);
+            });
+            if (subject) break;
+        }
+    }
+    if (!subject) return null;
+
+    let selectedPaper = null;
+    let specificCompetencies = subject.specific_competencies || null;
+    let topicsAndWeights = subject.topics_and_weights || null;
+    let examFormat = subject.exam_format || null;
+
+    if (Array.isArray(subject.papers) && subject.papers.length > 0) {
+        if (paperCode) {
+            selectedPaper = subject.papers.find(p => String(p.paper_code).toUpperCase() === String(paperCode).toUpperCase()) || subject.papers[0];
+        } else {
+            selectedPaper = subject.papers[0];
+        }
+        specificCompetencies = selectedPaper.specific_competencies || specificCompetencies;
+        topicsAndWeights = selectedPaper.topics_and_weights || topicsAndWeights;
+        examFormat = selectedPaper.exam_format || examFormat;
+    }
+
+    return {
+        examKey,
+        examTitle: examObj.document_metadata?.exam_name || examObj.document_metadata?.english_title || examKey,
+        syllabusYear: examObj.document_metadata?.syllabus_year || null,
+        subjectCode: subject.code,
+        subjectName: subject.name,
+        language: subject.document_language || "en",
+        paperCode: selectedPaper?.paper_code || subject.code,
+        paperName: selectedPaper?.paper_name || subject.name,
+        availablePapers: Array.isArray(subject.papers) ? subject.papers.map(p => ({ code: p.paper_code, name: p.paper_name })) : [],
+        mainCompetencies: subject.main_competencies || [],
+        specificCompetencies: specificCompetencies || [],
+        topicsAndWeights: topicsAndWeights || [],
+        examFormat: examFormat || null
+    };
+}
+
+function searchNectaTopicMatches(topicQuery, examKeyFilter = null) {
+    if (!nectaFormatsData || !nectaFormatsData.exams || !topicQuery) return [];
+    const q = topicQuery.trim().toLowerCase();
+    const tokens = q.split(/\s+/).filter(t => t.length >= 3);
+    const matches = [];
+
+    const scoreText = (text) => {
+        const lower = String(text || "").toLowerCase();
+        if (!lower) return 0;
+        if (lower.includes(q)) return 10;
+        return tokens.reduce((acc, t) => acc + (lower.includes(t) ? 1 : 0), 0);
+    };
+
+    Object.entries(nectaFormatsData.exams).forEach(([examKey, examObj]) => {
+        if (examKeyFilter && examKey !== examKeyFilter) return;
+        (examObj.subjects || []).forEach(sub => {
+            const units = Array.isArray(sub.papers) && sub.papers.length > 0 ? sub.papers : [sub];
+            units.forEach(unit => {
+                (unit.specific_competencies || []).forEach(sc => {
+                    const text = sc.description || (sc.grouped_specific_competences || []).join("; ");
+                    const score = scoreText(text);
+                    if (score > 0) {
+                        matches.push({ examKey, subject: sub.name, code: unit.paper_code || sub.code, kind: "specific_competence", label: text, items: sc.items_count, weight: sc.percentage_weight, score });
+                    }
+                });
+                (unit.topics_and_weights || []).forEach(tw => {
+                    const score = scoreText(tw.topic);
+                    if (score > 0) {
+                        matches.push({ examKey, subject: sub.name, code: unit.paper_code || sub.code, kind: "topic", label: tw.topic, items: tw.items_count ?? tw.questions_count, weight: tw.percentage_weight, score });
+                    }
+                });
+            });
+        });
+    });
+
+    return matches.sort((a, b) => b.score - a.score || (b.weight || 0) - (a.weight || 0));
+}
+
+function formatNectaBlueprintForPrompt(bp, topicFilter = "") {
+    if (!bp) return "";
+    const lines = [];
+    lines.push(`NECTA OFFICIAL BLUEPRINT: ${bp.examKey} — ${bp.subjectName} (${bp.paperCode}${bp.paperName !== bp.subjectName ? " " + bp.paperName : ""})`);
+    lines.push(`Official Language: ${bp.language === "sw" ? "Kiswahili" : "English"}`);
+
+    if (bp.mainCompetencies.length > 0) {
+        lines.push("\nMAIN COMPETENCIES:");
+        bp.mainCompetencies.forEach(mc => {
+            lines.push(`- ${mc.id ? mc.id + " " : ""}${mc.description}`);
+        });
+    }
+
+    const filterLower = String(topicFilter || "").trim().toLowerCase();
+    if (bp.specificCompetencies.length > 0) {
+        lines.push("\nWEIGHTED SPECIFIC COMPETENCIES (Table of Specifications):");
+        bp.specificCompetencies.forEach(sc => {
+            const desc = sc.description || (sc.grouped_specific_competences || []).join("; ");
+            const mark = filterLower && desc.toLowerCase().includes(filterLower) ? " [TARGET]" : "";
+            lines.push(`- ${desc} | Items: ${sc.items_count ?? "-"} | Weight: ${sc.percentage_weight ?? "-"}%${mark}`);
+        });
+    }
+
+    if (bp.topicsAndWeights.length > 0) {
+        lines.push("\nWEIGHTED SYLLABUS TOPICS (Table of Specifications):");
+        bp.topicsAndWeights.forEach(tw => {
+            const cnt = tw.items_count ?? tw.questions_count ?? "-";
+            const mark = filterLower && String(tw.topic || "").toLowerCase().includes(filterLower) ? " [TARGET]" : "";
+            lines.push(`- ${tw.topic} | Items/Q: ${cnt} | Weight: ${tw.percentage_weight ?? "-"}%${mark}`);
+        });
+    }
+
+    if (bp.examFormat) {
+        const ef = bp.examFormat;
+        lines.push(`\nEXAM PAPER FORMAT:`);
+        lines.push(`- Duration: ${ef.duration_standard || "N/A"} | Total Marks: ${ef.total_marks ?? "N/A"} | Total Questions: ${ef.total_questions ?? "N/A"} | Answer: ${ef.questions_to_answer ?? ef.total_questions ?? "all"}`);
+        if (ef.instructions) lines.push(`- Instructions: ${ef.instructions}`);
+        if (ef.calculator_allowed) lines.push(`- Calculator: ${ef.calculator_allowed}`);
+        if (Array.isArray(ef.sections)) {
+            ef.sections.forEach(sec => {
+                const qTypes = Array.from(new Set((sec.questions || []).map(q => `${q.label || q.type} (${q.total_marks}m)`))).join(", ");
+                lines.push(`- Section ${sec.section}: ${sec.total_questions ?? sec.questions?.length ?? 0} Qs, ${sec.total_marks ?? "-"} marks${qTypes ? " — " + qTypes : ""}`);
+            });
+        }
+    }
+
+    return lines.join("\n");
+}
 
 if (cameraInput) {
     cameraInput.addEventListener('change', (e) => handleFiles(e.target.files));
@@ -2831,53 +3046,43 @@ function unlockAllActionButtons() {
     if (sendChatBtn) sendChatBtn.disabled = false;
 }
 
-async function downloadZipFromGitHub() {
+async function loadNectaFormats() {
     const statusDiv = document.getElementById('archiveStatus');
     const btn = document.getElementById('generateGuideBtn');
-    if (!statusDiv) return;
-    statusDiv.className = "text-amber-500 font-bold text-sm";
-    statusDiv.innerText = "Downloading analytical bundle context from source...";
+    if (statusDiv) {
+        statusDiv.className = "text-amber-500 font-bold text-sm";
+        statusDiv.innerText = "Loading NECTA exam formats & competence weights...";
+    }
 
     try {
-        const response = await fetch(GITHUB_ZIP_URL);
-        if (!response.ok) throw new Error(`HTTP ${response.status}: Failed to grab context stream.`);
+        const response = await fetch(NECTA_FORMATS_URL);
+        if (!response.ok) throw new Error(`HTTP ${response.status}: Could not load ${NECTA_FORMATS_URL}`);
+        nectaFormatsData = await response.json();
 
-        const blobData = await response.blob();
-        const zip = await JSZip.loadAsync(blobData);
-        const combinedContent = [];
-        let fileCount = 0;
+        const examKeys = Object.keys(nectaFormatsData.exams || {});
+        const totalSubjects = examKeys.reduce((sum, k) => sum + ((nectaFormatsData.exams[k]?.subjects || []).length), 0);
 
-        for (let relativePath in zip.files) {
-            const zipEntry = zip.files[relativePath];
-            const lowerPath = relativePath.toLowerCase();
-            const fileName = relativePath.split('/').pop();
-
-            if (!zipEntry.dir && lowerPath.endsWith('.json') && !lowerPath.includes('__macosx') && !fileName.startsWith('.')) {
-                const textContent = await zipEntry.async("string");
-                combinedContent.push(`--- START OF FILE: ${relativePath} ---\n${textContent}\n--- END OF FILE ---\n`);
-                fileCount++;
-            }
+        if (statusDiv) {
+            statusDiv.className = "text-emerald-600 font-bold text-sm";
+            statusDiv.innerText = `NECTA Blueprints Ready! (${examKeys.join(", ")} — ${totalSubjects} subjects)`;
         }
-
-        if (fileCount === 0) {
-            statusDiv.className = "text-rose-600 font-bold text-sm";
-            statusDiv.innerText = "Error: Invalid bundle content.";
-            return;
-        }
-
-        extractedExamsText = combinedContent.join("\n");
-        statusDiv.className = "text-emerald-600 font-bold text-sm";
-        statusDiv.innerText = `Connected successfully! (${fileCount} units loaded)`;
 
         if (btn) {
             btn.disabled = false;
             btn.className = "w-full bg-rose-600 text-white font-black py-4 rounded-2xl hover:bg-rose-800 transition shadow-lg";
-            btn.innerText = "Train & Generate Strategic Guide";
+            btn.innerText = "Generate Strategic Teacher Guide";
         }
     } catch (err) {
-        statusDiv.className = "text-rose-600 font-bold text-sm";
-        statusDiv.innerText = `Network pipeline error: ${err.message}`;
+        console.warn("NECTA JSON load error:", err);
+        if (statusDiv) {
+            statusDiv.className = "text-rose-600 font-bold text-sm";
+            statusDiv.innerText = `Failed to load NECTA formats: ${err.message}`;
+        }
     }
+}
+
+async function downloadZipFromGitHub() {
+    return loadNectaFormats();
 }
 
 window.runZippedAnalysis = async function() {
@@ -2891,12 +3096,21 @@ window.runZippedAnalysis = async function() {
     showScreen('result-screen');
     output.classList.add('hidden');
     loader.classList.remove('hidden');
-    statusLabel.innerText = "W IS RUNNING COMPILATION MATHEMATICS ANALYSIS OVER REPOSITORY ARCHIVES...";
+    statusLabel.innerText = "W IS ANALYZING OFFICIAL NECTA COMPETENCE WEIGHTS...";
 
-    const systemInstruction = "You are an objective academic curriculum analyzer optimized for mobile delivery. You isolate performance and weight metrics strictly for subtopics without explaining source file logistics.";
-    const safeDataInput = extractedExamsText.substring(0, 400000);
-    const basePrompt = `COMPILED DATA STREAM DEPLOYED FROM EXAM FILES:\n"""\n${safeDataInput}\n"""\nEXACT TARGET SUBTOPIC TO ISOLATE: "${topic}"`;
-    const promptText = `${basePrompt}\nTask: Parse the context data.\n1. Calculate the average percentage weight that ONLY the precise subtopic "${topic}" commands within its respective papers.\n2. NEVER mention file names, file structures, file paths, JSON keys, or calculation steps.\n3. Provide 10 actual exam questions from the text testing this subtopic (or note fewer occurrences in modern exams).`;
+    const guideLevel = document.getElementById('guideLevel')?.value || document.getElementById('examGrade')?.value || "";
+    const guideSubject = document.getElementById('guideSubject')?.value || document.getElementById('examSubject')?.value || "";
+    const bp = guideSubject ? getNectaBlueprint(guideLevel, guideSubject) : null;
+    const topicMatches = searchNectaTopicMatches(topic, guideLevel ? mapLevelToNectaExam(guideLevel) : null).slice(0, 8);
+
+    const matchedSummary = topicMatches.length > 0
+        ? topicMatches.map(m => `- [${m.examKey} ${m.code} ${m.subject}] ${m.label} (${m.weight ?? "-"}%, ${m.items ?? "-"} items/Qs)`).join("\n")
+        : "No exact keyword match in NECTA table; use general curriculum alignment.";
+
+    const blueprintText = bp ? formatNectaBlueprintForPrompt(bp, topic) : "";
+    const systemInstruction = "You are an expert Tanzanian NECTA & TIE academic curriculum analyst optimized for mobile delivery. Ground weights strictly in the provided NECTA specification data and never mention file names, paths, or JSON keys.";
+    const basePrompt = `${blueprintText ? blueprintText + "\n\n" : ""}MATCHED NECTA WEIGHTED ENTRIES FOR "${topic}":\n${matchedSummary}\n\nEXACT TARGET TOPIC/COMPETENCE: "${topic}"`;
+    const promptText = `${basePrompt}\nTask:\n1. Use the exact NECTA percentage weight and item count above for "${topic}" (do not invent conflicting percentages).\n2. Explain how NECTA structures questions for this level and topic.\n3. Generate 10 realistic NECTA-style exam questions aligned with the official format and marking scheme.\n4. Provide practical classroom teaching methods and materials tailored for Tanzanian schools.`;
 
     const responseSchema = {
         type: "object",
@@ -3218,7 +3432,7 @@ const subjectsList = [
     "Geography", "History", "Civics", "Economics", "Bookkeeping", "Commerce", "General Studies",
     "English", "Kiswahili", "Historia ya Tanzania", "Arts and Sports", "Agriculture"
 ];
-const levelsList = ["Beginner Level", "Intermediate Level", "Advanced Expert Level"];
+const levelsList = ["Form 1", "Form 2", "Form 3", "Form 4", "Form 5", "Form 6"];
 
 let classUserName = "";
 let classChatHistory = [];
@@ -3241,16 +3455,75 @@ function showScreen(id) {
     if (id === 'classroom-screen') initClassroomWorkspace();
 }
 
+function getClassroomCompetences(subjectName) {
+    if (!subjectName || typeof subjectData === "undefined") return null;
+    const upper = subjectName.trim().toUpperCase();
+    const secondaryMap = {
+        "MATHEMATICS": "BASIC MATHEMATICS",
+        "GEOGRAPHY": "GEOGRAPHY (SECONDARY)",
+        "ENGLISH": "ENGLISH (SECONDARY)",
+        "KISWAHILI": "KISWAHILI (SEKONDARI)",
+        "HISTORIA YA TANZANIA": "HISTORIA YA TANZANIA NA MAADILI (SEKONDARI)",
+        "HISTORIA YA TANZANIA NA MAADILI": "HISTORIA YA TANZANIA NA MAADILI (SEKONDARI)"
+    };
+    const key = secondaryMap[upper] || upper;
+    return subjectData[key] || subjectData[upper] || null;
+}
+
+function buildCompetenceGuidance(subjectName, formLevel) {
+    const bp = getNectaBlueprint(formLevel, subjectName);
+    if (bp) {
+        return `
+${formatNectaBlueprintForPrompt(bp, classSelectedTopic)}
+Focus strictly on the competences/topics relevant to "${classSelectedTopic}" at the ${formLevel} (${bp.examKey}) level, prioritizing higher-weight areas.`;
+    }
+    const data = getClassroomCompetences(subjectName);
+    if (!data) return "";
+    const mainList = (data.mcomp || []).map(c => `- ${c}`).join("\n");
+    const specList = (data.scomp || []).map(c => `- ${c}`).join("\n");
+    return `
+TIE Curriculum Competences for ${subjectName} (${formLevel}):
+Main Competences:
+${mainList}
+Specific Competences:
+${specList}
+Focus strictly on the competences relevant to "${classSelectedTopic}" at the ${formLevel} level.`;
+}
+
 function initClassroomWorkspace() {
     const subSelect = document.getElementById("spinnerSubject");
     const lvlSelect = document.getElementById("spinnerLevel");
 
-    if (subSelect && subSelect.children.length === 0) {
-        subjectsList.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; subSelect.appendChild(o); });
-        levelsList.forEach(l => { const o = document.createElement("option"); o.value = l; o.textContent = l; lvlSelect.appendChild(o); });
-        document.getElementById("btnStartCourse")?.addEventListener("click", startClassroomCoursePipeline);
-        document.getElementById("btnSend")?.addEventListener("click", handleClassroomUserMessage);
+    if (subSelect && subSelect.options.length === 0) {
+        subjectsList.forEach(s => {
+            const o = document.createElement("option");
+            o.value = s;
+            o.textContent = s;
+            subSelect.appendChild(o);
+        });
     }
+
+    if (lvlSelect && lvlSelect.options.length === 0) {
+        levelsList.forEach(l => {
+            const o = document.createElement("option");
+            o.value = l;
+            o.textContent = l;
+            lvlSelect.appendChild(o);
+        });
+    }
+
+    const startBtn = document.getElementById("btnStartCourse");
+    if (startBtn && !startBtn.dataset.bound) {
+        startBtn.addEventListener("click", startClassroomCoursePipeline);
+        startBtn.dataset.bound = "true";
+    }
+
+    const sendBtn = document.getElementById("btnSend");
+    if (sendBtn && !sendBtn.dataset.bound) {
+        sendBtn.addEventListener("click", handleClassroomUserMessage);
+        sendBtn.dataset.bound = "true";
+    }
+
     loadSavedClassroomSession();
 }
 
@@ -3273,9 +3546,11 @@ function startClassroomCoursePipeline() {
     document.getElementById("chatView").classList.remove("hidden");
     saveClassroomSessionState();
 
+    const compGuidance = buildCompetenceGuidance(classSelectedSubject, classSelectedLevel);
     const initPrompt = `You are 'Teacher W', an empathetic AI core educator.
-Student Name: ${classUserName} | Subject: ${classSelectedSubject} | Level: ${classSelectedLevel} | Custom Topic: "${classSelectedTopic}"
-1. In STUDY PHASE, address ${classUserName} by name and match level ${classSelectedLevel}.
+Student Name: ${classUserName} | Subject: ${classSelectedSubject} | Class: ${classSelectedLevel} | Custom Topic: "${classSelectedTopic}"
+${compGuidance}
+1. In STUDY PHASE, address ${classUserName} by name and match class ${classSelectedLevel}.
 2. Every 2 messages from the user, pause instruction and give a short 1-question pop quiz.
 3. Only when the student masters the topic module, append [TRIGGER_FINAL_EXAM] at the end.
 4. Use Chart.js canvas blocks, inline <svg> diagrams, tables, or <sup>/<sub> tags instead of LaTeX or $ signs.`;
@@ -3294,11 +3569,12 @@ function handleClassroomUserMessage() {
     classChatHistory.push({ role: "user", parts: [{ text: userText }] });
     saveClassroomSessionState();
 
+    const compGuidance = buildCompetenceGuidance(classSelectedSubject, classSelectedLevel);
     let dynamicSystemPrompt = "";
     if (classLearningPhase === "STUDY") {
-        dynamicSystemPrompt = `You are Teacher W. Address ${classUserName} at level ${classSelectedLevel}. Give a short 1-question pop quiz every 2 turns. Append [TRIGGER_FINAL_EXAM] only when "${classSelectedTopic}" is mastered.`;
+        dynamicSystemPrompt = `You are Teacher W. Address ${classUserName} at class ${classSelectedLevel}. ${compGuidance} Give a short 1-question pop quiz every 2 turns. Append [TRIGGER_FINAL_EXAM] only when "${classSelectedTopic}" is mastered.`;
     } else if (classLearningPhase === "EXAM") {
-        dynamicSystemPrompt = `You are running the GRADUATION EXAM for "${classSelectedTopic}" for ${classUserName} (${classSelectedLevel}). When complete, append [FINAL_MARK: X%] where X is the integer score out of 100.`;
+        dynamicSystemPrompt = `You are running the GRADUATION EXAM for "${classSelectedTopic}" for ${classUserName} (${classSelectedLevel}). ${compGuidance} When complete, append [FINAL_MARK: X%] where X is the integer score out of 100.`;
     }
 
     executeClassroomNetworkPrompt(dynamicSystemPrompt, false);
@@ -3435,7 +3711,9 @@ function loadSavedClassroomSession() {
 
         document.getElementById("edtUserName").value = classUserName;
         document.getElementById("spinnerSubject").value = classSelectedSubject;
-        document.getElementById("spinnerLevel").value = classSelectedLevel;
+        if (levelsList.includes(classSelectedLevel)) {
+            document.getElementById("spinnerLevel").value = classSelectedLevel;
+        }
         document.getElementById("edtTopic").value = classSelectedTopic;
 
         document.getElementById("txtChatLog").innerHTML = "";
@@ -3542,20 +3820,25 @@ async function executeAI(mode) {
         const topic = (mode === 'exam' ? document.getElementById('examTopic')?.value : document.getElementById('noteTopic')?.value) || "General";
         const level = (mode === 'exam' ? document.getElementById('examGrade')?.value : document.getElementById('noteLevel')?.value) || "Form";
         const subject = document.getElementById('examSubject')?.value || "General";
-        const safeDataContext = extractedExamsText ? extractedExamsText.substring(0, 400000) : "";
+        const nectaBp = getNectaBlueprint(level, subject);
+        const tieData = getClassroomCompetences(subject);
+        const blueprintBlock = nectaBp
+            ? formatNectaBlueprintForPrompt(nectaBp, topic)
+            : (tieData ? `TIE COMPETENCES FOR ${subject} (${level}):\nMain: ${(tieData.mcomp || []).join("; ")}\nSpecific: ${(tieData.scomp || []).join("; ")}` : "");
+        const targetLanguage = nectaBp?.language === "sw" ? "Kiswahili" : "English";
 
-        const systemRole = `You are an Examination Architect.
+        const systemRole = `You are a Tanzanian NECTA Examination & Curriculum Architect.
 CRITICAL:
 1. DO NOT use markdown like asterisks or hashtags.
 2. Format your response as HTML and CSS only.
 3. Section Headings MUST be: <span class="section-head">SECTION X: TITLE</span>.
-4. Always give response in English except if the subject is in Kiswahili like hisabati, jiografia etc.`;
+4. Write strictly in ${targetLanguage} (matching the official NECTA subject language).`;
 
         let promptText = "";
         if (mode === 'exam') {
-            promptText = `Act as a Senior Examiner.\nDATA REPOSITORY CONTEXT:\n"""\n${safeDataContext}\n"""\nGenerate an exam for Topic: ${topic}, Grade: ${level}, Subject: ${subject}, Title: ${title}. Include a detailed Marking Scheme at the end. Use Tanzanian English (or Kiswahili if subject is in Kiswahili). NO MARKDOWN (** or ##).`;
+            promptText = `Act as a Senior NECTA Examiner.\n\n${blueprintBlock}\n\nGenerate a complete exam titled "${title}" for Subject: ${subject}, Class/Level: ${level}, Target Topic: ${topic}.\nFollow the official NECTA section structure, total marks, question counts, and percentage weights above. Include a detailed Marking Scheme at the end. Write in ${targetLanguage}. NO MARKDOWN (** or ##).`;
         } else if (mode === 'notes') {
-            promptText = `Generate teaching notes from ${safeDataContext}.\nLevel: ${level}, Topic: ${topic}, Sub-topics: ${sub}.\nOrganise in form of topic, subtopic, meaning and points using HTML (<h3>, <ul>, <li>, <table>) and include relevant questions from the context as exercises.`;
+            promptText = `Generate structured, classroom-ready teaching notes aligned with the official NECTA & TIE blueprint below.\n\n${blueprintBlock}\n\nLevel: ${level}, Subject: ${subject}, Topic: ${topic}, Sub-topics: ${sub}.\nGive extra depth to higher-weight competences/topics. Organise as Topic, Subtopic, Meaning, Key Points, and Worked Examples using HTML (<h3>, <ul>, <li>, <table>), and end with NECTA-style practice exercises. Write in ${targetLanguage}.`;
         } else if (mode === 'solve') {
             promptText = `Solve all questions from the images. Use <ol></ol> and <table></table> tags wherever applicable.`;
         }
