@@ -2842,7 +2842,7 @@ function normalizeNectaSubjectName(str) {
 
 const NECTA_STOP_WORDS = new Set([
     "AND", "NA", "OF", "YA", "WA", "ZA", "LA", "IN", "ON", "FOR", "THE", "A", "AN", "TO", "WITH", "KWA"
-]);
+, "LANGUAGE", "LUGHA"]);
 
 function getNectaSubjectTokens(str) {
     return normalizeNectaSubjectName(str)
@@ -2980,13 +2980,17 @@ function getNectaSubjectAliases(examKey, subjectName) {
         "FASIHI": ["FASIHI YA KISWAHILI", "LITERATURE IN ENGLISH"],
         "FASIHI YA KISWAHILI": ["FASIHI YA KISWAHILI"],
         "KISWAHILI LITERATURE": ["FASIHI YA KISWAHILI"],
+        "ENGLISH LANGUAGE": ["ENGLISH LANGUAGE", "ENGLISH", "LUGHA YA KIINGEREZA", "KIINGEREZA"],
         "FRENCH": ["FRENCH LANGUAGE", "FRENCH", "KIFARANSA", "LUGHA YA KIFARANSA"],
+        "FRENCH LANGUAGE": ["FRENCH LANGUAGE", "FRENCH", "KIFARANSA", "LUGHA YA KIFARANSA"],
         "KIFARANSA": ["FRENCH LANGUAGE", "FRENCH"],
         "LUGHA YA KIFARANSA": ["FRENCH LANGUAGE", "FRENCH"],
         "ARABIC": ["ARABIC LANGUAGE", "ARABIC", "LUGHA YA KIARABU", "KIARABU"],
+        "ARABIC LANGUAGE": ["ARABIC LANGUAGE", "ARABIC", "LUGHA YA KIARABU", "KIARABU"],
         "KIARABU": ["ARABIC LANGUAGE", "ARABIC", "LUGHA YA KIARABU"],
         "LUGHA YA KIARABU": ["ARABIC LANGUAGE", "ARABIC", "LUGHA YA KIARABU"],
         "CHINESE": ["CHINESE LANGUAGE", "CHINESE", "LUGHA YA KICHINA", "KICHINA"],
+        "CHINESE LANGUAGE": ["CHINESE LANGUAGE", "CHINESE", "LUGHA YA KICHINA", "KICHINA"],
         "KICHINA": ["CHINESE LANGUAGE", "CHINESE", "LUGHA YA KICHINA"],
         "LUGHA YA KICHINA": ["CHINESE LANGUAGE", "CHINESE", "LUGHA YA KICHINA"],
 
@@ -4299,12 +4303,13 @@ function buildNectaExamJsonSchema() {
     };
 }
 
-function buildCompactSlotListForPrompt(bp) {
+function buildCompactSlotListForPrompt(bp, isSw = false) {
     const sections = bp?.examFormat?.sections || [];
     const lines = [];
     sections.forEach(sec => {
-        const secLabel = sec.section_title
-            ? `SECTION ${sec.section}: ${sec.section_title} (${sec.total_marks} Marks)`
+        const secTitleTr = translateNectaBlueprintLabel(sec.section_title || "", isSw);
+        const secLabel = secTitleTr
+            ? `SECTION ${sec.section}: ${secTitleTr} (${sec.total_marks} Marks)`
             : `SECTION ${sec.section} (${sec.total_marks} Marks)`;
         lines.push(`${secLabel}`);
         (sec.questions || []).forEach(q => {
@@ -4315,7 +4320,7 @@ function buildCompactSlotListForPrompt(bp) {
             if (q.marks_per_question != null) parts.push(`marks=${q.marks_per_question}`);
             if (q.total_marks != null) parts.push(`total_marks=${q.total_marks}`);
             if (layout === "mcq") parts.push(`options=${getExpectedMcqRange(bp.examKey)}`);
-            lines.push(`  - ${parts.join(" | ")}${q.description ? " — " + q.description : ""}`);
+            lines.push(`  - ${parts.join(" | ")}${q.description ? " — " + translateNectaBlueprintLabel(q.description, isSw) : ""}`);
         });
     });
     return lines.join("\n");
@@ -4371,6 +4376,111 @@ function translateNectaBlueprintLabel(text, isSw) {
     if (!text) return "";
     if (isSw) return String(text);
     let out = String(text);
+
+    // 1. Exact full-string lookup for all Swahili labels, instructions, and descriptions in necta_exam_formats.json (v3.0)
+    const trimmed = out.trim();
+    const exactMap = {
+        // Section titles
+        "JIOGRAFIA NA MAZINGIRA": "GEOGRAPHY AND ENVIRONMENT",
+        "SANAA NA MICHEZO": "ARTS AND SPORTS",
+
+        // All 7 unique Swahili exam_format.instructions
+        "Jibu maswali yote katika sehemu A na B na maswali mawili (2) kutoka sehemu C (moja la lazima).": "Answer all questions in Sections A and B, and two (2) questions from Section C (one is compulsory).",
+        "Jibu maswali yote katika sehemu A na B na maswali mawili (2) kutoka sehemu C.": "Answer all questions in Sections A and B, and two (2) questions from Section C.",
+        "Jibu maswali yote manne (4) katika Sehemu A na maswali matatu (3) kati ya manne (4) katika Sehemu B (moja la lazima).": "Answer all four (4) questions in Section A and three (3) out of four (4) questions in Section B (one is compulsory).",
+        "Mtahiniwa atatakiwa kujibu maswali yote.": "Candidates are required to answer all questions.",
+        "Mwanafunzi atatakiwa kujibu maswali yote.": "Pupils are required to answer all questions.",
+        "Wanafunzi watatakiwa kujibu maswali yote katika kila sehemu.": "Pupils are required to answer all questions in every section.",
+        "Wanafunzi watatakiwa kujibu maswali yote.": "Pupils are required to answer all questions.",
+
+        // All 32 unique Swahili q.label values
+        "Imla": "Dictation",
+        "Insha": "Essay",
+        "Kuandika majibu mafupi": "Short Answer",
+        "Kuchagua jibu sahihi": "Multiple Choice",
+        "Kuchagua jibu sahihi (A-D)": "Multiple Choice (A–D)",
+        "Kuchagua jibu sahihi (A-D) au imla": "Multiple Choice (A–D) or Dictation",
+        "Kuchagua jibu sahihi (A-E)": "Multiple Choice (A–E)",
+        "Kuchagua jibu sahihi katika mabano/kisanduku": "Choose the Correct Answer (Brackets / Word Bank)",
+        "Kuchagua jibu sahihi kutoka katika kisanduku": "Word Bank",
+        "Kuchagua na kujaza nafasi iliyoachwa wazi": "Choose and Fill in the Blank",
+        "Kujaza nafasi iliyoachwa wazi": "Fill in the Blank",
+        "Kujaza nafasi wazi au kupanga sentensi": "Fill in the Blanks or Sentence Sequencing",
+        "Kujaza nafasi zilizoachwa wazi": "Fill in the Blanks",
+        "Kujaza nafasi zilizoachwa wazi (kisanduku)": "Fill in the Blanks (Word Bank)",
+        "Kujaza nafasi zilizoachwa wazi (kisanduku/mabano)": "Fill in the Blanks (Word Bank / Brackets)",
+        "Kuoanisha": "Matching Items",
+        "Kupanga kanuni/dhana/hatua za kisayansi": "Sequencing Scientific Principles / Concepts / Steps",
+        "Kupanga sentensi": "Sentence Sequencing",
+        "Kusikiliza na kuchagua jibu sahihi": "Listening and Multiple Choice",
+        "Kutafsiri picha/michoro": "Picture / Diagram Interpretation",
+        "Kutafsiri picha/michoro/ramani": "Picture / Diagram / Map Interpretation",
+        "Majibu mafupi": "Short Answer",
+        "Majibu mafupi (kupanga/kujaza/mazungumzo/ufahamu)": "Short Answer (Sequencing / Fill-in / Dialogue / Comprehension)",
+        "Majibu mafupi (matendo ya Kihisabati)": "Short Answer (Mathematical Operations)",
+        "Majibu mafupi (picha au ramani)": "Short Answer (Picture or Map)",
+        "Majibu mafupi (picha au vielelezo)": "Short Answer (Picture or Illustrations)",
+        "Majibu mafupi (ufahamu)": "Short Answer (Comprehension)",
+        "Majibu mafupi (vielelezo)": "Short Answer (Illustrations)",
+        "Maumbo na vipimo": "Shapes and Measurements",
+        "Ufahamu": "Comprehension",
+        "Ufahamu/kupanga sentensi": "Comprehension / Sentence Sequencing",
+        "Utungaji": "Composition",
+
+        // All 49 unique Swahili q.description values
+        "Kuandika majibu mafupi kutoka katika kifungu cha habari/ushairi au hadithi.": "Write short answers from a passage, poem, or story.",
+        "Kuandika majibu mafupi.": "Write short answers.",
+        "Kuchagua jibu sahihi kati ya machaguo A - D.": "Choose the correct answer from options A–D.",
+        "Kuchagua jibu sahihi kati ya machaguo A – D au la imla.": "Choose the correct answer from options A–D or dictation.",
+        "Kuchagua jibu sahihi kati ya machaguo A – D.": "Choose the correct answer from options A–D.",
+        "Kuchagua jibu sahihi katika mabano/kisanduku na kuliandika katika sehemu iliyoachwa wazi.": "Choose the correct answer from the brackets/word bank and write it in the blank space.",
+        "Kuchagua jibu sahihi kutoka katika chaguo A – D.": "Choose the correct answer from options A–D.",
+        "Kuchagua jibu sahihi kutoka katika machaguo A - D.": "Choose the correct answer from options A–D.",
+        "Kuchagua jibu sahihi kutoka katika machaguo A - E.": "Choose the correct answer from options A–E.",
+        "Kuchagua jibu sahihi lenye vipengele 10 (alama 1 kila kimoja).": "Multiple choice with 10 items (1 mark each).",
+        "Kuchagua kati ya chaguzi A – D au la imla.": "Choose from options A–D or dictation.",
+        "Kuchagua na kujaza nafasi iliyoachwa wazi.": "Choose and fill in the blank space.",
+        "Kufanya matendo ya Kihisabati.": "Perform mathematical operations.",
+        "Kujaza nafasi iliyoachwa wazi.": "Fill in the blank space.",
+        "Kujaza nafasi zilizoachwa wazi au kupanga sentensi katika mtiririko unaoleta mantiki na kuunda kifungu cha habari.": "Fill in the blanks or arrange sentences in a logical order to form a passage.",
+        "Kujaza nafasi zilizoachwa wazi kwa kuchagua jibu kutoka katika kisanduku.": "Fill in the blanks by choosing the answer from the word bank.",
+        "Kujaza nafasi zilizoachwa wazi kwa kuchagua jibu sahihi kutoka kwenye kisanduku/mabano.": "Fill in the blanks by choosing the correct answer from the word bank/brackets.",
+        "Kujaza nafasi zilizoachwa wazi.": "Fill in the blank spaces.",
+        "Kuoanisha dhana mbalimbali; vipengele katika Orodha A na majibu yake kutoka Orodha B.": "Match concepts: items in List A with their corresponding answers in List B.",
+        "Kuoanisha lenye vipengele vitano (5) (alama 1 kila kimoja).": "Matching with five (5) items (1 mark each).",
+        "Kuoanisha vipengele katika Orodha A na majibu yake kutoka Orodha B.": "Match items in List A with their corresponding answers in List B.",
+        "Kuoanisha vipengele katika Safu A na majibu yake kutoka Safu B.": "Match items in Column A with their corresponding answers in Column B.",
+        "Kupanga kanuni, dhana au hatua za kisayansi ili kuleta mtiririko wenye mantiki.": "Arrange scientific principles, concepts, or steps in a logical sequence.",
+        "Kupanga sentensi katika mtiririko unaoleta maana ili kuunda kifungu cha habari kwa kuzipa herufi A, B, C, D na E.": "Arrange sentences in a logical order to form a passage by labelling them A, B, C, D, and E.",
+        "Kusikiliza kifungu cha maneno/hadithi itakayosomwa na Msimamizi kisha kuchagua jibu sahihi kutoka katika machaguo.": "Listen to a passage/story read by the invigilator and choose the correct answer from the options.",
+        "Kusikiliza sentensi tano (5) zitakazosomwa na kuandika kwa usahihi katika sehemu iliyoachwa wazi. Kila sentensi ina maneno manne (4).": "Listen to five (5) sentences read aloud and write each correctly in the space provided. Each sentence has four (4) words.",
+        "Majibu mafupi (kupanga herufi au maneno/kujaza nafasi zilizo wazi/maswali ya majibu mafupi/mazungumzo (dialogue) au kusoma kifungu cha habari kitakachoambatana na majibu mafupi).": "Short answers (jumbled letters/words, fill in the blanks, short answer questions, dialogue, or reading comprehension with short answers).",
+        "Majibu mafupi kutoka katika kifungu cha habari, hadithi au shairi.": "Short answers from a passage, story, or poem.",
+        "Majibu mafupi ya kutafsiri picha au vielelezo.": "Short answers interpreting pictures or illustrations.",
+        "Majibu mafupi.": "Short answers.",
+        "Majibu mafupi: kuchagua jibu sahihi kutoka katika kisanduku.": "Short answers: choose the correct answer from the word bank.",
+        "Majibu mafupi: kutafsiri picha/michoro.": "Short answers: interpret pictures/diagrams.",
+        "Majibu mafupi: kutafsiri picha/michoro/ramani.": "Short answers: interpret pictures/diagrams/maps.",
+        "Maswali matatu (3) ya insha; jibu mawili (2) ambapo swali moja litakuwa la lazima, alama 15 kila moja.": "Three (3) essay questions; answer two (2), where one question is compulsory, 15 marks each.",
+        "Maswali matatu (3) ya insha; jibu mawili (2), alama 15 kila moja.": "Three (3) essay questions; answer two (2), 15 marks each.",
+        "Maswali saba (7) ya majibu mafupi, kila swali alama 10.": "Seven (7) short answer questions, 10 marks each.",
+        "Maswali sita (6) ya majibu mafupi, kila swali alama 9.": "Six (6) short answer questions, 9 marks each.",
+        "Maswali ya kuoanisha.": "Matching questions.",
+        "Maswali ya majibu mafupi ya picha au ramani.": "Short answer questions on a picture or map.",
+        "Maswali ya majibu mafupi ya vielelezo.": "Short answer questions on illustrations.",
+        "Maswali ya majibu mafupi.": "Short answer questions.",
+        "Maswali ya maumbo na vipimo.": "Questions on shapes and measurements.",
+        "Swali la utungaji.": "Composition question.",
+        "Swali moja (1) la insha ambalo litakuwa na alama 15.": "One (1) essay question worth 15 marks.",
+        "Swali moja (1) la insha ambalo litakuwa na jumla ya alama 15.": "One (1) essay question worth a total of 15 marks.",
+        "Swali moja (1) la insha lenye alama 15.": "One (1) essay question worth 15 marks.",
+        "Ufahamu au kupanga sentensi ili kuleta mantiki.": "Comprehension or arranging sentences in a logical order.",
+        "Vipengele 10, alama 1 kila kimoja.": "10 items, 1 mark each.",
+        "Vipengele sita (6), alama 1 kila kimoja.": "Six (6) items, 1 mark each."
+    };
+    if (exactMap[trimmed]) return exactMap[trimmed];
+
+    // 2. Regex phrase fallback for composite/partial strings
     const exactPhrases = [
         // Combined & official subject titles
         [/JIOGRAFIA\s+NA\s+MAZINGIRA\s*[:\-,&]?\s*SANAA\s+NA\s+MICHEZO/gi, "GEOGRAPHY AND ENVIRONMENT & ARTS AND SPORTS"],
@@ -4396,27 +4506,38 @@ function translateNectaBlueprintLabel(text, isSw) {
         [/LUGHA\s+YA\s+KICHINA/gi, "CHINESE LANGUAGE"],
         [/FASIHI\s+YA\s+KIINGEREZA/gi, "LITERATURE IN ENGLISH"],
         [/FASIHI\s+YA\s+KISWAHILI/gi, "KISWAHILI LITERATURE"],
-        // Common section & question-type labels
+        // Instructions & common phrases
+        [/Mwanafunzi\s+atatakiwa\s+kujibu\s+maswali\s+yote\.?/gi, "Pupils are required to answer all questions."],
+        [/Mtahiniwa\s+atatakiwa\s+kujibu\s+maswali\s+yote\.?/gi, "Candidates are required to answer all questions."],
+        [/Wanafunzi\s+watatakiwa\s+kujibu\s+maswali\s+yote\s+katika\s+kila\s+sehemu\.?/gi, "Pupils are required to answer all questions in every section."],
+        [/Wanafunzi\s+watatakiwa\s+kujibu\s+maswali\s+yote\.?/gi, "Pupils are required to answer all questions."],
         [/Jibu\s+maswali\s+yote\s+katika\s+sehemu\s+hii\.?/gi, "Answer all questions in this section."],
         [/Jibu\s+maswali\s+yote\.?/gi, "Answer all questions."],
         [/Kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+kisanduku/gi, "Word Bank"],
         [/Majibu\s+mafupi:\s*kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+kisanduku/gi, "Word Bank"],
+        [/Kuchagua\s+jibu\s+sahihi\s+katika\s+mabano\/kisanduku/gi, "Choose the Correct Answer (Brackets / Word Bank)"],
         [/Kuchagua\s+jibu\s+sahihi\s*\(A\s*[-–]\s*D\)/gi, "Multiple Choice (A–D)"],
         [/Kuchagua\s+jibu\s+sahihi\s*\(A\s*[-–]\s*E\)/gi, "Multiple Choice (A–E)"],
         [/Kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+machaguo\s*A\s*[-–]\s*D/gi, "Multiple Choice (A–D)"],
         [/Kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+machaguo\s*A\s*[-–]\s*E/gi, "Multiple Choice (A–E)"],
         [/Kuchagua\s+jibu\s+sahihi/gi, "Multiple Choice"],
-        [/Majibu\s+mafupi:\s*kutafsiri\s+picha\/michoro\/ramani/gi, "Map / Picture / Diagram Interpretation"],
+        [/Majibu\s+mafupi:\s*kutafsiri\s+picha\/michoro\/ramani/gi, "Picture / Diagram / Map Interpretation"],
         [/Majibu\s+mafupi:\s*kutafsiri\s+picha\/michoro/gi, "Picture / Diagram Interpretation"],
-        [/Kutafsiri\s+picha\/michoro\/ramani/gi, "Map / Picture / Diagram Interpretation"],
+        [/Kutafsiri\s+picha\/michoro\/ramani/gi, "Picture / Diagram / Map Interpretation"],
         [/Kutafsiri\s+picha\/michoro/gi, "Picture / Diagram Interpretation"],
         [/Kutafsiri\s+ramani/gi, "Map Interpretation"],
+        [/Kupanga\s+kanuni\/dhana\/hatua\s+za\s+kisayansi/gi, "Sequencing Scientific Concepts / Steps"],
+        [/Kupanga\s+sentensi/gi, "Sentence Sequencing"],
+        [/Kusikiliza\s+na\s+kuchagua/gi, "Listening and Multiple Choice"],
+        [/Maumbo\s+na\s+vipimo/gi, "Shapes and Measurements"],
+        [/matendo\s+ya\s+Kihisabati/gi, "Mathematical Operations"],
         [/Kuandika\s+majibu\s+mafupi/gi, "Short Answer"],
         [/Majibu\s+mafupi/gi, "Short Answer"],
         [/Kuoanisha\s+vipengele/gi, "Matching Items"],
         [/Kuoanisha/gi, "Matching Items"],
         [/Maswali\s+ya\s+insha/gi, "Essay Questions"],
         [/\bInsha\b/gi, "Essay"],
+        [/\bImla\b/gi, "Dictation"],
         [/\bSEHEMU\s+YA\s+KWANZA\b/gi, "SECTION A"],
         [/\bSEHEMU\s+YA\s+PILI\b/gi, "SECTION B"],
         [/\bSEHEMU\s+YA\s+TATU\b/gi, "SECTION C"],
@@ -4445,7 +4566,58 @@ function translateNectaBlueprintLabel(text, isSw) {
         [/\bKILIMO\b/gi, "AGRICULTURE"],
         [/\bLISHE\b/gi, "NUTRITION"],
         [/\bSANAA\b/gi, "ARTS"],
-        [/\bMICHEZO\b/gi, "SPORTS"]
+        [/\bMICHEZO\b/gi, "SPORTS"],
+        [/Kujaza\s+nafasi\s+zilizoachwa\s+wazi/gi, "Fill in the Blanks"],
+        [/Kujaza\s+nafasi\s+ilioachwa\s+wazi/gi, "Fill in the Blank"],
+        [/Kujaza\s+nafasi\s+wazi/gi, "Fill in the Blanks"],
+        [/Kujaza\s+nafasi/gi, "Fill in the Blanks"],
+        [/Kweli\s+au\s+Si\s+kweli/gi, "True or False"],
+        [/Kweli\s*\/\s*Si\s+kweli/gi, "True or False"],
+        [/Maswali\s+ya\s+kuchagua/gi, "Multiple Choice"],
+        [/Maswali\s+ya\s+maelezo\s+mafupi/gi, "Short Answer"],
+        [/Maswali\s+ya\s+maelezo/gi, "Structured Questions"],
+        [/Maelezo\s+mafupi/gi, "Short Answer"],
+        [/Majaribio\s+ya\s+kisayansi/gi, "Scientific Experiments"],
+        [/Kutafsiri\s+mchoro/gi, "Diagram Interpretation"],
+        [/Kutafsiri\s+picha/gi, "Picture Interpretation"],
+        [/Kutafsiri\s+jedwali/gi, "Table Interpretation"],
+        [/Kukokotoa/gi, "Calculation"],
+        [/\bOanisha\b/gi, "Matching Items"],
+        [/\bKulinganisha\b/gi, "Matching Items"],
+        [/\bKuchora\b/gi, "Drawing / Diagram"],
+        [/\bVielelezo\b/gi, "Illustrations"],
+        [/\bMichoro\b/gi, "Diagrams"],
+        [/\bMchoro\b/gi, "Diagram"],
+        [/\bPicha\b/gi, "Pictures"],
+        [/\bRamani\b/gi, "Map"],
+        [/\bJedwali\b/gi, "Table"],
+        [/\bKisanduku\b/gi, "Word Bank"],
+        [/\bMabano\b/gi, "Brackets"],
+        [/\bOrodha\b/gi, "List"],
+        [/\bSafu\b/gi, "Column"],
+        [/\bVipengele\b/gi, "items"],
+        [/\bkila\s+kimoja\b/gi, "each"],
+        [/\bMazungumzo\b/gi, "Dialogue"],
+        [/\bKifungu\s+cha\s+habari\b/gi, "Passage"],
+        [/\bViumbe\s+hai\b/gi, "Living Things"],
+        [/\bMashine\s+rahisi\b/gi, "Simple Machines"],
+        [/\bNishati\b/gi, "Energy"],
+        [/\bAfya\b/gi, "Health"],
+        [/\bMajaribio\b/gi, "Experiments"],
+        [/\bJaribio\b/gi, "Experiment"],
+        [/\bTEHAMA\b/gi, "ICT"],
+        [/\bKompyuta\b/gi, "Computer"],
+        [/\bKutaja\b/gi, "Naming"],
+        [/\bKueleza\b/gi, "Explaining"],
+        [/\bKuandika\b/gi, "Writing"],
+        [/\bKutafsiri\b/gi, "Interpreting"],
+        [/\bKujibu\b/gi, "Answering"],
+        [/\bMaswali\b/gi, "Questions"],
+        [/\bSwali\b/gi, "Question"],
+        [/\bSehemu\b/gi, "Section"],
+        [/\bAlama\b/gi, "Marks"],
+        [/\bMuda\b/gi, "Time"],
+        [/\bJumla\b/gi, "Total"]
     ];
     exactPhrases.forEach(([re, rep]) => { out = out.replace(re, rep); });
     return out.trim();
@@ -4926,7 +5098,7 @@ STRICT COMPLIANCE CHECKLIST (DO NOT SKIP ANY ITEM):
         let cleanResponse = "No response generated.";
 
         if (hasStructuredBlueprint) {
-            const slotList = buildCompactSlotListForPrompt(nectaBp);
+            const slotList = buildCompactSlotListForPrompt(nectaBp, targetLanguage === "Kiswahili");
             const jsonSystemRole = `You are a Senior Tanzanian NECTA Examination Author.
 You will populate the EXACT question slots of an official NECTA exam blueprint as valid JSON ONLY.
 - Do NOT add, remove, merge, or renumber any question.
@@ -4976,7 +5148,7 @@ Return ONLY valid JSON matching the schema, with one entry in "questions" for ev
                         if (q.marks_per_item != null) parts.push(`marks_per_item=${q.marks_per_item}`);
                         if (q.total_marks != null) parts.push(`total_marks=${q.total_marks}`);
                         if (m.layout === "mcq") parts.push(`options=${getExpectedMcqRange(examKey)}`);
-                        return `- ${parts.join(" | ")}${q.description ? " — " + q.description : ""}`;
+                        return `- ${parts.join(" | ")}${q.description ? " — " + translateNectaBlueprintLabel(q.description, targetLanguage === "Kiswahili") : ""}`;
                     }).join("\n");
 
                     const patchPrompt = `You omitted or left empty the following question(s) for ${nectaBp.subjectName} (${level} / ${examKey}, Language: ${targetLanguage}).
