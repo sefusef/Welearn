@@ -4291,7 +4291,7 @@ function buildNectaExamJsonSchema() {
                         sample_answer: { type: "STRING" },
                         marking_scheme: { type: "STRING" }
                     },
-                    required: ["question_number", "stem"]
+                    required: ["question_number", "stem", "items"]
                 }
             }
         },
@@ -4839,6 +4839,7 @@ STRICT COMPLIANCE CHECKLIST (DO NOT SKIP ANY ITEM):
             const jsonSystemRole = `You are a Senior Tanzanian NECTA Examination Author.
 You will populate the EXACT question slots of an official NECTA exam blueprint as valid JSON ONLY.
 - Do NOT add, remove, merge, or renumber any question.
+- EVERY question (including word_box, matching, map, picture, and diagram questions) MUST include a non-empty items array with all sub-questions (prompt + answer) matching items_count.
 - Write ALL text (instructions, stems, options, word banks, answers, marking points) strictly in ${targetLanguage}.
 - Match the exact class level (${level} / ${examKey}) and Tanzanian syllabus context.
 - For MCQ items, include option letter prefixes matching the specified range (${getExpectedMcqRange(examKey)}).
