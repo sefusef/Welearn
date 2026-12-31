@@ -3892,6 +3892,591 @@ async function preprocessImages(files) {
     return canvas.toDataURL('image/jpeg', 0.9);
 }
 
+
+// --- NECTA DETERMINISTIC EXAM SKELETON RENDERER (JSON -> PRINT-READY HTML) ---
+function escapeHtmlText(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function sanitizeSvgMarkup(raw) {
+    if (!raw || typeof raw !== "string") return "";
+    const trimmed = raw.trim();
+    const start = trimmed.indexOf("<svg");
+    const end = trimmed.lastIndexOf("</svg>");
+    if (start === -1 || end === -1 || end <= start) return "";
+    let svg = trimmed.slice(start, end + 6);
+    svg = svg.replace(/<script[\s\S]*?<\/script>/gi, "");
+    svg = svg.replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "");
+    svg = svg.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+    svg = svg.replace(/javascript:/gi, "");
+    return svg;
+}
+
+function parseAiJsonResponse(rawText) {
+    if (!rawText || typeof rawText !== "string") {
+        throw new Error("Empty AI response");
+    }
+    let cleaned = rawText.trim();
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+    try {
+        return JSON.parse(cleaned);
+    } catch (_) {
+        const firstBrace = cleaned.indexOf("{");
+        const lastBrace = cleaned.lastIndexOf("}");
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+            return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+        }
+        throw new Error("Could not parse structured exam JSON from AI response.");
+    }
+}
+
+function classifyNectaQuestionLayout(q, subjectName = "", examKey = "") {
+    const t = String(q?.type || "").toLowerCase();
+    const sub = String(subjectName || "").toLowerCase();
+    const isMath = /math|hisabati|arithmetic/.test(sub);
+    const isPrimaryMath = isMath && (examKey === "SFNA" || examKey === "PSLE");
+
+    if (t.includes("matching") && !t.includes("choose_from_box")) return "matching";
+    if (
+        t.includes("word_bank") ||
+        t.includes("word-bank") ||
+        t.includes("box") ||
+        t.includes("choose_and_fill") ||
+        t.includes("fill_in") ||
+        t.includes("brackets")
+    ) return "word_box";
+    if (
+        t.includes("multiple_choice") ||
+        t.includes("mcq") ||
+        t.includes("sentence_completion_from_options")
+    ) return "mcq";
+    if (
+        t.includes("picture") ||
+        t.includes("map") ||
+        t.includes("drawing") ||
+        t.includes("illustration") ||
+        t.includes("diagram")
+    ) return "diagram";
+    if (isPrimaryMath && !t.includes("multiple_choice") && !t.includes("mcq")) return "math_table";
+    return "structured";
+}
+
+function getExpectedMcqRange(examKey) {
+    return examKey === "PSLE" ? "A–E" : "A–D";
+}
+
+function getExpectedMcqCount(examKey) {
+    return examKey === "PSLE" ? 5 : 4;
+}
+
+function buildNectaExamJsonSchema() {
+    return {
+        type: "OBJECT",
+        properties: {
+            instructions: {
+                type: "ARRAY",
+                items: { type: "STRING" }
+            },
+            questions: {
+                type: "ARRAY",
+                items: {
+                    type: "OBJECT",
+                    properties: {
+                        question_number: { type: "INTEGER" },
+                        stem: { type: "STRING" },
+                        passage: { type: "STRING" },
+                        word_bank: {
+                            type: "ARRAY",
+                            items: { type: "STRING" }
+                        },
+                        matching_list_a: {
+                            type: "ARRAY",
+                            items: {
+                                type: "OBJECT",
+                                properties: {
+                                    label: { type: "STRING" },
+                                    text: { type: "STRING" }
+                                },
+                                required: ["label", "text"]
+                            }
+                        },
+                        matching_list_b: {
+                            type: "ARRAY",
+                            items: {
+                                type: "OBJECT",
+                                properties: {
+                                    label: { type: "STRING" },
+                                    text: { type: "STRING" }
+                                },
+                                required: ["label", "text"]
+                            }
+                        },
+                        svg: { type: "STRING" },
+                        panels: {
+                            type: "ARRAY",
+                            items: {
+                                type: "OBJECT",
+                                properties: {
+                                    label: { type: "STRING" },
+                                    svg: { type: "STRING" }
+                                },
+                                required: ["label", "svg"]
+                            }
+                        },
+                        items: {
+                            type: "ARRAY",
+                            items: {
+                                type: "OBJECT",
+                                properties: {
+                                    label: { type: "STRING" },
+                                    prompt: { type: "STRING" },
+                                    options: {
+                                        type: "ARRAY",
+                                        items: { type: "STRING" }
+                                    },
+                                    marks: { type: "NUMBER" },
+                                    answer_lines: { type: "INTEGER" },
+                                    answer: { type: "STRING" },
+                                    marking_points: { type: "STRING" }
+                                },
+                                required: ["label", "prompt", "answer"]
+                            }
+                        },
+                        sample_answer: { type: "STRING" },
+                        marking_scheme: { type: "STRING" }
+                    },
+                    required: ["question_number", "stem"]
+                }
+            }
+        },
+        required: ["questions"]
+    };
+}
+
+function buildCompactSlotListForPrompt(bp) {
+    const sections = bp?.examFormat?.sections || [];
+    const lines = [];
+    sections.forEach(sec => {
+        const secLabel = sec.section_title
+            ? `SECTION ${sec.section}: ${sec.section_title} (${sec.total_marks} Marks)`
+            : `SECTION ${sec.section} (${sec.total_marks} Marks)`;
+        lines.push(`${secLabel}`);
+        (sec.questions || []).forEach(q => {
+            const layout = classifyNectaQuestionLayout(q, bp.subjectName, bp.examKey);
+            const parts = [`Q${q.question_number}`, `type=${q.type}`, `layout=${layout}`];
+            if (q.items_count != null) parts.push(`items_count=${q.items_count}`);
+            if (q.marks_per_item != null) parts.push(`marks_per_item=${q.marks_per_item}`);
+            if (q.marks_per_question != null) parts.push(`marks=${q.marks_per_question}`);
+            if (q.total_marks != null) parts.push(`total_marks=${q.total_marks}`);
+            if (layout === "mcq") parts.push(`options=${getExpectedMcqRange(bp.examKey)}`);
+            lines.push(`  - ${parts.join(" | ")}${q.description ? " — " + q.description : ""}`);
+        });
+    });
+    return lines.join("\n");
+}
+
+function renderRomanOrAlpha(idx, fallbackLabel) {
+    if (fallbackLabel && String(fallbackLabel).trim()) return String(fallbackLabel).trim();
+    const romans = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
+    return romans[idx] || String(idx + 1);
+}
+
+function formatMarkLabel(val, isSw) {
+    const n = Number(val);
+    if (val === "" || val == null || Number.isNaN(n)) return "";
+    if (isSw) return `(${n} alama)`;
+    return `(${n} ${n === 1 ? "mark" : "marks"})`;
+}
+
+function getOfficialExamHeaderName(examKey, bpTitle, isSw) {
+    const mapEn = {
+        "SFNA": "STANDARD FOUR NATIONAL ASSESSMENT",
+        "PSLE": "PRIMARY SCHOOL LEAVING EXAMINATION",
+        "FTNA": "FORM TWO NATIONAL ASSESSMENT",
+        "CSEE": "CERTIFICATE OF SECONDARY EDUCATION EXAMINATION",
+        "ACSEE": "ADVANCED CERTIFICATE OF SECONDARY EDUCATION EXAMINATION"
+    };
+    const mapSw = {
+        "SFNA": "UPIMAJI WA KITAIFA WA DARASA LA NNE",
+        "PSLE": "MTIHANI WA KUMALIZA ELIMU YA MSINGI",
+        "FTNA": "UPIMAJI WA KITAIFA WA KIDATO CHA PILI",
+        "CSEE": "MTIHANI WA KIDATO CHA NNE",
+        "ACSEE": "MTIHANI WA KIDATO CHA SITA"
+    };
+    return (isSw ? mapSw[examKey] : mapEn[examKey]) || bpTitle || examKey || "EXAMINATION";
+}
+
+function renderMcqOptionsTable(options, examKey) {
+    const opts = Array.isArray(options) ? options : [];
+    if (opts.length === 0) return "";
+    const hasLong = opts.some(o => String(o || "").length > 26);
+    const colsPerRow = hasLong ? 2 : (opts.length <= 5 ? opts.length : 3);
+    const colWidth = Math.floor(100 / colsPerRow);
+
+    let html = `<table style="width:100%;border-collapse:collapse;margin:3px 0 9px 0;font-size:10.5pt;border:1px solid #000;"><tbody>`;
+    for (let i = 0; i < opts.length; i += colsPerRow) {
+        html += `<tr>`;
+        for (let c = 0; c < colsPerRow; c++) {
+            const opt = opts[i + c];
+            html += `<td style="border:1px solid #000;padding:4px 6px;width:${colWidth}%;vertical-align:top;">${opt != null ? escapeHtmlText(opt) : "&nbsp;"}</td>`;
+        }
+        html += `</tr>`;
+    }
+    html += `</tbody></table>`;
+    return html;
+}
+
+function renderNectaExamHtml(bp, aiData, meta = {}) {
+    const isSw = meta.language === "Kiswahili";
+    const institutionTitle = (meta.title || bp.examTitle || "").trim();
+    const officialExamName = getOfficialExamHeaderName(bp.examKey, bp.examTitle, isSw);
+    const levelLabel = meta.level || bp.examKey || "";
+    const duration = bp.examFormat?.duration_standard || bp.examFormat?.duration || "1:30 Hours";
+    const sections = bp.examFormat?.sections || [];
+
+    const sectionMarkSum = sections.reduce((acc, s) => acc + (Number(s.total_marks) || 0), 0);
+    const totalMarks = bp.examFormat?.total_marks != null ? Number(bp.examFormat.total_marks) : sectionMarkSum;
+    const totalQuestions = bp.examFormat?.total_questions != null
+        ? Number(bp.examFormat.total_questions)
+        : sections.reduce((a, s) => a + (s.questions?.length || 0), 0);
+
+    // Index AI questions strictly by question_number — extra invented questions are ignored
+    const aiMap = new Map();
+    (aiData?.questions || []).forEach(q => {
+        if (q && q.question_number != null) aiMap.set(Number(q.question_number), q);
+    });
+
+    const isPrimary = bp.examKey === "SFNA" || bp.examKey === "PSLE";
+    const lbl = isSw ? {
+        republic: "JAMHURI YA MUUNGANO WA TANZANIA",
+        ministry: "WIZARA YA ELIMU, SAYANSI NA TEKNOLOJIA",
+        classLbl: "Darasa",
+        totalMarksLbl: "Jumla ya Alama",
+        timeLbl: "Muda",
+        candidateName: isPrimary ? "Jina la Mwanafunzi:" : "Jina la Mtahiniwa:",
+        assessmentNo: isPrimary ? "Namba ya Upimaji:" : "Namba ya Mtahiniwa:",
+        schoolName: "Jina la Shule:",
+        stream: "Mkondo:",
+        date: "Tarehe:",
+        instructions: "MAELEKEZO",
+        section: "SEHEMU",
+        sectionNote: "Jibu maswali yote katika sehemu hii.",
+        answers: "Majibu",
+        workingSpace: "Sehemu ya Kazi",
+        no: "Na.",
+        question: "Swali",
+        listA: "Orodha A",
+        listB: "Orodha B",
+        endPaper: "*** MWISHO WA MTIHANI ***",
+        markingScheme: "MWONGOZO WA USAHIHISHAJI",
+        questionShort: "Swali",
+        answerShort: "Jibu Sahihi / Maelezo ya Alama",
+        marks: "Alama",
+        grandTotal: "JUMLA KUU"
+    } : {
+        republic: "THE UNITED REPUBLIC OF TANZANIA",
+        ministry: "MINISTRY OF EDUCATION, SCIENCE AND TECHNOLOGY",
+        classLbl: "Class",
+        totalMarksLbl: "Total Marks",
+        timeLbl: "Time",
+        candidateName: isPrimary ? "Pupil's Name:" : "Candidate's Name:",
+        assessmentNo: isPrimary ? "Assessment Number:" : "Candidate's Number:",
+        schoolName: "School Name:",
+        stream: "Stream:",
+        date: "Date:",
+        instructions: "INSTRUCTIONS",
+        section: "SECTION",
+        sectionNote: "Answer all questions in this section.",
+        answers: "Answers",
+        workingSpace: "Working Space",
+        no: "No.",
+        question: "Question",
+        listA: "List A",
+        listB: "List B",
+        endPaper: "*** END OF ASSESSMENT PAPER ***",
+        markingScheme: "MARKING SCHEME",
+        questionShort: "Question",
+        answerShort: "Correct Answer / Acceptable Marking Points",
+        marks: "Marks",
+        grandTotal: "GRAND TOTAL"
+    };
+
+    const sectionLetters = sections.map(s => s.section).join(", ");
+    const sectionMarksBreakdown = sections
+        .map(s => `${isSw ? "Sehemu" : "Section"} ${s.section} ${isSw ? "ina alama" : "carries"} ${s.total_marks} ${isSw ? "" : "marks"}`.trim())
+        .join(isSw ? " na " : " and ");
+
+    const defaultInstructions = isSw
+        ? [
+            `Karatasi hii ina sehemu ${sectionLetters} zenye jumla ya maswali ${totalQuestions}.`,
+            "Jibu maswali yote katika nafasi zilizotolewa.",
+            `${sectionMarksBreakdown}.`,
+            "Tumia kalamu ya wino wa bluu au mweusi. Unaweza kutumia penseli ya HB kuchorea.",
+            "Andika kwa uwazi na unadhifu.",
+            "Simu za mkononi na vifaa visivyoruhusiwa haviruhusiwi katika chumba cha mtihani."
+          ]
+        : [
+            `This paper consists of sections ${sectionLetters} with a total of ${totalQuestions} questions.`,
+            "Answer all questions in all sections in the spaces provided.",
+            `${sectionMarksBreakdown}.`,
+            "Use a blue or black ink pen for writing. You may use an HB pencil for drawing if needed.",
+            "Write clearly and neatly. Keep your work clean.",
+            "Cellular phones, calculators, and any unauthorized materials are not allowed in the assessment room."
+          ];
+
+    const instructionsList = Array.isArray(aiData?.instructions) && aiData.instructions.length > 0
+        ? aiData.instructions
+        : defaultInstructions;
+
+    let html = `<div class="necta-exam-paper" data-exam-key="${escapeHtmlText(bp.examKey)}" data-subject-code="${escapeHtmlText(bp.subjectCode || "")}" data-total-marks="${escapeHtmlText(totalMarks)}" style="font-family:'Times New Roman',Georgia,serif;color:#000;background:#fff;line-height:1.45;font-size:12pt;max-width:820px;margin:0 auto;padding:8px 14px;">`;
+
+    // Official NECTA Header Block
+    html += `
+    <div style="text-align:center;margin-bottom:10px;">
+        <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;letter-spacing:0.3px;">${escapeHtmlText(lbl.republic)}</div>
+        <div style="font-size:11.5pt;font-weight:bold;text-transform:uppercase;margin-top:2px;">${escapeHtmlText(lbl.ministry)}</div>
+        ${institutionTitle && institutionTitle.toUpperCase() !== officialExamName.toUpperCase() ? `
+        <div style="border-top:1.5px solid #000;border-bottom:1.5px solid #000;margin:8px 60px;padding:5px 0;">
+            <span style="font-size:14pt;font-weight:bold;text-transform:uppercase;letter-spacing:0.6px;">${escapeHtmlText(institutionTitle)}</span>
+        </div>` : ""}
+        <div style="font-size:12.5pt;font-weight:bold;text-transform:uppercase;margin-top:6px;">${escapeHtmlText(officialExamName)}</div>
+        <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;margin-top:3px;">${escapeHtmlText(bp.subjectCode ? bp.subjectCode + " — " : "")}${escapeHtmlText(bp.subjectName)}</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;border-top:1px solid #000;border-bottom:1.5px solid #000;margin:8px 0 12px 0;background:#f8fafc;font-size:10.5pt;font-weight:bold;">
+        <tbody>
+            <tr>
+                <td style="border:none;padding:5px 8px;text-align:left;width:33%;">${escapeHtmlText(lbl.classLbl)}: ${escapeHtmlText(levelLabel)}</td>
+                <td style="border:none;padding:5px 8px;text-align:center;width:34%;">${escapeHtmlText(lbl.totalMarksLbl)}: ${escapeHtmlText(totalMarks)}</td>
+                <td style="border:none;padding:5px 8px;text-align:right;width:33%;">${escapeHtmlText(lbl.timeLbl)}: ${escapeHtmlText(duration)}</td>
+            </tr>
+        </tbody>
+    </table>
+    <table style="width:100%;border-collapse:collapse;border:1.5px solid #000;margin:0 0 12px 0;font-size:10.5pt;">
+        <tbody>
+            <tr>
+                <td style="border:1px solid #000;padding:7px 10px;width:58%;"><strong>${escapeHtmlText(lbl.candidateName)}</strong><br><span style="display:inline-block;margin-top:6px;border-bottom:1px solid #000;width:92%;">&nbsp;</span></td>
+                <td style="border:1px solid #000;padding:7px 10px;width:42%;"><strong>${escapeHtmlText(lbl.assessmentNo)}</strong><br><span style="display:inline-block;margin-top:6px;border-bottom:1px solid #000;width:90%;">&nbsp;</span></td>
+            </tr>
+            <tr>
+                <td style="border:1px solid #000;padding:7px 10px;"><strong>${escapeHtmlText(lbl.schoolName)}</strong> ${escapeHtmlText(institutionTitle ? institutionTitle.toUpperCase() : "_________________________")}</td>
+                <td style="border:1px solid #000;padding:7px 10px;"><strong>${escapeHtmlText(lbl.stream)}</strong> __________ &nbsp;&nbsp; <strong>${escapeHtmlText(lbl.date)}</strong> ____________</td>
+            </tr>
+        </tbody>
+    </table>
+    <div style="border:1px solid #000;padding:10px 14px;margin:0 0 16px 0;">
+        <div style="font-weight:bold;text-transform:uppercase;text-decoration:underline;font-size:10.5pt;margin-bottom:5px;">${escapeHtmlText(lbl.instructions)}</div>
+        <ul style="margin:0;padding-left:18px;font-size:10.5pt;line-height:1.45;">
+            ${instructionsList.map(i => `<li style="margin-bottom:2px;">${escapeHtmlText(i)}</li>`).join("")}
+        </ul>
+    </div>`;
+
+    const markingRows = [];
+
+    sections.forEach(sec => {
+        const secTitleText = sec.section_title
+            ? `${lbl.section} ${sec.section}: ${sec.section_title} (${sec.total_marks} ${lbl.marks.toUpperCase()})`
+            : `${lbl.section} ${sec.section} (${sec.total_marks} ${lbl.marks.toUpperCase()})`;
+
+        html += `
+        <div style="border-top:2px solid #000;border-bottom:2px solid #000;text-align:center;padding:5px 0;margin:18px 0 6px 0;page-break-after:avoid;">
+            <span class="section-head" style="font-weight:bold;text-transform:uppercase;text-decoration:underline;font-size:12pt;display:inline;margin:0;">${escapeHtmlText(secTitleText)}</span>
+        </div>
+        <div style="font-style:italic;font-size:10.5pt;margin-bottom:10px;">${escapeHtmlText(sec.instructions || lbl.sectionNote)}</div>`;
+
+        (sec.questions || []).forEach(qMeta => {
+            const qNum = Number(qMeta.question_number);
+            const qAi = aiMap.get(qNum) || {};
+            const qMarks = qMeta.total_marks ?? qMeta.marks_per_question ?? "";
+            const layout = classifyNectaQuestionLayout(qMeta, bp.subjectName, bp.examKey);
+            const items = Array.isArray(qAi.items) ? qAi.items : [];
+            const svgSafe = sanitizeSvgMarkup(qAi.svg);
+            const panels = Array.isArray(qAi.panels) ? qAi.panels.filter(p => sanitizeSvgMarkup(p?.svg)) : [];
+
+            html += `<div class="question-block" data-q-num="${qNum}" data-layout="${escapeHtmlText(layout)}" style="margin:12px 0 14px 0;page-break-inside:avoid;">`;
+            html += `<div style="font-size:11.5pt;font-weight:bold;margin-bottom:6px;line-height:1.4;">${qNum}. ${escapeHtmlText(qAi.stem || qMeta.description || qMeta.label || "")}${qMarks !== "" ? ` <span style="font-size:10pt;font-weight:bold;">${escapeHtmlText(formatMarkLabel(qMarks, isSw))}</span>` : ""}</div>`;
+
+            if (qAi.passage) {
+                html += `<div style="margin:6px 0 8px 16px;padding:8px 12px;border:1px solid #000;font-style:italic;font-size:11pt;line-height:1.5;">${escapeHtmlText(qAi.passage)}</div>`;
+            }
+
+            // Multi-panel picture grid (e.g. SFNA A06 Q7: A, B, C, D framed SVGs)
+            if (panels.length > 0) {
+                const pWidth = Math.floor(100 / Math.min(panels.length, 4));
+                html += `<table style="width:100%;border-collapse:separate;border-spacing:6px 0;margin:8px 0 10px 0;border:none;"><tbody><tr>`;
+                panels.forEach(p => {
+                    html += `<td style="border:1.5px solid #000;padding:6px;text-align:center;vertical-align:top;width:${pWidth}%;">
+                        <div style="text-align:left;font-weight:bold;font-size:10pt;margin-bottom:4px;">${escapeHtmlText(p.label)}</div>
+                        <div>${sanitizeSvgMarkup(p.svg)}</div>
+                    </td>`;
+                });
+                html += `</tr></tbody></table>`;
+            } else if (svgSafe) {
+                html += `<div style="text-align:center;margin:8px 0 10px 0;padding:6px;border:1.5px solid #000;">${svgSafe}</div>`;
+            }
+
+            // Word-bank / choose-from-box strip table
+            if (layout === "word_box" && Array.isArray(qAi.word_bank) && qAi.word_bank.length > 0) {
+                html += `<table style="width:100%;border-collapse:collapse;border:1.5px solid #000;margin:6px 0 10px 0;font-size:10.5pt;font-weight:bold;text-align:center;"><tbody><tr>`;
+                qAi.word_bank.forEach(w => {
+                    html += `<td style="border:1px solid #000;padding:5px 7px;">${escapeHtmlText(w)}</td>`;
+                });
+                html += `</tr></tbody></table>`;
+            }
+
+            // Matching 3-column table (List A | Answers | List B)
+            if (layout === "matching" && ((qAi.matching_list_a && qAi.matching_list_a.length) || (qAi.matching_list_b && qAi.matching_list_b.length))) {
+                const listA = qAi.matching_list_a || [];
+                const listB = qAi.matching_list_b || [];
+                const rowsCount = Math.max(listA.length, listB.length);
+                html += `<table style="width:100%;border-collapse:collapse;margin:6px 0 10px 0;font-size:10.5pt;">
+                    <thead>
+                        <tr>
+                            <th style="border:1px solid #000;padding:5px 7px;text-align:center;width:36%;">${escapeHtmlText(lbl.listA)}</th>
+                            <th style="border:1px solid #000;padding:5px 7px;text-align:center;width:14%;">${escapeHtmlText(lbl.answers)}</th>
+                            <th style="border:1px solid #000;padding:5px 7px;text-align:center;width:50%;">${escapeHtmlText(lbl.listB)}</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                for (let i = 0; i < rowsCount; i++) {
+                    const a = listA[i];
+                    const b = listB[i];
+                    html += `<tr>
+                        <td style="border:1px solid #000;padding:5px 7px;vertical-align:top;">${a ? `(${escapeHtmlText(a.label)}) ${escapeHtmlText(a.text)}` : "&nbsp;"}</td>
+                        <td style="border:1px solid #000;padding:5px 7px;text-align:center;vertical-align:middle;font-weight:bold;">${a ? "( &nbsp;&nbsp; )" : "&nbsp;"}</td>
+                        <td style="border:1px solid #000;padding:5px 7px;vertical-align:top;">${b ? `${escapeHtmlText(b.label)}. ${escapeHtmlText(b.text)}` : "&nbsp;"}</td>
+                    </tr>`;
+                }
+                html += `</tbody></table>`;
+            } else if (layout === "math_table" && items.length > 0) {
+                html += `<table style="width:100%;border-collapse:collapse;margin:6px 0 10px 0;font-size:11pt;">
+                    <thead>
+                        <tr>
+                            <th style="border:1px solid #000;padding:5px;width:9%;text-align:center;">${escapeHtmlText(lbl.no)}</th>
+                            <th style="border:1px solid #000;padding:5px 8px;text-align:left;width:53%;">${escapeHtmlText(lbl.question)}</th>
+                            <th style="border:1px solid #000;padding:5px;text-align:center;width:38%;">${escapeHtmlText(lbl.workingSpace)}</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                items.forEach((it, idx) => {
+                    const il = renderRomanOrAlpha(idx, it.label);
+                    const im = it.marks != null ? it.marks : qMeta.marks_per_item;
+                    html += `<tr>
+                        <td style="border:1px solid #000;padding:6px;text-align:center;vertical-align:top;font-weight:bold;">(${escapeHtmlText(il)})</td>
+                        <td style="border:1px solid #000;padding:6px 8px;vertical-align:top;">${escapeHtmlText(it.prompt)}${im != null ? ` <span style="font-size:9.5pt;font-weight:bold;">${escapeHtmlText(formatMarkLabel(im, isSw))}</span>` : ""}</td>
+                        <td style="border:1px solid #000;padding:6px;height:76px;vertical-align:top;">&nbsp;</td>
+                    </tr>`;
+                });
+                html += `</tbody></table>`;
+            } else if (layout === "mcq" && items.length > 0) {
+                items.forEach((it, idx) => {
+                    const il = renderRomanOrAlpha(idx, it.label);
+                    html += `<table style="width:100%;border-collapse:collapse;margin:4px 0 0 0;font-size:11pt;border:1px solid #000;"><tbody>
+                        <tr>
+                            <td style="border:1px solid #000;padding:5px 6px;width:7%;text-align:center;vertical-align:top;font-weight:bold;">(${escapeHtmlText(il)})</td>
+                            <td style="border:1px solid #000;padding:5px 8px;width:81%;vertical-align:top;">${escapeHtmlText(it.prompt)}</td>
+                            <td style="border:1px solid #000;padding:5px 6px;width:12%;text-align:center;vertical-align:middle;font-weight:bold;white-space:nowrap;">( &nbsp;&nbsp; )</td>
+                        </tr>
+                    </tbody></table>`;
+                    html += renderMcqOptionsTable(it.options, bp.examKey);
+                });
+            } else if (items.length > 0) {
+                items.forEach((it, idx) => {
+                    const il = renderRomanOrAlpha(idx, it.label);
+                    const im = it.marks != null ? it.marks : qMeta.marks_per_item;
+                    const linesCount = layout === "word_box" ? 0 : (it.answer_lines != null ? Number(it.answer_lines) : (layout === "diagram" ? 1 : 2));
+                    html += `<div style="margin:6px 0 8px 18px;font-size:11pt;">
+                        <div><strong>(${escapeHtmlText(il)})</strong> ${escapeHtmlText(it.prompt)}${im != null ? ` <span style="font-size:9.5pt;font-weight:bold;">${escapeHtmlText(formatMarkLabel(im, isSw))}</span>` : ""}</div>`;
+                    if (linesCount === 1) {
+                        html += `<div style="margin:4px 0 4px 16px;border-bottom:1px solid #000;height:18px;">&nbsp;</div>`;
+                    } else if (linesCount > 1) {
+                        for (let l = 0; l < linesCount; l++) {
+                            const subNum = renderRomanOrAlpha(l, "");
+                            html += `<div style="margin:4px 0 4px 16px;border-bottom:1px solid #000;height:18px;font-size:10pt;">(${escapeHtmlText(subNum)})&nbsp;</div>`;
+                        }
+                    }
+                    html += `</div>`;
+                });
+            } else {
+                const linesCount = layout === "structured" && String(qMeta.type || "").includes("essay") ? 6 : 3;
+                for (let l = 0; l < linesCount; l++) {
+                    html += `<div style="margin:4px 0 6px 18px;border-bottom:1px solid #000;height:20px;">&nbsp;</div>`;
+                }
+            }
+
+            html += `</div>`;
+
+            // Collect Marking Scheme entry
+            let msBody = "";
+            if (items.length > 0) {
+                msBody = items.map((it, idx) => {
+                    const il = renderRomanOrAlpha(idx, it.label);
+                    const extra = it.marking_points ? ` — ${escapeHtmlText(it.marking_points)}` : "";
+                    return `<div style="margin-bottom:2px;"><strong>(${escapeHtmlText(il)})</strong> ${escapeHtmlText(it.answer || "")}${extra}</div>`;
+                }).join("");
+            } else {
+                msBody = `<div>${escapeHtmlText(qAi.sample_answer || qAi.marking_scheme || "")}${qAi.sample_answer && qAi.marking_scheme ? `<div style="margin-top:3px;font-size:10pt;"><em>${escapeHtmlText(qAi.marking_scheme)}</em></div>` : ""}</div>`;
+            }
+            const perItemNote = qMeta.marks_per_item != null
+                ? `<br><span style="font-size:9pt;font-weight:normal;">(${escapeHtmlText(qMeta.marks_per_item)} ${isSw ? "alama kila moja" : "mark each"})</span>`
+                : "";
+            markingRows.push({
+                qNum,
+                qLabel: `Q${qNum}. ${qMeta.label || qMeta.type || ""}`.trim(),
+                marks: qMarks,
+                perItemNote,
+                body: msBody
+            });
+        });
+    });
+
+    // End of paper marker
+    html += `
+    <div style="border-top:2px solid #000;margin-top:20px;padding-top:10px;text-align:center;font-weight:bold;letter-spacing:0.6px;font-size:11pt;">
+        ${escapeHtmlText(lbl.endPaper)}
+    </div>`;
+
+    // Separate Marking Scheme Page
+    const grandBreakdown = sections
+        .map(s => `${isSw ? "Sehemu" : "Section"} ${s.section}: ${s.total_marks} ${isSw ? "alama" : "marks"}`)
+        .join(" + ");
+
+    html += `<div style="page-break-before:always;margin-top:24px;">
+        <div style="border-top:2px solid #000;border-bottom:2px solid #000;text-align:center;padding:8px 0;margin-bottom:12px;">
+            <div style="font-size:13pt;font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;">${escapeHtmlText(lbl.markingScheme)}</div>
+            <div style="font-size:10.5pt;font-weight:bold;margin-top:2px;">${escapeHtmlText(institutionTitle ? institutionTitle + " — " : "")}${escapeHtmlText(officialExamName)}</div>
+            <div style="font-size:10pt;font-weight:bold;margin-top:2px;">${escapeHtmlText(bp.subjectName)} (${escapeHtmlText(lbl.totalMarksLbl.toUpperCase())}: ${escapeHtmlText(totalMarks)})</div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:10.5pt;">
+            <thead>
+                <tr>
+                    <th style="border:1px solid #000;padding:6px;width:18%;text-align:left;">${escapeHtmlText(lbl.questionShort)}</th>
+                    <th style="border:1px solid #000;padding:6px 8px;text-align:left;width:68%;">${escapeHtmlText(lbl.answerShort)}</th>
+                    <th style="border:1px solid #000;padding:6px;width:14%;text-align:center;">${escapeHtmlText(lbl.marks)}</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${markingRows.map(r => `<tr>
+                    <td style="border:1px solid #000;padding:6px;vertical-align:top;font-weight:bold;">${escapeHtmlText(r.qLabel)}</td>
+                    <td style="border:1px solid #000;padding:6px 8px;vertical-align:top;">${r.body}</td>
+                    <td style="border:1px solid #000;padding:6px;text-align:center;vertical-align:top;font-weight:bold;">${escapeHtmlText(r.marks)}${r.perItemNote}</td>
+                </tr>`).join("")}
+                <tr>
+                    <td colspan="2" style="border:1px solid #000;padding:7px 8px;text-align:right;font-weight:bold;">${escapeHtmlText(lbl.grandTotal)} (${escapeHtmlText(grandBreakdown)})</td>
+                    <td style="border:1px solid #000;padding:7px 6px;text-align:center;font-weight:bold;">${escapeHtmlText(totalMarks)} ${escapeHtmlText(lbl.marks)}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>`;
+
+    html += `</div>`;
+    return html;
+}
+
 async function executeAI(mode) {
     const output = document.getElementById('outputBox');
     const loader = document.getElementById('loaderDisplay');
@@ -3970,13 +4555,58 @@ STRICT COMPLIANCE CHECKLIST (DO NOT SKIP ANY ITEM):
             promptText = `Solve all questions from the images. Use <ol></ol> and <table></table> tags wherever applicable.`;
         }
 
-        const parts = [{ text: promptText }];
-        if (imageData) parts.push({ inlineData: { mimeType: "image/jpeg", data: imageData.split(',')[1] } });
+        const hasStructuredBlueprint = mode === 'exam' && nectaBp && nectaBp.examFormat && Array.isArray(nectaBp.examFormat.sections) && nectaBp.examFormat.sections.length > 0;
+        let cleanResponse = "No response generated.";
 
-        const aiResponse = await callGeminiAPI([{ parts }], systemRole);
+        if (hasStructuredBlueprint) {
+            const slotList = buildCompactSlotListForPrompt(nectaBp);
+            const jsonSystemRole = `You are a Senior Tanzanian NECTA Examination Author.
+You will populate the EXACT question slots of an official NECTA exam blueprint as valid JSON ONLY.
+- Do NOT add, remove, merge, or renumber any question.
+- Write ALL text (instructions, stems, options, word banks, answers, marking points) strictly in ${targetLanguage}.
+- Match the exact class level (${level} / ${examKey}) and Tanzanian syllabus context.
+- For MCQ items, include option letter prefixes matching the specified range (${getExpectedMcqRange(examKey)}).
+- For matching questions, populate matching_list_a (items with labels like "i", "ii") and matching_list_b (options with labels like "A", "B", including 1-2 extra distractors), and list each correct letter in items[].answer.
+- For diagram/map questions, provide a clean monochrome inline <svg viewBox="0 0 360 220" width="360" height="220">...</svg> string in the svg field using crisp black strokes (#000) and white fills (#fff). For multi-picture questions (e.g., pictures A, B, C, D), populate panels: [{ "label": "A", "svg": "<svg ...>...</svg>" }, ...] instead.
+- For structured/short-answer sub-items, include optional marks (integer) and answer_lines (integer, e.g., 1, 2, or 3) on each item so exact mark labels and blank lines render automatically.
+- For single essay or long structured questions with no sub-items, populate sample_answer and marking_scheme.`;
+
+            const jsonPrompt = `Generate authentic NECTA exam content for:
+- Title: ${title}
+- Subject: ${nectaBp.subjectName} (Code: ${nectaBp.subjectCode || ""})
+- Class / Level: ${level} (${examKey})
+- Focus Topic: ${topic}
+- Language: ${targetLanguage}
+
+EXACT QUESTION SLOTS TO POPULATE (DO NOT ALTER):
+${slotList}
+
+${blueprintBlock}
+
+${styleGuide}
+
+Return ONLY valid JSON matching the schema, with one entry in "questions" for every exact question_number listed above.`;
+
+            const jsonParts = [{ text: jsonPrompt }];
+            if (imageData) jsonParts.push({ inlineData: { mimeType: "image/jpeg", data: imageData.split(',')[1] } });
+
+            const rawJson = await callGeminiAPI([{ parts: jsonParts }], jsonSystemRole, buildNectaExamJsonSchema(), "application/json");
+            try {
+                const parsed = parseAiJsonResponse(rawJson);
+                cleanResponse = renderNectaExamHtml(nectaBp, parsed, { title, level, language: targetLanguage });
+            } catch (parseErr) {
+                console.warn("NECTA JSON parse failed, falling back to HTML mode:", parseErr);
+                const fallbackParts = [{ text: promptText }];
+                if (imageData) fallbackParts.push({ inlineData: { mimeType: "image/jpeg", data: imageData.split(',')[1] } });
+                cleanResponse = (await callGeminiAPI([{ parts: fallbackParts }], systemRole)) || "No response generated.";
+            }
+        } else {
+            const parts = [{ text: promptText }];
+            if (imageData) parts.push({ inlineData: { mimeType: "image/jpeg", data: imageData.split(',')[1] } });
+            cleanResponse = (await callGeminiAPI([{ parts }], systemRole)) || "No response generated.";
+        }
+
         const imgHtml = imageData ? `<div class="my-6 border-2 border-black p-2 text-center" contenteditable="false"><img src="${imageData}" class="mx-auto max-h-[450px]"></div>` : "";
-
-        let cleanResponse = aiResponse || "No response generated.";
         if (imageData) {
             if (cleanResponse.includes("[IMAGE_HERE]")) cleanResponse = cleanResponse.replace("[IMAGE_HERE]", imgHtml);
             else cleanResponse += `<hr class="my-8">${imgHtml}`;
