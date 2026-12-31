@@ -4351,14 +4351,57 @@ function findMissingNectaQuestions(bp, aiData) {
             const items = Array.isArray(qAi.items) ? qAi.items : [];
             const hasMatching = Array.isArray(qAi.matching_list_a) && qAi.matching_list_a.length > 0;
             const hasSample = Boolean((qAi.sample_answer || "").trim());
+            const hasWordBank = Array.isArray(qAi.word_bank) && qAi.word_bank.length > 0;
+            const hasDiagram = Boolean(sanitizeSvgMarkup(qAi.svg)) || (Array.isArray(qAi.panels) && qAi.panels.some(x => sanitizeSvgMarkup(x?.svg)));
             if (layout === "matching" && !hasMatching) {
                 missing.push({ sec, qMeta, layout, reason: "empty_matching" });
             } else if (layout !== "matching" && items.length === 0 && !hasSample) {
                 missing.push({ sec, qMeta, layout, reason: "empty_items" });
+            } else if (layout === "word_box" && !hasWordBank) {
+                missing.push({ sec, qMeta, layout, reason: "missing_word_bank" });
+            } else if (layout === "diagram" && !hasDiagram) {
+                missing.push({ sec, qMeta, layout, reason: "missing_svg" });
             }
         });
     });
     return missing;
+}
+
+function translateNectaBlueprintLabel(text, isSw) {
+    if (!text) return "";
+    if (isSw) return String(text);
+    let out = String(text);
+    const exactPhrases = [
+        [/JIOGRAFIA\s+NA\s+MAZINGIRA\s*[:\-,]?\s*SANAA\s+NA\s+MICHEZO/gi, "GEOGRAPHY AND ENVIRONMENT & ARTS AND SPORTS"],
+        [/JIOGRAFIA\s+NA\s+MAZINGIRA/gi, "GEOGRAPHY AND ENVIRONMENT"],
+        [/SANAA\s+NA\s+MICHEZO/gi, "ARTS AND SPORTS"],
+        [/SAYANSI\s+NA\s+TEKNOLOJIA/gi, "SCIENCE AND TECHNOLOGY"],
+        [/\bSAYANSI\b/gi, "SCIENCE"],
+        [/\bHISABATI\b/gi, "MATHEMATICS"],
+        [/MAARIFA\s+YA\s+JAMII\s+NA\s+STADI\s+ZA\s+KAZI/gi, "SOCIAL STUDIES AND VOCATIONAL SKILLS"],
+        [/MAARIFA\s+YA\s+JAMII/gi, "SOCIAL STUDIES"],
+        [/STADI\s+ZA\s+KAZI/gi, "VOCATIONAL SKILLS"],
+        [/URAIA\s+NA\s+MAADILI/gi, "CIVIC AND MORAL EDUCATION"],
+        [/HISTORIA\s+YA\s+TANZANIA\s+NA\s+MAADILI/gi, "HISTORY OF TANZANIA AND ETHICS"],
+        [/Kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+kisanduku/gi, "Word Bank"],
+        [/Majibu\s+mafupi:\s*kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+kisanduku/gi, "Word Bank"],
+        [/Kuchagua\s+jibu\s+sahihi\s*\(A\s*[-–]\s*D\)/gi, "Multiple Choice (A–D)"],
+        [/Kuchagua\s+jibu\s+sahihi\s*\(A\s*[-–]\s*E\)/gi, "Multiple Choice (A–E)"],
+        [/Kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+machaguo\s*A\s*[-–]\s*D/gi, "Multiple Choice (A–D)"],
+        [/Kuchagua\s+jibu\s+sahihi/gi, "Multiple Choice"],
+        [/Majibu\s+mafupi:\s*kutafsiri\s+picha\/michoro\/ramani/gi, "Map / Picture / Diagram Interpretation"],
+        [/Majibu\s+mafupi:\s*kutafsiri\s+picha\/michoro/gi, "Picture / Diagram Interpretation"],
+        [/Kutafsiri\s+picha\/michoro\/ramani/gi, "Map / Picture / Diagram Interpretation"],
+        [/Kutafsiri\s+picha\/michoro/gi, "Picture / Diagram Interpretation"],
+        [/Kuandika\s+majibu\s+mafupi/gi, "Short Answer"],
+        [/Majibu\s+mafupi/gi, "Short Answer"],
+        [/Kuoanisha\s+vipengele/gi, "Matching Items"],
+        [/Kuoanisha/gi, "Matching Items"],
+        [/Maswali\s+ya\s+insha/gi, "Essay Questions"],
+        [/\bInsha\b/gi, "Essay"]
+    ];
+    exactPhrases.forEach(([re, rep]) => { out = out.replace(re, rep); });
+    return out.trim();
 }
 
 function formatMarkLabel(val, isSw) {
@@ -4521,7 +4564,7 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
             <span style="font-size:14pt;font-weight:bold;text-transform:uppercase;letter-spacing:0.6px;">${escapeHtmlText(institutionTitle)}</span>
         </div>` : ""}
         <div style="font-size:12.5pt;font-weight:bold;text-transform:uppercase;margin-top:6px;">${escapeHtmlText(officialExamName)}</div>
-        <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;margin-top:3px;">${escapeHtmlText(bp.subjectCode ? bp.subjectCode + " — " : "")}${escapeHtmlText(bp.subjectName)}</div>
+        <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;margin-top:3px;">${escapeHtmlText(bp.subjectCode ? bp.subjectCode + " — " : "")}${escapeHtmlText(translateNectaBlueprintLabel(bp.subjectName, isSw))}</div>
     </div>
     <table style="width:100%;border-collapse:collapse;border-top:1px solid #000;border-bottom:1.5px solid #000;margin:8px 0 12px 0;background:#f8fafc;font-size:10.5pt;font-weight:bold;">
         <tbody>
@@ -4554,8 +4597,9 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
     const markingRows = [];
 
     sections.forEach(sec => {
-        const secTitleText = sec.section_title
-            ? `${lbl.section} ${sec.section}: ${sec.section_title} (${sec.total_marks} ${lbl.marks.toUpperCase()})`
+        const displaySecTitle = translateNectaBlueprintLabel(sec.section_title || "", isSw);
+        const secTitleText = displaySecTitle
+            ? `${lbl.section} ${sec.section}: ${displaySecTitle} (${sec.total_marks} ${lbl.marks.toUpperCase()})`
             : `${lbl.section} ${sec.section} (${sec.total_marks} ${lbl.marks.toUpperCase()})`;
 
         html += `
@@ -4574,7 +4618,7 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
             const panels = Array.isArray(qAi.panels) ? qAi.panels.filter(p => sanitizeSvgMarkup(p?.svg)) : [];
 
             html += `<div class="question-block" data-q-num="${qNum}" data-layout="${escapeHtmlText(layout)}" style="margin:12px 0 14px 0;page-break-inside:avoid;">`;
-            html += `<div style="font-size:11.5pt;font-weight:bold;margin-bottom:6px;line-height:1.4;">${qNum}. ${escapeHtmlText(stripRedundantSectionPrefix(qAi.stem) || qMeta.description || qMeta.label || "")}${qMarks !== "" ? ` <span style="font-size:10pt;font-weight:bold;">${escapeHtmlText(formatMarkLabel(qMarks, isSw))}</span>` : ""}</div>`;
+            html += `<div style="font-size:11.5pt;font-weight:bold;margin-bottom:6px;line-height:1.4;">${qNum}. ${escapeHtmlText(stripRedundantSectionPrefix(qAi.stem) || translateNectaBlueprintLabel(qMeta.description || qMeta.label || "", isSw))}${qMarks !== "" ? ` <span style="font-size:10pt;font-weight:bold;">${escapeHtmlText(formatMarkLabel(qMarks, isSw))}</span>` : ""}</div>`;
 
             if (qAi.passage) {
                 html += `<div style="margin:6px 0 8px 16px;padding:8px 12px;border:1px solid #000;font-style:italic;font-size:11pt;line-height:1.5;">${escapeHtmlText(qAi.passage)}</div>`;
@@ -4595,13 +4639,23 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
                 html += `<div style="text-align:center;margin:8px 0 10px 0;padding:6px;border:1.5px solid #000;">${svgSafe}</div>`;
             }
 
-            // Word-bank / choose-from-box strip table
-            if (layout === "word_box" && Array.isArray(qAi.word_bank) && qAi.word_bank.length > 0) {
-                html += `<table style="width:100%;border-collapse:collapse;border:1.5px solid #000;margin:6px 0 10px 0;font-size:10.5pt;font-weight:bold;text-align:center;"><tbody><tr>`;
-                qAi.word_bank.forEach(w => {
-                    html += `<td style="border:1px solid #000;padding:5px 7px;">${escapeHtmlText(w)}</td>`;
-                });
-                html += `</tr></tbody></table>`;
+            // Word-bank / choose-from-box strip table (fallback: derive deterministically from items[].answer shuffled)
+            let wordBankList = Array.isArray(qAi.word_bank) && qAi.word_bank.length > 0 ? qAi.word_bank : [];
+            if (layout === "word_box" && wordBankList.length === 0 && items.length > 0) {
+                wordBankList = [...new Set(items.map(it => String(it.answer || "").trim()).filter(Boolean))].sort();
+            }
+            if (layout === "word_box" && wordBankList.length > 0) {
+                const colsPerRow = wordBankList.length <= 5 ? wordBankList.length : Math.min(4, Math.ceil(wordBankList.length / 2));
+                html += `<table style="width:100%;border-collapse:collapse;border:1.5px solid #000;margin:6px 0 10px 0;font-size:10.5pt;font-weight:bold;text-align:center;"><tbody>`;
+                for (let wi = 0; wi < wordBankList.length; wi += colsPerRow) {
+                    html += `<tr>`;
+                    for (let wc = 0; wc < colsPerRow; wc++) {
+                        const w = wordBankList[wi + wc];
+                        html += `<td style="border:1px solid #000;padding:5px 7px;width:${Math.floor(100 / colsPerRow)}%;">${w != null ? escapeHtmlText(w) : "&nbsp;"}</td>`;
+                    }
+                    html += `</tr>`;
+                }
+                html += `</tbody></table>`;
             }
 
             // Matching 3-column table (List A | Answers | List B)
@@ -4664,7 +4718,7 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
                 items.forEach((it, idx) => {
                     const il = renderRomanOrAlpha(idx, it.label);
                     const im = it.marks != null ? it.marks : qMeta.marks_per_item;
-                    const linesCount = layout === "word_box" ? 0 : (it.answer_lines != null ? Number(it.answer_lines) : (layout === "diagram" ? 1 : 2));
+                    const linesCount = it.answer_lines != null ? Number(it.answer_lines) : ((layout === "word_box" || layout === "diagram") ? 1 : 2);
                     html += `<div style="margin:6px 0 8px 18px;font-size:11pt;">
                         <div><strong>(${escapeHtmlText(il)})</strong> ${escapeHtmlText(it.prompt)}${im != null ? ` <span style="font-size:9.5pt;font-weight:bold;">${escapeHtmlText(formatMarkLabel(im, isSw))}</span>` : ""}</div>`;
                     if (linesCount === 1) {
@@ -4702,7 +4756,7 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
                 : "";
             markingRows.push({
                 qNum,
-                qLabel: `Q${qNum}. ${qMeta.label || qMeta.type || ""}`.trim(),
+                qLabel: `Q${qNum}. ${translateNectaBlueprintLabel(qMeta.label || qMeta.type || "", isSw)}`.trim(),
                 marks: qMarks,
                 perItemNote,
                 body: msBody
@@ -4725,9 +4779,9 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
         <div style="border-top:2px solid #000;border-bottom:2px solid #000;text-align:center;padding:8px 0;margin-bottom:12px;">
             <div style="font-size:13pt;font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;">${escapeHtmlText(lbl.markingScheme)}</div>
             <div style="font-size:10.5pt;font-weight:bold;margin-top:2px;">${escapeHtmlText(institutionTitle ? institutionTitle + " — " : "")}${escapeHtmlText(officialExamName)}</div>
-            <div style="font-size:10pt;font-weight:bold;margin-top:2px;">${escapeHtmlText(bp.subjectName)} (${escapeHtmlText(lbl.totalMarksLbl.toUpperCase())}: ${escapeHtmlText(totalMarks)})</div>
+            <div style="font-size:10pt;font-weight:bold;margin-top:2px;">${escapeHtmlText(translateNectaBlueprintLabel(bp.subjectName, isSw))} (${escapeHtmlText(lbl.totalMarksLbl.toUpperCase())}: ${escapeHtmlText(totalMarks)})</div>
         </div>
-        <table style="width:100%;border-collapse:collapse;font-size:10.5pt;">
+        <table style="width:100%;border-collapse:collapse;font-size:9.8pt;line-height:1.3;">
             <thead>
                 <tr>
                     <th style="border:1px solid #000;padding:6px;width:18%;text-align:left;">${escapeHtmlText(lbl.questionShort)}</th>
@@ -4737,9 +4791,9 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
             </thead>
             <tbody>
                 ${markingRows.map(r => `<tr>
-                    <td style="border:1px solid #000;padding:6px;vertical-align:top;font-weight:bold;">${escapeHtmlText(r.qLabel)}</td>
-                    <td style="border:1px solid #000;padding:6px 8px;vertical-align:top;">${r.body}</td>
-                    <td style="border:1px solid #000;padding:6px;text-align:center;vertical-align:top;font-weight:bold;">${escapeHtmlText(r.marks)}${r.perItemNote}</td>
+                    <td style="border:1px solid #000;padding:4px 6px;vertical-align:top;font-weight:bold;">${escapeHtmlText(r.qLabel)}</td>
+                    <td style="border:1px solid #000;padding:4px 6px;vertical-align:top;">${r.body}</td>
+                    <td style="border:1px solid #000;padding:4px 6px;text-align:center;vertical-align:top;font-weight:bold;">${escapeHtmlText(r.marks)}${r.perItemNote}</td>
                 </tr>`).join("")}
                 <tr>
                     <td colspan="2" style="border:1px solid #000;padding:7px 8px;text-align:right;font-weight:bold;">${escapeHtmlText(lbl.grandTotal)} (${escapeHtmlText(grandBreakdown)})</td>
