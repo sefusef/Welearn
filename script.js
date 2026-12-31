@@ -2840,47 +2840,239 @@ function normalizeNectaSubjectName(str) {
         .trim();
 }
 
+const NECTA_STOP_WORDS = new Set([
+    "AND", "NA", "OF", "YA", "WA", "ZA", "LA", "IN", "ON", "FOR", "THE", "A", "AN", "TO", "WITH", "KWA"
+]);
+
+function getNectaSubjectTokens(str) {
+    return normalizeNectaSubjectName(str)
+        .split(" ")
+        .filter(t => t.length >= 2 && !NECTA_STOP_WORDS.has(t));
+}
+
 function getNectaSubjectAliases(examKey, subjectName) {
+    const rawUp = String(subjectName || "").trim().toUpperCase();
     const norm = normalizeNectaSubjectName(subjectName);
+    const key = String(examKey || "").toUpperCase();
+
+    const sfnaGeoArts = [
+        "JIOGRAFIA NA MAZINGIRA SANAA NA MICHEZO",
+        "GEOGRAPHY AND ENVIRONMENT ARTS AND SPORTS",
+        "GEOGRAPHY AND ENVIRONMENT"
+    ];
+    const sfnaSci = ["SAYANSI", "SCIENCE", "SAYANSI NA TEKNOLOJIA", "SCIENCE AND TECHNOLOGY"];
+    const htmAliases = [
+        "HISTORIA YA TANZANIA NA MAADILI",
+        "HISTORY OF TANZANIA AND ETHICS",
+        "HISTORY OF TANZANIA AND MORALS",
+        "TANZANIAN HISTORY AND MORALS"
+    ];
+
     const shared = {
-        "MATH": ["MATHEMATICS", "BASIC MATHEMATICS", "HISABATI"],
-        "MATHS": ["MATHEMATICS", "BASIC MATHEMATICS", "HISABATI"],
-        "MATHEMATICS": examKey === "SFNA"
-            ? ["HISABATI", "MATHEMATICS"]
-            : examKey === "CSEE"
-                ? ["BASIC MATHEMATICS", "MATHEMATICS"]
-                : examKey === "ACSEE"
-                    ? ["ADVANCED MATHEMATICS", "BASIC APPLIED MATHEMATICS"]
-                    : ["MATHEMATICS", "HISABATI"],
+        // --- Mathematics / Hisabati ---
+        "MATH": key === "SFNA" ? ["HISABATI", "MATHEMATICS"] : key === "CSEE" ? ["BASIC MATHEMATICS", "MATHEMATICS"] : key === "ACSEE" ? ["ADVANCED MATHEMATICS", "BASIC APPLIED MATHEMATICS"] : ["MATHEMATICS", "HISABATI"],
+        "MATHS": key === "SFNA" ? ["HISABATI", "MATHEMATICS"] : key === "CSEE" ? ["BASIC MATHEMATICS", "MATHEMATICS"] : key === "ACSEE" ? ["ADVANCED MATHEMATICS", "BASIC APPLIED MATHEMATICS"] : ["MATHEMATICS", "HISABATI"],
+        "MATHEMATICS": key === "SFNA" ? ["HISABATI", "MATHEMATICS"] : key === "CSEE" ? ["BASIC MATHEMATICS", "MATHEMATICS"] : key === "ACSEE" ? ["ADVANCED MATHEMATICS", "BASIC APPLIED MATHEMATICS"] : ["MATHEMATICS", "HISABATI"],
+        "HISABATI": ["HISABATI", "MATHEMATICS", "BASIC MATHEMATICS", "ADVANCED MATHEMATICS"],
+        "HESABU": ["HISABATI", "MATHEMATICS", "BASIC MATHEMATICS"],
+        "ARITHMETIC": ["HISABATI", "MATHEMATICS"],
+        "KUHESABU": ["HISABATI", "MATHEMATICS"],
         "BASIC MATH": ["BASIC MATHEMATICS", "MATHEMATICS"],
+        "BASIC MATHS": ["BASIC MATHEMATICS", "MATHEMATICS"],
         "B MATH": ["BASIC MATHEMATICS", "MATHEMATICS"],
+        "B MATHs": ["BASIC MATHEMATICS", "MATHEMATICS"],
+        "B MATHS": ["BASIC MATHEMATICS", "MATHEMATICS"],
+        "HISABATI YA MSINGI": ["BASIC MATHEMATICS", "MATHEMATICS"],
         "ADD MATH": ["ADDITIONAL MATHEMATICS"],
+        "ADD MATHS": ["ADDITIONAL MATHEMATICS"],
+        "ADDITIONAL MATH": ["ADDITIONAL MATHEMATICS"],
+        "ADDITIONAL MATHEMATICS": ["ADDITIONAL MATHEMATICS"],
         "ADV MATH": ["ADVANCED MATHEMATICS"],
+        "ADV MATHS": ["ADVANCED MATHEMATICS"],
+        "ADVANCED MATH": ["ADVANCED MATHEMATICS"],
         "BAM": ["BASIC APPLIED MATHEMATICS"],
-        "SCIENCE": examKey === "SFNA"
-            ? ["SAYANSI"]
-            : examKey === "PSLE"
-                ? ["SCIENCE AND TECHNOLOGY"]
-                : ["PHYSICS", "BIOLOGY", "CHEMISTRY"],
-        "GEOGRAPHY": examKey === "SFNA" ? ["JIOGRAFIA NA MAZINGIRA SANAA NA MICHEZO"] : ["GEOGRAPHY"],
-        "ARTS AND SPORTS": examKey === "SFNA" ? ["JIOGRAFIA NA MAZINGIRA SANAA NA MICHEZO"] : ["FINE ART", "SPORT STUDIES"],
-        "HISTORIA": ["HISTORIA YA TANZANIA NA MAADILI"],
-        "HISTORIA YA TANZANIA": ["HISTORIA YA TANZANIA NA MAADILI"],
-        "SOCIAL STUDIES": ["SOCIAL STUDIES AND VOCATIONAL SKILLS"],
-        "CIVIC AND MORAL": ["CIVIC AND MORAL EDUCATION"],
-        "ENGLISH": ["ENGLISH LANGUAGE", "ENGLISH"],
-        "FRENCH": ["FRENCH LANGUAGE", "FRENCH"],
-        "ARABIC": ["ARABIC LANGUAGE", "LUGHA YA KIARABU"],
-        "CHINESE": ["CHINESE LANGUAGE", "LUGHA YA KICHINA"],
-        "BOOKKEEPING": ["BOOK KEEPING"],
-        "ICT": ["INFORMATION AND COMPUTER STUDIES", "COMPUTER SCIENCE"],
-        "COMPUTER": ["COMPUTER SCIENCE", "INFORMATION AND COMPUTER STUDIES"],
-        "ICS": ["INFORMATION AND COMPUTER STUDIES"],
-        "FOOD AND NUTRITION": ["FOOD AND HUMAN NUTRITION"],
-        "TEXTILE AND DRESSMAKING": ["TEXTILES AND GARMENT CONSTRUCTION"],
-        "SPORT STUDIES": ["SPORT STUDIES", "PHYSICAL EDUCATION"]
+        "BASIC APPLIED MATH": ["BASIC APPLIED MATHEMATICS"],
+
+        // --- Science / Sayansi ---
+        "SCIENCE": key === "SFNA" ? sfnaSci : key === "PSLE" ? ["SCIENCE AND TECHNOLOGY", "SAYANSI NA TEKNOLOJIA", "SCIENCE"] : ["PHYSICS", "BIOLOGY", "CHEMISTRY"],
+        "SAYANSI": key === "PSLE" ? ["SAYANSI NA TEKNOLOJIA", "SCIENCE AND TECHNOLOGY", "SAYANSI"] : sfnaSci,
+        "SCIENCE AND TECHNOLOGY": ["SCIENCE AND TECHNOLOGY", "SAYANSI NA TEKNOLOJIA", "SCIENCE", "SAYANSI"],
+        "SAYANSI NA TEKNOLOJIA": ["SAYANSI NA TEKNOLOJIA", "SCIENCE AND TECHNOLOGY", "SAYANSI", "SCIENCE"],
+        "SCI AND TECH": ["SCIENCE AND TECHNOLOGY", "SAYANSI NA TEKNOLOJIA"],
+        "SCI TECH": ["SCIENCE AND TECHNOLOGY", "SAYANSI NA TEKNOLOJIA"],
+        "SCIENCE TECHNOLOGY": ["SCIENCE AND TECHNOLOGY", "SAYANSI NA TEKNOLOJIA"],
+
+        // --- Geography, Environment, Arts & Sports ---
+        "GEOGRAPHY": key === "SFNA" ? sfnaGeoArts : ["GEOGRAPHY", "JIOGRAFIA"],
+        "GEOG": key === "SFNA" ? sfnaGeoArts : ["GEOGRAPHY", "JIOGRAFIA"],
+        "JIOGRAFIA": key === "SFNA" ? sfnaGeoArts : ["GEOGRAPHY", "JIOGRAFIA"],
+        "GEOGRAPHY AND ENVIRONMENT": key === "SFNA" ? sfnaGeoArts : ["GEOGRAPHY"],
+        "GEOGRAPHY ENVIRONMENT": key === "SFNA" ? sfnaGeoArts : ["GEOGRAPHY"],
+        "GEOGRAPHY AND ENVIRONMENT AND ARTS AND SPORTS": sfnaGeoArts,
+        "GEOGRAPHY AND ENVIRONMENT ARTS AND SPORTS": sfnaGeoArts,
+        "GEOGRAPHY ENVIRONMENT ARTS SPORTS": sfnaGeoArts,
+        "GEOGRAPHY AND ARTS": sfnaGeoArts,
+        "GEOGRAPHY AND SPORTS": sfnaGeoArts,
+        "GEO AND ARTS": sfnaGeoArts,
+        "JIOGRAFIA NA MAZINGIRA": sfnaGeoArts,
+        "JIOGRAFIA NA MAZINGIRA NA SANAA NA MICHEZO": sfnaGeoArts,
+        "JIOGRAFIA NA MAZINGIRA SANAA NA MICHEZO": sfnaGeoArts,
+        "JIOGRAFIA MAZINGIRA SANAA MICHEZO": sfnaGeoArts,
+        "ARTS AND SPORTS": key === "SFNA" ? sfnaGeoArts : ["FINE ART", "SPORT STUDIES", "SANAA NA MICHEZO"],
+        "ART AND SPORTS": key === "SFNA" ? sfnaGeoArts : ["FINE ART", "SPORT STUDIES", "SANAA NA MICHEZO"],
+        "ARTS AND SPORT": key === "SFNA" ? sfnaGeoArts : ["FINE ART", "SPORT STUDIES", "SANAA NA MICHEZO"],
+        "SPORTS AND ARTS": key === "SFNA" ? sfnaGeoArts : ["FINE ART", "SPORT STUDIES", "SANAA NA MICHEZO"],
+        "SANAA NA MICHEZO": key === "SFNA" ? sfnaGeoArts : ["FINE ART", "SPORT STUDIES"],
+        "MICHEZO NA SANAA": key === "SFNA" ? sfnaGeoArts : ["SPORT STUDIES", "FINE ART"],
+        "FINE ART": ["FINE ART", "FINE ARTS", "SANAA ZA UFUNDI"],
+        "FINE ARTS": ["FINE ART", "FINE ARTS", "SANAA ZA UFUNDI"],
+        "SANAA ZA UFUNDI": ["FINE ART", "FINE ARTS"],
+        "SPORT STUDIES": ["SPORT STUDIES", "SPORTS STUDIES", "PHYSICAL EDUCATION", "PE"],
+        "SPORTS STUDIES": ["SPORT STUDIES", "SPORTS STUDIES", "PHYSICAL EDUCATION"],
+        "PHYSICAL EDUCATION": ["PHYSICAL EDUCATION", "SPORT STUDIES"],
+        "PE": ["PHYSICAL EDUCATION", "SPORT STUDIES"],
+
+        // --- Social Studies, Vocational Skills, Civics & Moral ---
+        "SOCIAL STUDIES": ["SOCIAL STUDIES AND VOCATIONAL SKILLS", "MAARIFA YA JAMII NA STADI ZA KAZI", "SOCIAL STUDIES", "MAARIFA YA JAMII"],
+        "SST": ["SOCIAL STUDIES AND VOCATIONAL SKILLS", "MAARIFA YA JAMII NA STADI ZA KAZI", "SOCIAL STUDIES"],
+        "MAARIFA YA JAMII": ["MAARIFA YA JAMII NA STADI ZA KAZI", "SOCIAL STUDIES AND VOCATIONAL SKILLS", "MAARIFA YA JAMII", "SOCIAL STUDIES"],
+        "SOCIAL STUDIES AND VOCATIONAL SKILLS": ["SOCIAL STUDIES AND VOCATIONAL SKILLS", "MAARIFA YA JAMII NA STADI ZA KAZI"],
+        "MAARIFA YA JAMII NA STADI ZA KAZI": ["MAARIFA YA JAMII NA STADI ZA KAZI", "SOCIAL STUDIES AND VOCATIONAL SKILLS"],
+        "VOCATIONAL SKILLS": ["SOCIAL STUDIES AND VOCATIONAL SKILLS", "VOCATIONAL SKILLS", "STADI ZA KAZI"],
+        "V SKILLS": ["VOCATIONAL SKILLS", "SOCIAL STUDIES AND VOCATIONAL SKILLS"],
+        "STADI ZA KAZI": ["STADI ZA KAZI", "MAARIFA YA JAMII NA STADI ZA KAZI", "VOCATIONAL SKILLS"],
+        "CIVIC AND MORAL": ["CIVIC AND MORAL EDUCATION", "URAIA NA MAADILI", "CIVICS"],
+        "CIVIC AND MORAL EDUCATION": ["CIVIC AND MORAL EDUCATION", "URAIA NA MAADILI"],
+        "CME": ["CIVIC AND MORAL EDUCATION", "URAIA NA MAADILI"],
+        "URAIA NA MAADILI": ["URAIA NA MAADILI", "CIVIC AND MORAL EDUCATION"],
+        "CIVICS": ["CIVICS", "URAIA", "CIVIC AND MORAL EDUCATION"],
+        "CIV": ["CIVICS", "URAIA"],
+        "URAIA": ["URAIA", "CIVICS", "URAIA NA MAADILI"],
+
+        // --- History / Historia / Historia ya Tanzania na Maadili ---
+        "HISTORY": ["HISTORY", "HISTORIA"],
+        "HIST": ["HISTORY", "HISTORIA"],
+        "HISTORIA": key === "SFNA" || key === "PSLE" ? htmAliases : ["HISTORY", "HISTORIA", ...htmAliases],
+        "HISTORIA YA TANZANIA": htmAliases,
+        "HISTORIA NA MAADILI": htmAliases,
+        "HISTORIA YA TANZANIA NA MAADILI": htmAliases,
+        "HISTORY OF TANZANIA": htmAliases,
+        "HISTORY OF TANZANIA AND ETHICS": htmAliases,
+        "HISTORY OF TANZANIA AND MORALS": htmAliases,
+        "TANZANIA HISTORY AND MORALS": htmAliases,
+        "HTM": htmAliases,
+
+        // --- Languages & Literature ---
+        "ENGLISH": ["ENGLISH LANGUAGE", "ENGLISH", "LUGHA YA KIINGEREZA", "KIINGEREZA"],
+        "ENG": ["ENGLISH LANGUAGE", "ENGLISH"],
+        "KIINGEREZA": ["ENGLISH LANGUAGE", "ENGLISH", "KIINGEREZA"],
+        "LUGHA YA KIINGEREZA": ["ENGLISH LANGUAGE", "ENGLISH"],
+        "ENGLISH LANGUAGE": ["ENGLISH LANGUAGE", "ENGLISH"],
+        "LITERATURE": ["LITERATURE IN ENGLISH", "FASIHI YA KISWAHILI"],
+        "LIT": ["LITERATURE IN ENGLISH"],
+        "LIT IN ENGLISH": ["LITERATURE IN ENGLISH"],
+        "LITERATURE IN ENGLISH": ["LITERATURE IN ENGLISH", "FASIHI YA KIINGEREZA"],
+        "FASIHI YA KIINGEREZA": ["LITERATURE IN ENGLISH"],
+        "KISWAHILI": ["KISWAHILI", "LUGHA YA KISWAHILI", "SWAHILI"],
+        "KISW": ["KISWAHILI", "LUGHA YA KISWAHILI"],
+        "SWAHILI": ["KISWAHILI", "LUGHA YA KISWAHILI"],
+        "LUGHA YA KISWAHILI": ["KISWAHILI"],
+        "FASIHI": ["FASIHI YA KISWAHILI", "LITERATURE IN ENGLISH"],
+        "FASIHI YA KISWAHILI": ["FASIHI YA KISWAHILI"],
+        "KISWAHILI LITERATURE": ["FASIHI YA KISWAHILI"],
+        "FRENCH": ["FRENCH LANGUAGE", "FRENCH", "KIFARANSA", "LUGHA YA KIFARANSA"],
+        "KIFARANSA": ["FRENCH LANGUAGE", "FRENCH"],
+        "LUGHA YA KIFARANSA": ["FRENCH LANGUAGE", "FRENCH"],
+        "ARABIC": ["ARABIC LANGUAGE", "ARABIC", "LUGHA YA KIARABU", "KIARABU"],
+        "KIARABU": ["ARABIC LANGUAGE", "ARABIC", "LUGHA YA KIARABU"],
+        "LUGHA YA KIARABU": ["ARABIC LANGUAGE", "ARABIC", "LUGHA YA KIARABU"],
+        "CHINESE": ["CHINESE LANGUAGE", "CHINESE", "LUGHA YA KICHINA", "KICHINA"],
+        "KICHINA": ["CHINESE LANGUAGE", "CHINESE", "LUGHA YA KICHINA"],
+        "LUGHA YA KICHINA": ["CHINESE LANGUAGE", "CHINESE", "LUGHA YA KICHINA"],
+
+        // --- Secondary Sciences ---
+        "PHYSICS": ["PHYSICS", "FIZIKIA"],
+        "PHY": ["PHYSICS", "FIZIKIA"],
+        "FIZIKIA": ["PHYSICS", "FIZIKIA"],
+        "CHEMISTRY": ["CHEMISTRY", "KEMIA"],
+        "CHEM": ["CHEMISTRY", "KEMIA"],
+        "KEMIA": ["CHEMISTRY", "KEMIA"],
+        "BIOLOGY": ["BIOLOGY", "BIOLOJIA", "BAIOLOJIA"],
+        "BIO": ["BIOLOGY", "BIOLOJIA", "BAIOLOJIA"],
+        "BIOLOJIA": ["BIOLOGY", "BIOLOJIA"],
+        "BAIOLOJIA": ["BIOLOGY", "BAIOLOJIA"],
+
+        // --- Business, Commerce, Economics, General Studies ---
+        "BOOKKEEPING": ["BOOK KEEPING", "BOOKKEEPING", "UTUNZAJI WA HESABU"],
+        "BOOK KEEPING": ["BOOK KEEPING", "BOOKKEEPING", "UTUNZAJI WA HESABU"],
+        "BK": ["BOOK KEEPING", "BOOKKEEPING"],
+        "UTUNZAJI WA HESABU": ["BOOK KEEPING", "BOOKKEEPING"],
+        "COMMERCE": ["COMMERCE", "BIASHARA"],
+        "BIASHARA": ["COMMERCE", "BUSINESS STUDIES"],
+        "ACCOUNTANCY": ["ACCOUNTANCY", "UHASIBU"],
+        "ACCOUNTING": ["ACCOUNTANCY", "BOOK KEEPING"],
+        "UHASIBU": ["ACCOUNTANCY"],
+        "ECONOMICS": ["ECONOMICS", "UCHUMI"],
+        "ECON": ["ECONOMICS", "UCHUMI"],
+        "UCHUMI": ["ECONOMICS"],
+        "BUSINESS STUDIES": ["BUSINESS STUDIES", "MASOMO YA BIASHARA", "COMMERCE"],
+        "MASOMO YA BIASHARA": ["BUSINESS STUDIES", "COMMERCE"],
+        "GENERAL STUDIES": ["GENERAL STUDIES", "MAARIFA YA JUMLA", "GS"],
+        "GS": ["GENERAL STUDIES", "MAARIFA YA JUMLA"],
+        "MAARIFA YA JUMLA": ["GENERAL STUDIES"],
+
+        // --- ICT, Agriculture, Nutrition, Textiles, Religious ---
+        "ICT": ["INFORMATION AND COMPUTER STUDIES", "COMPUTER SCIENCE", "TEHAMA"],
+        "ICS": ["INFORMATION AND COMPUTER STUDIES", "COMPUTER SCIENCE"],
+        "IT": ["INFORMATION AND COMPUTER STUDIES", "COMPUTER SCIENCE"],
+        "COMPUTER": ["COMPUTER SCIENCE", "INFORMATION AND COMPUTER STUDIES", "TEHAMA"],
+        "COMPUTER STUDIES": ["INFORMATION AND COMPUTER STUDIES", "COMPUTER SCIENCE"],
+        "COMPUTER SCIENCE": ["COMPUTER SCIENCE", "INFORMATION AND COMPUTER STUDIES"],
+        "TEHAMA": ["INFORMATION AND COMPUTER STUDIES", "COMPUTER SCIENCE"],
+        "KOMPYUTA": ["INFORMATION AND COMPUTER STUDIES", "COMPUTER SCIENCE"],
+        "AGRICULTURE": ["AGRICULTURE", "KILIMO"],
+        "AGRIC": ["AGRICULTURE", "KILIMO"],
+        "KILIMO": ["AGRICULTURE"],
+        "FOOD AND NUTRITION": ["FOOD AND HUMAN NUTRITION", "FOOD AND NUTRITION", "LISHE"],
+        "FOOD AND HUMAN NUTRITION": ["FOOD AND HUMAN NUTRITION", "FOOD AND NUTRITION"],
+        "NUTRITION": ["FOOD AND HUMAN NUTRITION", "FOOD AND NUTRITION"],
+        "LISHE": ["FOOD AND HUMAN NUTRITION", "FOOD AND NUTRITION"],
+        "TEXTILE AND DRESSMAKING": ["TEXTILES AND GARMENT CONSTRUCTION", "TEXTILE AND DRESSMAKING"],
+        "TEXTILES": ["TEXTILES AND GARMENT CONSTRUCTION", "TEXTILE AND DRESSMAKING"],
+        "GARMENT CONSTRUCTION": ["TEXTILES AND GARMENT CONSTRUCTION"],
+        "USHONAJI": ["TEXTILES AND GARMENT CONSTRUCTION", "TEXTILE AND DRESSMAKING"],
+        "ISLAMIC KNOWLEDGE": ["ELIMU YA DINI YA KIISLAMU", "ISLAMIC KNOWLEDGE"],
+        "ISLAMIC RELIGION": ["ELIMU YA DINI YA KIISLAMU", "ISLAMIC KNOWLEDGE"],
+        "EDK": ["ELIMU YA DINI YA KIISLAMU", "ISLAMIC KNOWLEDGE"],
+        "ELIMU YA DINI YA KIISLAMU": ["ELIMU YA DINI YA KIISLAMU", "ISLAMIC KNOWLEDGE"],
+        "BIBLE KNOWLEDGE": ["BIBLE KNOWLEDGE", "ELIMU YA DINI YA KIKRISTO"],
+        "BK BIBLE": ["BIBLE KNOWLEDGE"],
+        "ELIMU YA DINI YA KIKRISTO": ["BIBLE KNOWLEDGE"]
     };
-    return [norm, ...(shared[norm] || [])];
+
+    const aliases = [norm, rawUp, ...(shared[norm] || [])];
+
+    // Dynamic bilingual keyword rules for combined primary/secondary titles
+    if (key === "SFNA" && (
+        (/JIOGRAFIA|GEOGRAPHY|MAZINGIRA|ENVIRONMENT/.test(norm) && /SANAA|ARTS?|MICHEZO|SPORTS?/.test(norm)) ||
+        /JIOGRAFIA NA MAZINGIRA|GEOGRAPHY AND ENVIRONMENT/.test(norm)
+    )) {
+        aliases.push(...sfnaGeoArts);
+    }
+    if (/HISTORIA/.test(norm) && /MAADILI|TANZANIA/.test(norm)) {
+        aliases.push(...htmAliases);
+    }
+    if (/SAYANSI|SCIENCE/.test(norm) && /TEKNOLOJIA|TECHNOLOGY/.test(norm)) {
+        aliases.push("SCIENCE AND TECHNOLOGY", "SAYANSI NA TEKNOLOJIA");
+    }
+    if (/MAARIFA/.test(norm) || (/SOCIAL/.test(norm) && /STUDIES|VOCATIONAL/.test(norm))) {
+        aliases.push("SOCIAL STUDIES AND VOCATIONAL SKILLS", "MAARIFA YA JAMII NA STADI ZA KAZI");
+    }
+    if (/URAIA|CIVIC/.test(norm) && /MAADILI|MORAL/.test(norm)) {
+        aliases.push("CIVIC AND MORAL EDUCATION", "URAIA NA MAADILI");
+    }
+
+    return [...new Set(aliases.filter(Boolean))];
 }
 
 function getNectaBlueprint(levelStr, subjectName, paperCode = null) {
@@ -2889,23 +3081,72 @@ function getNectaBlueprint(levelStr, subjectName, paperCode = null) {
     const examObj = nectaFormatsData.exams[examKey];
     if (!examObj || !Array.isArray(examObj.subjects)) return null;
 
+    const rawTrim = String(subjectName || "").trim().toUpperCase();
     const candidates = getNectaSubjectAliases(examKey, subjectName);
+    const candidateNames = (s) => [
+        s.name,
+        s.english_name,
+        s.swahili_name,
+        s.title,
+        s.code
+    ].filter(Boolean).map(normalizeNectaSubjectName);
+
     let subject = null;
 
-    for (const cand of candidates) {
-        subject = examObj.subjects.find(s => normalizeNectaSubjectName(s.name) === cand);
-        if (subject) break;
+    // 1. Exact subject code match (e.g. user types "A06", "04", "05", "031")
+    if (rawTrim) {
+        subject = examObj.subjects.find(s => String(s.code || "").trim().toUpperCase() === rawTrim);
     }
+
+    // 2. Exact normalized match against name / english_name / swahili_name
     if (!subject) {
         for (const cand of candidates) {
-            if (cand.length < 4) continue;
-            subject = examObj.subjects.find(s => {
-                const sn = normalizeNectaSubjectName(s.name);
-                return sn.includes(cand) || cand.includes(sn);
-            });
+            subject = examObj.subjects.find(s => candidateNames(s).includes(cand));
             if (subject) break;
         }
     }
+
+    // 3. Stop-word-stripped exact match (ignores "and", "na", "of", "ya", commas, "&")
+    if (!subject) {
+        const candTokenKeys = new Set(candidates.map(c => getNectaSubjectTokens(c).sort().join(" ")).filter(Boolean));
+        subject = examObj.subjects.find(s =>
+            candidateNames(s).some(nm => candTokenKeys.has(getNectaSubjectTokens(nm).sort().join(" ")))
+        );
+    }
+
+    // 4. Substring match on meaningful aliases
+    if (!subject) {
+        for (const cand of candidates) {
+            if (cand.length < 4) continue;
+            subject = examObj.subjects.find(s => candidateNames(s).some(sn => sn.includes(cand) || cand.includes(sn)));
+            if (subject) break;
+        }
+    }
+
+    // 5. Fuzzy token-overlap fallback (handles arbitrary word order / extra descriptive words)
+    if (!subject) {
+        let bestScore = 0;
+        let bestSub = null;
+        const allCandTokens = candidates.map(c => getNectaSubjectTokens(c)).filter(t => t.length > 0);
+        examObj.subjects.forEach(s => {
+            const subTokenLists = candidateNames(s).map(nm => getNectaSubjectTokens(nm)).filter(t => t.length > 0);
+            allCandTokens.forEach(ct => {
+                const ctSet = new Set(ct);
+                subTokenLists.forEach(st => {
+                    const overlap = st.filter(t => ctSet.has(t)).length;
+                    if (overlap === 0) return;
+                    const ratio = overlap / Math.min(ct.length, st.length);
+                    const score = overlap * 10 + ratio;
+                    if (ratio >= 0.5 && score > bestScore) {
+                        bestScore = score;
+                        bestSub = s;
+                    }
+                });
+            });
+        });
+        subject = bestSub;
+    }
+
     if (!subject) return null;
 
     let selectedPaper = null;
