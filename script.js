@@ -4372,33 +4372,80 @@ function translateNectaBlueprintLabel(text, isSw) {
     if (isSw) return String(text);
     let out = String(text);
     const exactPhrases = [
-        [/JIOGRAFIA\s+NA\s+MAZINGIRA\s*[:\-,]?\s*SANAA\s+NA\s+MICHEZO/gi, "GEOGRAPHY AND ENVIRONMENT & ARTS AND SPORTS"],
+        // Combined & official subject titles
+        [/JIOGRAFIA\s+NA\s+MAZINGIRA\s*[:\-,&]?\s*SANAA\s+NA\s+MICHEZO/gi, "GEOGRAPHY AND ENVIRONMENT & ARTS AND SPORTS"],
         [/JIOGRAFIA\s+NA\s+MAZINGIRA/gi, "GEOGRAPHY AND ENVIRONMENT"],
         [/SANAA\s+NA\s+MICHEZO/gi, "ARTS AND SPORTS"],
+        [/MICHEZO\s+NA\s+SANAA/gi, "SPORTS AND ARTS"],
         [/SAYANSI\s+NA\s+TEKNOLOJIA/gi, "SCIENCE AND TECHNOLOGY"],
-        [/\bSAYANSI\b/gi, "SCIENCE"],
-        [/\bHISABATI\b/gi, "MATHEMATICS"],
         [/MAARIFA\s+YA\s+JAMII\s+NA\s+STADI\s+ZA\s+KAZI/gi, "SOCIAL STUDIES AND VOCATIONAL SKILLS"],
         [/MAARIFA\s+YA\s+JAMII/gi, "SOCIAL STUDIES"],
         [/STADI\s+ZA\s+KAZI/gi, "VOCATIONAL SKILLS"],
         [/URAIA\s+NA\s+MAADILI/gi, "CIVIC AND MORAL EDUCATION"],
         [/HISTORIA\s+YA\s+TANZANIA\s+NA\s+MAADILI/gi, "HISTORY OF TANZANIA AND ETHICS"],
+        [/ELIMU\s+YA\s+DINI\s+YA\s+KIISLAMU/gi, "ISLAMIC KNOWLEDGE"],
+        [/ELIMU\s+YA\s+DINI\s+YA\s+KIKRISTO/gi, "BIBLE KNOWLEDGE"],
+        [/UTUNZAJI\s+WA\s+HESABU/gi, "BOOK KEEPING"],
+        [/MAARIFA\s+YA\s+JUMLA/gi, "GENERAL STUDIES"],
+        [/MASOMO\s+YA\s+BIASHARA/gi, "BUSINESS STUDIES"],
+        [/SANAA\s+ZA\s+UFUNDI/gi, "FINE ART"],
+        [/LUGHA\s+YA\s+KIINGEREZA/gi, "ENGLISH LANGUAGE"],
+        [/LUGHA\s+YA\s+KISWAHILI/gi, "KISWAHILI"],
+        [/LUGHA\s+YA\s+KIFARANSA/gi, "FRENCH LANGUAGE"],
+        [/LUGHA\s+YA\s+KIARABU/gi, "ARABIC LANGUAGE"],
+        [/LUGHA\s+YA\s+KICHINA/gi, "CHINESE LANGUAGE"],
+        [/FASIHI\s+YA\s+KIINGEREZA/gi, "LITERATURE IN ENGLISH"],
+        [/FASIHI\s+YA\s+KISWAHILI/gi, "KISWAHILI LITERATURE"],
+        // Common section & question-type labels
+        [/Jibu\s+maswali\s+yote\s+katika\s+sehemu\s+hii\.?/gi, "Answer all questions in this section."],
+        [/Jibu\s+maswali\s+yote\.?/gi, "Answer all questions."],
         [/Kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+kisanduku/gi, "Word Bank"],
         [/Majibu\s+mafupi:\s*kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+kisanduku/gi, "Word Bank"],
         [/Kuchagua\s+jibu\s+sahihi\s*\(A\s*[-–]\s*D\)/gi, "Multiple Choice (A–D)"],
         [/Kuchagua\s+jibu\s+sahihi\s*\(A\s*[-–]\s*E\)/gi, "Multiple Choice (A–E)"],
         [/Kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+machaguo\s*A\s*[-–]\s*D/gi, "Multiple Choice (A–D)"],
+        [/Kuchagua\s+jibu\s+sahihi\s+kutoka\s+katika\s+machaguo\s*A\s*[-–]\s*E/gi, "Multiple Choice (A–E)"],
         [/Kuchagua\s+jibu\s+sahihi/gi, "Multiple Choice"],
         [/Majibu\s+mafupi:\s*kutafsiri\s+picha\/michoro\/ramani/gi, "Map / Picture / Diagram Interpretation"],
         [/Majibu\s+mafupi:\s*kutafsiri\s+picha\/michoro/gi, "Picture / Diagram Interpretation"],
         [/Kutafsiri\s+picha\/michoro\/ramani/gi, "Map / Picture / Diagram Interpretation"],
         [/Kutafsiri\s+picha\/michoro/gi, "Picture / Diagram Interpretation"],
+        [/Kutafsiri\s+ramani/gi, "Map Interpretation"],
         [/Kuandika\s+majibu\s+mafupi/gi, "Short Answer"],
         [/Majibu\s+mafupi/gi, "Short Answer"],
         [/Kuoanisha\s+vipengele/gi, "Matching Items"],
         [/Kuoanisha/gi, "Matching Items"],
         [/Maswali\s+ya\s+insha/gi, "Essay Questions"],
-        [/\bInsha\b/gi, "Essay"]
+        [/\bInsha\b/gi, "Essay"],
+        [/\bSEHEMU\s+YA\s+KWANZA\b/gi, "SECTION A"],
+        [/\bSEHEMU\s+YA\s+PILI\b/gi, "SECTION B"],
+        [/\bSEHEMU\s+YA\s+TATU\b/gi, "SECTION C"],
+        [/\bSEHEMU\b/gi, "SECTION"],
+        [/\bUFAHAMU\b/gi, "COMPREHENSION"],
+        [/\bSARUFI\b/gi, "GRAMMAR"],
+        [/\bUTUNGAJI\b/gi, "COMPOSITION"],
+        [/\bFASIHI\b/gi, "LITERATURE"],
+        [/\bKUHESABU\b/gi, "ARITHMETIC"],
+        [/\bKUSOMA\b/gi, "READING"],
+        [/\bKUANDIKA\b/gi, "WRITING"],
+        [/\bSAYANSI\b/gi, "SCIENCE"],
+        [/\bHISABATI\b/gi, "MATHEMATICS"],
+        [/\bJIOGRAFIA\b/gi, "GEOGRAPHY"],
+        [/\bMAZINGIRA\b/gi, "ENVIRONMENT"],
+        [/\bHISTORIA\b/gi, "HISTORY"],
+        [/\bURAIA\b/gi, "CIVICS"],
+        [/\bMAADILI\b/gi, "MORALS"],
+        [/\bFIZIKIA\b/gi, "PHYSICS"],
+        [/\bKEMIA\b/gi, "CHEMISTRY"],
+        [/\bBIOLOJIA\b/gi, "BIOLOGY"],
+        [/\bBAIOLOJIA\b/gi, "BIOLOGY"],
+        [/\bBIASHARA\b/gi, "COMMERCE"],
+        [/\bUCHUMI\b/gi, "ECONOMICS"],
+        [/\bUHASIBU\b/gi, "ACCOUNTANCY"],
+        [/\bKILIMO\b/gi, "AGRICULTURE"],
+        [/\bLISHE\b/gi, "NUTRITION"],
+        [/\bSANAA\b/gi, "ARTS"],
+        [/\bMICHEZO\b/gi, "SPORTS"]
     ];
     exactPhrases.forEach(([re, rep]) => { out = out.replace(re, rep); });
     return out.trim();
@@ -4429,24 +4476,18 @@ function getOfficialExamHeaderName(examKey, bpTitle, isSw) {
     return (isSw ? mapSw[examKey] : mapEn[examKey]) || bpTitle || examKey || "EXAMINATION";
 }
 
-function renderMcqOptionsTable(options, examKey) {
+function renderMcqOptionsBlock(options, examKey) {
     const opts = Array.isArray(options) ? options : [];
     if (opts.length === 0) return "";
-    const hasLong = opts.some(o => String(o || "").length > 26);
-    const colsPerRow = hasLong ? 2 : (opts.length <= 5 ? opts.length : 3);
-    const colWidth = Math.floor(100 / colsPerRow);
-
-    let html = `<table style="width:100%;border-collapse:collapse;margin:3px 0 9px 0;font-size:10.5pt;border:1px solid #000;"><tbody>`;
-    for (let i = 0; i < opts.length; i += colsPerRow) {
-        html += `<tr>`;
-        for (let c = 0; c < colsPerRow; c++) {
-            const opt = opts[i + c];
-            html += `<td style="border:1px solid #000;padding:4px 6px;width:${colWidth}%;vertical-align:top;">${opt != null ? escapeHtmlText(opt) : "&nbsp;"}</td>`;
-        }
-        html += `</tr>`;
+    const hasLong = opts.some(o => String(o || "").length > 28);
+    if (hasLong) {
+        return `<div style="margin:3px 0 4px 20px;font-size:10.5pt;line-height:1.45;">` +
+            opts.map(opt => `<div style="margin-bottom:1px;">${escapeHtmlText(opt)}</div>`).join("") +
+            `</div>`;
     }
-    html += `</tbody></table>`;
-    return html;
+    return `<div style="margin:3px 0 4px 20px;font-size:10.5pt;line-height:1.5;">` +
+        opts.map(opt => `<span style="display:inline-block;margin-right:18px;">${escapeHtmlText(opt)}</span>`).join("") +
+        `</div>`;
 }
 
 function renderNectaExamHtml(bp, aiData, meta = {}) {
@@ -4606,7 +4647,7 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
         <div style="border-top:2px solid #000;border-bottom:2px solid #000;text-align:center;padding:5px 0;margin:18px 0 6px 0;page-break-after:avoid;">
             <span class="section-head" style="font-weight:bold;text-transform:uppercase;text-decoration:underline;font-size:12pt;display:inline;margin:0;">${escapeHtmlText(secTitleText)}</span>
         </div>
-        <div style="font-style:italic;font-size:10.5pt;margin-bottom:10px;">${escapeHtmlText(sec.instructions || lbl.sectionNote)}</div>`;
+        <div style="font-style:italic;font-size:10.5pt;margin-bottom:10px;">${escapeHtmlText(translateNectaBlueprintLabel(sec.instructions || "", isSw) || lbl.sectionNote)}</div>`;
 
         (sec.questions || []).forEach(qMeta => {
             const qNum = Number(qMeta.question_number);
@@ -4705,14 +4746,10 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
             } else if (layout === "mcq" && items.length > 0) {
                 items.forEach((it, idx) => {
                     const il = renderRomanOrAlpha(idx, it.label);
-                    html += `<table style="width:100%;border-collapse:collapse;margin:4px 0 0 0;font-size:11pt;border:1px solid #000;"><tbody>
-                        <tr>
-                            <td style="border:1px solid #000;padding:5px 6px;width:7%;text-align:center;vertical-align:top;font-weight:bold;">(${escapeHtmlText(il)})</td>
-                            <td style="border:1px solid #000;padding:5px 8px;width:81%;vertical-align:top;">${escapeHtmlText(it.prompt)}</td>
-                            <td style="border:1px solid #000;padding:5px 6px;width:12%;text-align:center;vertical-align:middle;font-weight:bold;white-space:nowrap;">( &nbsp;&nbsp; )</td>
-                        </tr>
-                    </tbody></table>`;
-                    html += renderMcqOptionsTable(it.options, bp.examKey);
+                    html += `<div style="margin:6px 0 8px 16px;font-size:11pt;line-height:1.45;page-break-inside:avoid;">
+                        <div><strong>(${escapeHtmlText(il)})</strong> ${escapeHtmlText(it.prompt)} <span style="float:right;font-weight:bold;white-space:nowrap;">( &nbsp;&nbsp;&nbsp; )</span></div>
+                        ${renderMcqOptionsBlock(it.options, bp.examKey)}
+                    </div>`;
                 });
             } else if (items.length > 0) {
                 items.forEach((it, idx) => {
@@ -4898,6 +4935,7 @@ You will populate the EXACT question slots of an official NECTA exam blueprint a
 - Match the exact class level (${level} / ${examKey}) and Tanzanian syllabus context.
 - For MCQ items, include option letter prefixes matching the specified range (${getExpectedMcqRange(examKey)}).
 - For matching questions, populate matching_list_a (items with labels like "i", "ii") and matching_list_b (options with labels like "A", "B", including 1-2 extra distractors), and list each correct letter in items[].answer.
+- Do NOT use HTML tables for multiple-choice options; return options as clean plain strings in items[].options.
 - For diagram/map questions, provide a clean monochrome inline <svg viewBox="0 0 360 220" width="360" height="220">...</svg> string in the svg field using crisp black strokes (#000) and white fills (#fff). For multi-picture questions (e.g., pictures A, B, C, D), populate panels: [{ "label": "A", "svg": "<svg ...>...</svg>" }, ...] instead.
 - For structured/short-answer sub-items, include optional marks (integer) and answer_lines (integer, e.g., 1, 2, or 3) on each item so exact mark labels and blank lines render automatically.
 - For single essay or long structured questions with no sub-items, populate sample_answer and marking_scheme.`;
