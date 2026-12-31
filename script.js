@@ -2807,14 +2807,25 @@ let nectaFormatsData = null;
 function mapLevelToNectaExam(levelStr) {
     const raw = String(levelStr || "").trim().toUpperCase();
     if (["SFNA", "PSLE", "FTNA", "CSEE", "ACSEE"].includes(raw)) return raw;
-    if (/^(CLASS|STD|STANDARD|DARASA)\s*[1-4]\b/.test(raw)) return "SFNA";
-    if (/^(CLASS|STD|STANDARD|DARASA)\s*[5-7]\b/.test(raw)) return "PSLE";
-    if (/^(FORM|KIDATO)\s*[12]\b/.test(raw)) return "FTNA";
-    if (/^(FORM|KIDATO)\s*[34]\b/.test(raw)) return "CSEE";
-    if (/^(FORM|KIDATO)\s*[56]\b/.test(raw)) return "ACSEE";
+    const isPrimary = /\b(CLASS|STD|STANDARD|GRADE|DARASA|PRY|PRIMARY)\b/.test(raw);
+    const isSecondary = /\b(FORM|KIDATO)\b/.test(raw);
+
+    if (isPrimary) {
+        if (/\b(1|2|3|4|I|II|III|IV|ONE|TWO|THREE|FOUR|KWANZA|PILI|TATU|NNE)\b/.test(raw)) return "SFNA";
+        if (/\b(5|6|7|V|VI|VII|FIVE|SIX|SEVEN|TANO|SITA|SABA)\b/.test(raw)) return "PSLE";
+        return "PSLE";
+    }
+    if (isSecondary) {
+        if (/\b(1|2|I|II|ONE|TWO|KWANZA|PILI)\b/.test(raw)) return "FTNA";
+        if (/\b(3|4|III|IV|THREE|FOUR|TATU|NNE)\b/.test(raw)) return "CSEE";
+        if (/\b(5|6|V|VI|FIVE|SIX|TANO|SITA)\b/.test(raw)) return "ACSEE";
+    }
     if (raw.includes("A-LEVEL") || raw.includes("ADVANCED")) return "ACSEE";
     if (raw.includes("O-LEVEL") || raw.includes("SECONDARY")) return "CSEE";
-    if (raw.includes("PRIMARY")) return "PSLE";
+    if (raw.includes("SFNA")) return "SFNA";
+    if (raw.includes("PSLE") || raw.includes("PRIMARY")) return "PSLE";
+    if (raw.includes("FTNA")) return "FTNA";
+    if (raw.includes("ACSEE")) return "ACSEE";
     return "CSEE";
 }
 
@@ -3917,7 +3928,12 @@ async function executeAI(mode) {
         const blueprintBlock = nectaBp
             ? formatNectaBlueprintForPrompt(nectaBp, topic)
             : (tieData ? `TIE COMPETENCES FOR ${subject} (${level}):\nMain: ${(tieData.mcomp || []).join("; ")}\nSpecific: ${(tieData.scomp || []).join("; ")}` : "");
-        const targetLanguage = nectaBp?.language === "sw" ? "Kiswahili" : "English";
+        const chosenLang = mode === 'exam' ? (document.getElementById('examLanguage')?.value || "auto") : "auto";
+        const targetLanguage = chosenLang === "sw"
+            ? "Kiswahili"
+            : (chosenLang === "en"
+                ? "English"
+                : (nectaBp?.language === "sw" ? "Kiswahili" : "English"));
 
         const examKey = nectaBp?.examKey || mapLevelToNectaExam(level);
         const styleGuide = mode === 'exam' ? getLevelExamStyleGuide(examKey, nectaBp?.subjectName || subject, level) : "";
