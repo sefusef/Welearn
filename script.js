@@ -2797,7 +2797,10 @@ let uploadedImagesArray = [];
 const video = document.getElementById('liveVideo');
 const tickOverlay = document.getElementById('tickOverlay');
 const cameraInput = document.getElementById('cameraInput');
-const NECTA_FORMATS_URL = 'necta_exam_formats.json';
+const NECTA_FORMATS_URL = 'https://raw.githubusercontent.com/sefusef/Welearn/main/necta_exam_formats.json';
+const NECTA_CACHE_KEY = 'necta_exam_formats_cache_v1';
+const NECTA_CACHE_TIME_KEY = 'necta_exam_formats_cache_ts_v1';
+const NECTA_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 let nectaFormatsData = null;
 
 // --- NECTA EXAM FORMATS & WEIGHTED COMPETENCE ENGINE ---
@@ -3046,9 +3049,39 @@ function unlockAllActionButtons() {
     if (sendChatBtn) sendChatBtn.disabled = false;
 }
 
-async function loadNectaFormats() {
+function markNectaReady(sourceLabel = "") {
     const statusDiv = document.getElementById('archiveStatus');
     const btn = document.getElementById('generateGuideBtn');
+    const examKeys = Object.keys(nectaFormatsData?.exams || {});
+    const totalSubjects = examKeys.reduce((sum, k) => sum + ((nectaFormatsData.exams[k]?.subjects || []).length), 0);
+
+    if (statusDiv) {
+        statusDiv.className = "text-emerald-600 font-bold text-sm";
+        statusDiv.innerText = `NECTA Blueprints Ready! (${examKeys.join(", ")} — ${totalSubjects} subjects${sourceLabel ? " • " + sourceLabel : ""})`;
+    }
+    if (btn) {
+        btn.disabled = false;
+        btn.className = "w-full bg-rose-600 text-white font-black py-4 rounded-2xl hover:bg-rose-800 transition shadow-lg";
+        btn.innerText = "Generate Strategic Teacher Guide";
+    }
+}
+
+async function loadNectaFormats(forceRefresh = false) {
+    const statusDiv = document.getElementById('archiveStatus');
+    const cachedRaw = localStorage.getItem(NECTA_CACHE_KEY);
+    const cachedTs = Number(localStorage.getItem(NECTA_CACHE_TIME_KEY) || 0);
+    const cacheIsFresh = cachedRaw && (Date.now() - cachedTs < NECTA_CACHE_TTL_MS);
+
+    if (!forceRefresh && cacheIsFresh) {
+        try {
+            nectaFormatsData = JSON.parse(cachedRaw);
+            markNectaReady("cached");
+            return;
+        } catch (e) {
+            console.warn("Invalid NECTA cache, re-fetching:", e);
+        }
+    }
+
     if (statusDiv) {
         statusDiv.className = "text-amber-500 font-bold text-sm";
         statusDiv.innerText = "Loading NECTA exam formats & competence weights...";
@@ -3059,20 +3092,22 @@ async function loadNectaFormats() {
         if (!response.ok) throw new Error(`HTTP ${response.status}: Could not load ${NECTA_FORMATS_URL}`);
         nectaFormatsData = await response.json();
 
-        const examKeys = Object.keys(nectaFormatsData.exams || {});
-        const totalSubjects = examKeys.reduce((sum, k) => sum + ((nectaFormatsData.exams[k]?.subjects || []).length), 0);
-
-        if (statusDiv) {
-            statusDiv.className = "text-emerald-600 font-bold text-sm";
-            statusDiv.innerText = `NECTA Blueprints Ready! (${examKeys.join(", ")} — ${totalSubjects} subjects)`;
+        try {
+            localStorage.setItem(NECTA_CACHE_KEY, JSON.stringify(nectaFormatsData));
+            localStorage.setItem(NECTA_CACHE_TIME_KEY, String(Date.now()));
+        } catch (storageErr) {
+            console.warn("Could not cache NECTA JSON in localStorage:", storageErr);
         }
 
-        if (btn) {
-            btn.disabled = false;
-            btn.className = "w-full bg-rose-600 text-white font-black py-4 rounded-2xl hover:bg-rose-800 transition shadow-lg";
-            btn.innerText = "Generate Strategic Teacher Guide";
-        }
+        markNectaReady();
     } catch (err) {
+        if (cachedRaw) {
+            try {
+                nectaFormatsData = JSON.parse(cachedRaw);
+                markNectaReady("offline cache");
+                return;
+            } catch (_) {}
+        }
         console.warn("NECTA JSON load error:", err);
         if (statusDiv) {
             statusDiv.className = "text-rose-600 font-bold text-sm";
