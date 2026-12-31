@@ -4322,9 +4322,43 @@ function buildCompactSlotListForPrompt(bp) {
 }
 
 function renderRomanOrAlpha(idx, fallbackLabel) {
-    if (fallbackLabel && String(fallbackLabel).trim()) return String(fallbackLabel).trim();
+    if (fallbackLabel && String(fallbackLabel).trim()) {
+        return String(fallbackLabel).trim().replace(/^\(+|\)+$/g, "").replace(/\.$/, "").trim();
+    }
     const romans = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
     return romans[idx] || String(idx + 1);
+}
+
+function stripRedundantSectionPrefix(stem) {
+    return String(stem || "").replace(/^\s*(?:SECTION|SEHEMU)\s+[A-Z]\s*[:\-–]?\s*[^.]*\.\s*/i, "").replace(/^\s*(?:SECTION|SEHEMU)\s+[A-Z]\s*(?:\([^)]*\))?\s*[:\-–]?\s*/i, "").trim();
+}
+
+function findMissingNectaQuestions(bp, aiData) {
+    const aiMap = new Map();
+    (aiData?.questions || []).forEach(q => {
+        if (q && q.question_number != null) aiMap.set(Number(q.question_number), q);
+    });
+    const missing = [];
+    (bp?.examFormat?.sections || []).forEach(sec => {
+        (sec.questions || []).forEach(qMeta => {
+            const qNum = Number(qMeta.question_number);
+            const qAi = aiMap.get(qNum);
+            const layout = classifyNectaQuestionLayout(qMeta, bp.subjectName, bp.examKey);
+            if (!qAi) {
+                missing.push({ sec, qMeta, layout, reason: "missing" });
+                return;
+            }
+            const items = Array.isArray(qAi.items) ? qAi.items : [];
+            const hasMatching = Array.isArray(qAi.matching_list_a) && qAi.matching_list_a.length > 0;
+            const hasSample = Boolean((qAi.sample_answer || "").trim());
+            if (layout === "matching" && !hasMatching) {
+                missing.push({ sec, qMeta, layout, reason: "empty_matching" });
+            } else if (layout !== "matching" && items.length === 0 && !hasSample) {
+                missing.push({ sec, qMeta, layout, reason: "empty_items" });
+            }
+        });
+    });
+    return missing;
 }
 
 function formatMarkLabel(val, isSw) {
@@ -4377,7 +4411,8 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
     const institutionTitle = (meta.title || bp.examTitle || "").trim();
     const officialExamName = getOfficialExamHeaderName(bp.examKey, bp.examTitle, isSw);
     const levelLabel = meta.level || bp.examKey || "";
-    const duration = bp.examFormat?.duration_standard || bp.examFormat?.duration || "1:30 Hours";
+    const rawDuration = String(bp.examFormat?.duration_standard || bp.examFormat?.duration || "1:30 Hours").trim();
+    const duration = /^\d+:\d{2}$/.test(rawDuration) ? `${rawDuration} ${isSw ? "Saa" : "Hours"}` : rawDuration;
     const sections = bp.examFormat?.sections || [];
 
     const sectionMarkSum = sections.reduce((acc, s) => acc + (Number(s.total_marks) || 0), 0);
@@ -4539,7 +4574,7 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
             const panels = Array.isArray(qAi.panels) ? qAi.panels.filter(p => sanitizeSvgMarkup(p?.svg)) : [];
 
             html += `<div class="question-block" data-q-num="${qNum}" data-layout="${escapeHtmlText(layout)}" style="margin:12px 0 14px 0;page-break-inside:avoid;">`;
-            html += `<div style="font-size:11.5pt;font-weight:bold;margin-bottom:6px;line-height:1.4;">${qNum}. ${escapeHtmlText(qAi.stem || qMeta.description || qMeta.label || "")}${qMarks !== "" ? ` <span style="font-size:10pt;font-weight:bold;">${escapeHtmlText(formatMarkLabel(qMarks, isSw))}</span>` : ""}</div>`;
+            html += `<div style="font-size:11.5pt;font-weight:bold;margin-bottom:6px;line-height:1.4;">${qNum}. ${escapeHtmlText(stripRedundantSectionPrefix(qAi.stem) || qMeta.description || qMeta.label || "")}${qMarks !== "" ? ` <span style="font-size:10pt;font-weight:bold;">${escapeHtmlText(formatMarkLabel(qMarks, isSw))}</span>` : ""}</div>`;
 
             if (qAi.passage) {
                 html += `<div style="margin:6px 0 8px 16px;padding:8px 12px;border:1px solid #000;font-style:italic;font-size:11pt;line-height:1.5;">${escapeHtmlText(qAi.passage)}</div>`;
@@ -4663,7 +4698,7 @@ function renderNectaExamHtml(bp, aiData, meta = {}) {
                 msBody = `<div>${escapeHtmlText(qAi.sample_answer || qAi.marking_scheme || "")}${qAi.sample_answer && qAi.marking_scheme ? `<div style="margin-top:3px;font-size:10pt;"><em>${escapeHtmlText(qAi.marking_scheme)}</em></div>` : ""}</div>`;
             }
             const perItemNote = qMeta.marks_per_item != null
-                ? `<br><span style="font-size:9pt;font-weight:normal;">(${escapeHtmlText(qMeta.marks_per_item)} ${isSw ? "alama kila moja" : "mark each"})</span>`
+                ? `<br><span style="font-size:9pt;font-weight:normal;">(${escapeHtmlText(qMeta.marks_per_item)} ${isSw ? "alama kila moja" : (Number(qMeta.marks_per_item) === 1 ? "mark each" : "marks each")})</span>`
                 : "";
             markingRows.push({
                 qNum,
@@ -4834,6 +4869,44 @@ Return ONLY valid JSON matching the schema, with one entry in "questions" for ev
             const rawJson = await callGeminiAPI([{ parts: jsonParts }], jsonSystemRole, buildNectaExamJsonSchema(), "application/json");
             try {
                 const parsed = parseAiJsonResponse(rawJson);
+                if (!Array.isArray(parsed.questions)) parsed.questions = [];
+
+                // If the model dropped any questions or left items[] empty (common on Flash-Lite),
+                // fetch ONLY the missing slots in a compact follow-up call.
+                const missingSlots = findMissingNectaQuestions(nectaBp, parsed);
+                if (missingSlots.length > 0) {
+                    statusLabel.innerText = `W is completing ${missingSlots.length} missing question(s)...`;
+                    const missingDesc = missingSlots.map(m => {
+                        const q = m.qMeta;
+                        const parts = [`Q${q.question_number}`, `type=${q.type}`, `layout=${m.layout}`];
+                        if (q.items_count != null) parts.push(`items_count=${q.items_count}`);
+                        if (q.marks_per_item != null) parts.push(`marks_per_item=${q.marks_per_item}`);
+                        if (q.total_marks != null) parts.push(`total_marks=${q.total_marks}`);
+                        if (m.layout === "mcq") parts.push(`options=${getExpectedMcqRange(examKey)}`);
+                        return `- ${parts.join(" | ")}${q.description ? " — " + q.description : ""}`;
+                    }).join("\n");
+
+                    const patchPrompt = `You omitted or left empty the following question(s) for ${nectaBp.subjectName} (${level} / ${examKey}, Language: ${targetLanguage}).
+Populate EVERY ONE of these question numbers COMPLETELY with all sub-items (items[]), answers, word_bank (for word_box), matching lists (for matching), and simple monochrome SVG (for diagram/map/picture).
+Do NOT skip any item. Return valid JSON matching the schema with only these question numbers:
+${missingDesc}`;
+                    try {
+                        const patchRaw = await callGeminiAPI([{ parts: [{ text: patchPrompt }] }], jsonSystemRole, buildNectaExamJsonSchema(), "application/json");
+                        const patchParsed = parseAiJsonResponse(patchRaw);
+                        if (Array.isArray(patchParsed.questions)) {
+                            const mergedMap = new Map(parsed.questions.map(q => [Number(q.question_number), q]));
+                            patchParsed.questions.forEach(pq => {
+                                if (pq && pq.question_number != null) {
+                                    mergedMap.set(Number(pq.question_number), pq);
+                                }
+                            });
+                            parsed.questions = Array.from(mergedMap.values()).sort((a, b) => Number(a.question_number) - Number(b.question_number));
+                        }
+                    } catch (patchErr) {
+                        console.warn("NECTA missing-slot completion failed:", patchErr);
+                    }
+                }
+
                 cleanResponse = renderNectaExamHtml(nectaBp, parsed, { title, level, language: targetLanguage });
             } catch (parseErr) {
                 console.warn("NECTA JSON parse failed, falling back to HTML mode:", parseErr);
