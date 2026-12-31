@@ -2968,6 +2968,52 @@ function searchNectaTopicMatches(topicQuery, examKeyFilter = null) {
     return matches.sort((a, b) => b.score - a.score || (b.weight || 0) - (a.weight || 0));
 }
 
+function getLevelExamStyleGuide(examKey, subjectName, levelLabel) {
+    const subUp = String(subjectName || "").toUpperCase();
+    const isMath = subUp.includes("MATH") || subUp.includes("HISABATI");
+    const isSw = subUp.includes("KISWAHILI") || subUp.includes("HISTORIA YA TANZANIA") || examKey === "SFNA";
+
+    const headerTitle = {
+        "SFNA": "STANDARD FOUR NATIONAL ASSESSMENT",
+        "PSLE": "PRIMARY SCHOOL LEAVING EXAMINATION",
+        "FTNA": "FORM TWO NATIONAL ASSESSMENT",
+        "CSEE": "CERTIFICATE OF SECONDARY EDUCATION EXAMINATION",
+        "ACSEE": "ADVANCED CERTIFICATE OF SECONDARY EDUCATION EXAMINATION"
+    }[examKey] || `${String(levelLabel || "").toUpperCase()} EXAMINATION`;
+
+    const levelRules = {
+        "SFNA": "Target age 9–10 (Std 1–4). Use short, clear sentences and familiar Tanzanian school, home, village, and garden examples. Multiple-choice items use 4 options (A–D).",
+        "PSLE": "Target age 12–13 (Std 5–7). Use realistic everyday Tanzanian scenarios (e.g., pupils doing an experiment, a farmer, a mother visiting a clinic, village leaders). Multiple-choice items use 5 options (A–E). Include conceptual application items, not just rote definitions.",
+        "FTNA": "Target Form 1–2. Use clear lower-secondary academic tone, proper definitions, structured explanations, and step-by-step calculations with SI units. Multiple-choice items use 4 options (A–D).",
+        "CSEE": "Target Form 3–4 (O-Level). Use formal NECTA analytical command verbs (explain, distinguish, analyse, evaluate, calculate, derive). Mix recall, application, and problem-solving items. Multiple-choice items use 4 options (A–D).",
+        "ACSEE": "Target Form 5–6 (A-Level). Use advanced, rigorous academic language, multi-step proofs/derivations, case evaluation, and structured essay prompts with clear mark allocations."
+    }[examKey] || "Match vocabulary and cognitive difficulty strictly to the selected class level.";
+
+    const layoutTemplate = isMath
+        ? `MATHEMATICS TABLE LAYOUT:
+- Put question items inside a clean HTML table with 3 columns: <th>No.</th><th>Question</th><th>Working Space</th> (giving wide blank cells in Working Space for pupils to solve).
+- Show vertical arithmetic, fractions with <sup>/<sub> or clean HTML fraction tables, Roman numerals, sequences, money (Tsh./sh.), time, perimeter/area/volume, or statistics pictographs/tables where appropriate.
+- Include monochrome inline <svg> diagrams (e.g., shapes, angles, clocks, abacus, number lines) with clear labels.`
+        : `STANDARD NECTA PRINT LAYOUT:
+- Top centered official header:
+  THE UNITED REPUBLIC OF TANZANIA
+  MINISTRY OF EDUCATION, SCIENCE AND TECHNOLOGY
+  ${headerTitle}
+  (Subject Code & Subject Name) | Time | Year / Class
+- Numbered "Instructions" section matching NECTA phrasing (number of sections, total questions, answer all vs. choice, blue/black pen or HB pencil rules, no unauthorized materials).
+- Multiple Choice: Clean vertical/aligned options (no messy raw bullets).
+- Matching Items: 3-column HTML table: <th>List A</th><th>Answers</th><th>List B</th> with (   ) answer slots.
+- Choose-from-Box Items: A bordered HTML word-bank table above numbered (i)–(v) blank lines.
+- Short Answer / Comprehension / Structured: Clean numbered items with realistic blank answer lines (_____________) or marks in brackets e.g. (2 marks).
+- Picture / Map / Diagram / Practical Interpretation: Include clean monochrome inline <svg> drawings with letter labels (A, B, C, D) directly inside the question.`;
+
+    return `EXACT NECTA HEADER & LEVEL STYLE PROFILE:
+- Official Exam Title: ${isSw ? headerTitle : headerTitle}
+- Level Calibration: ${levelRules}
+${layoutTemplate}
+- Authentic Tanzanian Context: Use familiar Tanzanian names, places, institutions, currency (Tsh./sh.), and curriculum terms naturally.`;
+}
+
 function formatNectaBlueprintForPrompt(bp, topicFilter = "") {
     if (!bp) return "";
     const lines = [];
@@ -3008,8 +3054,16 @@ function formatNectaBlueprintForPrompt(bp, topicFilter = "") {
         if (ef.calculator_allowed) lines.push(`- Calculator: ${ef.calculator_allowed}`);
         if (Array.isArray(ef.sections)) {
             ef.sections.forEach(sec => {
-                const qTypes = Array.from(new Set((sec.questions || []).map(q => `${q.label || q.type} (${q.total_marks}m)`))).join(", ");
-                lines.push(`- Section ${sec.section}: ${sec.total_questions ?? sec.questions?.length ?? 0} Qs, ${sec.total_marks ?? "-"} marks${qTypes ? " — " + qTypes : ""}`);
+                const title = sec.section_title ? ` (${sec.section_title})` : "";
+                lines.push(`- Section ${sec.section}${title}: ${sec.total_questions ?? sec.questions?.length ?? 0} Qs, ${sec.total_marks ?? "-"} marks`);
+                (sec.questions || []).forEach(q => {
+                    const countPart = q.items_count ? `${q.items_count} items` : "1 question";
+                    const unitMark = q.marks_per_item !== undefined
+                        ? ` × ${q.marks_per_item}m`
+                        : (q.marks_per_question !== undefined ? ` × ${q.marks_per_question}m` : "");
+                    const descPart = q.description ? ` — ${q.description}` : "";
+                    lines.push(`  • Q${q.question_number}: ${q.label || q.type} | ${countPart}${unitMark} = ${q.total_marks} marks${descPart}`);
+                });
             });
         }
     }
@@ -3855,6 +3909,9 @@ async function executeAI(mode) {
         const topic = (mode === 'exam' ? document.getElementById('examTopic')?.value : document.getElementById('noteTopic')?.value) || "General";
         const level = (mode === 'exam' ? document.getElementById('examGrade')?.value : document.getElementById('noteLevel')?.value) || "Form";
         const subject = document.getElementById('examSubject')?.value || "General";
+        if (!nectaFormatsData) {
+            await loadNectaFormats();
+        }
         const nectaBp = getNectaBlueprint(level, subject);
         const tieData = getClassroomCompetences(subject);
         const blueprintBlock = nectaBp
@@ -3862,16 +3919,35 @@ async function executeAI(mode) {
             : (tieData ? `TIE COMPETENCES FOR ${subject} (${level}):\nMain: ${(tieData.mcomp || []).join("; ")}\nSpecific: ${(tieData.scomp || []).join("; ")}` : "");
         const targetLanguage = nectaBp?.language === "sw" ? "Kiswahili" : "English";
 
-        const systemRole = `You are a Tanzanian NECTA Examination & Curriculum Architect.
-CRITICAL:
-1. DO NOT use markdown like asterisks or hashtags.
-2. Format your response as HTML and CSS only.
-3. Section Headings MUST be: <span class="section-head">SECTION X: TITLE</span>.
-4. Write strictly in ${targetLanguage} (matching the official NECTA subject language).`;
+        const examKey = nectaBp?.examKey || mapLevelToNectaExam(level);
+        const styleGuide = mode === 'exam' ? getLevelExamStyleGuide(examKey, nectaBp?.subjectName || subject, level) : "";
+
+        const systemRole = `You are a Senior Tanzanian NECTA Examination & Curriculum Architect.
+CRITICAL OUTPUT RULES (FOLLOW STRICTLY EVEN ON FAST/LITE MODELS):
+1. Return clean, print-ready HTML and inline CSS ONLY (no markdown symbols like **, ##, or \`\`\`).
+2. Use a classic black-and-white NECTA exam paper design: Times New Roman/serif font, crisp borders, centered header block, clean tables, and generous whitespace.
+3. Section Headings MUST use: <span class="section-head">SECTION X (XX Marks)</span>.
+4. Write strictly in ${targetLanguage} (matching the official NECTA subject language).
+5. Verify your math: the sum of all item/question marks MUST equal the exact NECTA total_marks.`;
 
         let promptText = "";
         if (mode === 'exam') {
-            promptText = `Act as a Senior NECTA Examiner.\n\n${blueprintBlock}\n\nGenerate a complete exam titled "${title}" for Subject: ${subject}, Class/Level: ${level}, Target Topic: ${topic}.\nFollow the official NECTA section structure, total marks, question counts, and percentage weights above. Include a detailed Marking Scheme at the end. Write in ${targetLanguage}. NO MARKDOWN (** or ##).`;
+            promptText = `Generate an authentic, print-ready NECTA examination paper titled "${title}" for:
+- Subject: ${nectaBp?.subjectName || subject} (Code: ${nectaBp?.subjectCode || ""})
+- Class / Level: ${level} (${examKey})
+- Focus Topic (if specified): ${topic}
+
+${blueprintBlock}
+
+${styleGuide}
+
+STRICT COMPLIANCE CHECKLIST (DO NOT SKIP ANY ITEM):
+1. Use ONLY the exact sections in the NECTA Official Blueprint above — do NOT add, skip, or rename sections (NEVER create extra sections like D or E).
+2. Generate EVERY single question number (Q1, Q2, ... up to the final question) with its EXACT question type, EXACT item count, and EXACT marks per item/question shown above.
+3. For every MCQ, follow the exact option letter range from the blueprint/level guide (e.g., A–D for SFNA/FTNA/CSEE, A–E for PSLE). Make distractors plausible.
+4. Distribute questions across the listed specific competencies or syllabus topics proportionally to their percentage_weight. If a Target Topic is specified (other than "General"), emphasize it inside the weighted structure without breaking the official section layout.
+5. After the end of the exam paper, insert <div style="page-break-before: always;"></div> followed by a complete, concise MARKING SCHEME listing the exact correct answer and marks for every single question/item (do NOT label the marking scheme as Section D or E).
+6. Output valid HTML only. NO markdown (** or ##).`;
         } else if (mode === 'notes') {
             promptText = `Generate structured, classroom-ready teaching notes aligned with the official NECTA & TIE blueprint below.\n\n${blueprintBlock}\n\nLevel: ${level}, Subject: ${subject}, Topic: ${topic}, Sub-topics: ${sub}.\nGive extra depth to higher-weight competences/topics. Organise as Topic, Subtopic, Meaning, Key Points, and Worked Examples using HTML (<h3>, <ul>, <li>, <table>), and end with NECTA-style practice exercises. Write in ${targetLanguage}.`;
         } else if (mode === 'solve') {
