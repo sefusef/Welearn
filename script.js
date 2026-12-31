@@ -3270,11 +3270,18 @@ ${layoutTemplate}
 - Authentic Tanzanian Context: Use familiar Tanzanian names, places, institutions, currency (Tsh./sh.), and curriculum terms naturally.`;
 }
 
-function formatNectaBlueprintForPrompt(bp, topicFilter = "") {
+function formatNectaBlueprintForPrompt(bp, topicFilter = "", isSwOverride = null) {
     if (!bp) return "";
+    const isSw = isSwOverride === null ? (bp.language === "sw") : Boolean(isSwOverride);
+    const tr = (s) => translateNectaBlueprintLabel(s, isSw);
     const lines = [];
-    lines.push(`NECTA OFFICIAL BLUEPRINT: ${bp.examKey} — ${bp.subjectName} (${bp.paperCode}${bp.paperName !== bp.subjectName ? " " + bp.paperName : ""})`);
-    lines.push(`Official Language: ${bp.language === "sw" ? "Kiswahili" : "English"}`);
+    const dispSubj = tr(bp.subjectName);
+    const dispPaper = tr(bp.paperName);
+    lines.push(`NECTA OFFICIAL BLUEPRINT: ${bp.examKey} — ${dispSubj} (${bp.paperCode}${dispPaper !== dispSubj ? " " + dispPaper : ""})`);
+    lines.push(`Exam Language: ${isSw ? "Kiswahili" : "English"}`);
+    if (!isSw && bp.language === "sw") {
+        lines.push(`IMPORTANT: Translate all syllabus concepts below into English. Do NOT output any Kiswahili words anywhere in the exam paper, question stems, options, tables, or marking scheme.`);
+    }
 
     if (bp.mainCompetencies.length > 0) {
         lines.push("\nMAIN COMPETENCIES:");
@@ -3306,24 +3313,31 @@ function formatNectaBlueprintForPrompt(bp, topicFilter = "") {
         const ef = bp.examFormat;
         lines.push(`\nEXAM PAPER FORMAT:`);
         lines.push(`- Duration: ${ef.duration_standard || "N/A"} | Total Marks: ${ef.total_marks ?? "N/A"} | Total Questions: ${ef.total_questions ?? "N/A"} | Answer: ${ef.questions_to_answer ?? ef.total_questions ?? "all"}`);
-        if (ef.instructions) lines.push(`- Instructions: ${ef.instructions}`);
+        if (ef.instructions) lines.push(`- Instructions: ${tr(ef.instructions)}`);
         if (ef.calculator_allowed) lines.push(`- Calculator: ${ef.calculator_allowed}`);
         if (Array.isArray(ef.sections)) {
             ef.sections.forEach(sec => {
-                const title = sec.section_title ? ` (${sec.section_title})` : "";
+                const secTitle = sec.section_title ? tr(sec.section_title) : "";
+                const title = secTitle ? ` (${secTitle})` : "";
                 lines.push(`- Section ${sec.section}${title}: ${sec.total_questions ?? sec.questions?.length ?? 0} Qs, ${sec.total_marks ?? "-"} marks`);
                 (sec.questions || []).forEach(q => {
                     const countPart = q.items_count ? `${q.items_count} items` : "1 question";
                     const unitMark = q.marks_per_item !== undefined
                         ? ` × ${q.marks_per_item}m`
                         : (q.marks_per_question !== undefined ? ` × ${q.marks_per_question}m` : "");
-                    const descPart = q.description ? ` — ${q.description}` : "";
-                    lines.push(`  • Q${q.question_number}: ${q.label || q.type} | ${countPart}${unitMark} = ${q.total_marks} marks${descPart}`);
+                    const totalM = q.total_marks !== undefined ? ` = ${q.total_marks}m` : "";
+                    const lbl = tr(q.label || q.type || "");
+                    const desc = q.description ? ` — ${tr(q.description)}` : "";
+                    lines.push(`  • Q${q.question_number}: ${lbl} (${countPart}${unitMark}${totalM})${desc}`);
                 });
             });
         }
     }
 
+    if (bp.competencies && bp.competencies.length > 0 && bp.specificCompetencies.length === 0) {
+        lines.push("\nSYLLABUS COMPETENCIES:");
+        bp.competencies.forEach(c => lines.push(`- ${c}`));
+    }
     return lines.join("\n");
 }
 
@@ -5049,15 +5063,17 @@ async function executeAI(mode) {
         }
         const nectaBp = getNectaBlueprint(level, subject);
         const tieData = getClassroomCompetences(subject);
-        const blueprintBlock = nectaBp
-            ? formatNectaBlueprintForPrompt(nectaBp, topic)
-            : (tieData ? `TIE COMPETENCES FOR ${subject} (${level}):\nMain: ${(tieData.mcomp || []).join("; ")}\nSpecific: ${(tieData.scomp || []).join("; ")}` : "");
         const chosenLang = mode === 'exam' ? (document.getElementById('examLanguage')?.value || "auto") : "auto";
         const targetLanguage = chosenLang === "sw"
             ? "Kiswahili"
             : (chosenLang === "en"
                 ? "English"
                 : (nectaBp?.language === "sw" ? "Kiswahili" : "English"));
+        const isSwTarget = targetLanguage === "Kiswahili";
+        const displaySubjectForPrompt = nectaBp ? translateNectaBlueprintLabel(nectaBp.subjectName, isSwTarget) : subject;
+        const blueprintBlock = nectaBp
+            ? formatNectaBlueprintForPrompt(nectaBp, topic, isSwTarget)
+            : (tieData ? `TIE COMPETENCES FOR ${subject} (${level}):\nMain: ${(tieData.mcomp || []).join("; ")}\nSpecific: ${(tieData.scomp || []).join("; ")}` : "");
 
         const examKey = nectaBp?.examKey || mapLevelToNectaExam(level);
         const styleGuide = mode === 'exam' ? getLevelExamStyleGuide(examKey, nectaBp?.subjectName || subject, level) : "";
@@ -5073,7 +5089,7 @@ CRITICAL OUTPUT RULES (FOLLOW STRICTLY EVEN ON FAST/LITE MODELS):
         let promptText = "";
         if (mode === 'exam') {
             promptText = `Generate an authentic, print-ready NECTA examination paper titled "${title}" for:
-- Subject: ${nectaBp?.subjectName || subject} (Code: ${nectaBp?.subjectCode || ""})
+- Subject: ${displaySubjectForPrompt} (Code: ${nectaBp?.subjectCode || ""})
 - Class / Level: ${level} (${examKey})
 - Focus Topic (if specified): ${topic}
 
@@ -5103,7 +5119,7 @@ STRICT COMPLIANCE CHECKLIST (DO NOT SKIP ANY ITEM):
 You will populate the EXACT question slots of an official NECTA exam blueprint as valid JSON ONLY.
 - Do NOT add, remove, merge, or renumber any question.
 - EVERY question (including word_box, matching, map, picture, and diagram questions) MUST include a non-empty items array with all sub-questions (prompt + answer) matching items_count.
-- Write ALL text (instructions, stems, options, word banks, answers, marking points) strictly in ${targetLanguage}.
+- Write ALL text (instructions, question stems, passages, options, word banks, matching columns, answers, marking points) strictly in ${targetLanguage}. When Language is English, NEVER output any Kiswahili words in question stems or labels — even for subjects like Science, Mathematics, Geography, History, or Arabic.
 - Match the exact class level (${level} / ${examKey}) and Tanzanian syllabus context.
 - For MCQ items, include option letter prefixes matching the specified range (${getExpectedMcqRange(examKey)}).
 - For matching questions, populate matching_list_a (items with labels like "i", "ii") and matching_list_b (options with labels like "A", "B", including 1-2 extra distractors), and list each correct letter in items[].answer.
@@ -5114,7 +5130,7 @@ You will populate the EXACT question slots of an official NECTA exam blueprint a
 
             const jsonPrompt = `Generate authentic NECTA exam content for:
 - Title: ${title}
-- Subject: ${nectaBp.subjectName} (Code: ${nectaBp.subjectCode || ""})
+- Subject: ${displaySubjectForPrompt} (Code: ${nectaBp.subjectCode || ""})
 - Class / Level: ${level} (${examKey})
 - Focus Topic: ${topic}
 - Language: ${targetLanguage}
