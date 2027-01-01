@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01T11:42:00.094980+00:00",
+  "updated_at": "2027-01-01T19:03:37.797635+00:00",
   "max_items_per_source": 3,
-  "newly_detected_count": 6,
+  "newly_detected_count": 3,
   "live_football": [
     {
       "id": "401879182",
@@ -412,6 +412,59 @@
   ],
   "new_updates": [
     {
+      "heading": "Government accuses Houthis of shelling mosque in Yemen’s Taiz",
+      "body": "Government accuses Houthis of shelling mosque in Yemen’s Taiz\n\nYemen’s army says it has launched a counterattack in Mashraa and Hadnan, in the mountains overlooking Taiz.\n\nShelling has hit a mosque in the besieged Yemeni city of Taiz and wounded three civilians, local authorities say, as fighting intensifies between government forces and the Houthis in the mountains south of the city.\n\nThe government-affiliated Siege Affairs Office in Taiz accused the Houthis of shelling the Uqba Ibn Nafi Mosque in the eastern al-Jahmaliya neighbourhood as worshippers gathered for Friday prayers.\n\nAli al-Emad, a member of the Houthis’ political bureau,...",
+      "link": "https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz?traffic_source=rss",
+      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2027/01/reuters_6b37d09f-1798819999.jpg?resize=1920%2C1440",
+      "source": "Al Jazeera",
+      "category": "News & Media",
+      "published_at": "2027-01-01T18:19:04+00:00",
+      "dated": true,
+      "is_new": true,
+      "detected_at": "2027-01-01T19:03:37.797635+00:00",
+      "order_index": 0,
+      "priority_score": 0,
+      "is_priority": false,
+      "tags": []
+    },
+    {
+      "heading": "Cuba relying on China to develop drones, US intel assessment claims",
+      "body": "Cuba relying on China to develop drones, US intel assessment claims\n\nThe new report reveals Havana’s growing military ties with Beijing amid growing questions over the US attack.\n\nCuba is relying heavily on China to develop uncrewed drone systems, according to a declassified intelligence assessment sent to the United States Congress as questions continue to mount over President Donald Trump’s justification for ordering military strikes against the Caribbean island.\n\nThe letter, which was transmitted to US lawmakers on Friday, revealed Havana and the Central American country of Nicaragua are turning to partners, including “possibly … Russia”,...",
+      "link": "https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report?traffic_source=rss",
+      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b34e36e0681-1798628206.jpg?resize=1920%2C1440",
+      "source": "Al Jazeera",
+      "category": "News & Media",
+      "published_at": "2027-01-01T17:42:13+00:00",
+      "dated": true,
+      "is_new": true,
+      "detected_at": "2027-01-01T19:03:37.797635+00:00",
+      "order_index": 1,
+      "priority_score": 10,
+      "is_priority": true,
+      "tags": [
+        "president"
+      ]
+    },
+    {
+      "heading": "Rescues continue as 72 die in two avalanches in Indian-administered Kashmir",
+      "body": "Rescues continue as 72 die in two avalanches in Indian-administered Kashmir\n\nMany people remain missing after avalanches left Gund Gul Sheikh and Abdulahan villages cut off.\n\nRescue teams are continuing to search for survivors after two separate avalanches in Indian-administered Kashmir killed a total of 72 people this week.\n\nAn avalanche in Abdulahan village in Bandipora, in the remote, high-altitude Gurez valley, killed 13 people and left one person missing, officials said on Friday.\n\nOmar Abdullah, chief minister of Indian-administered Kashmir, said the avalanche happened days earlier, but that authorities had not been able to reach the...",
+      "link": "https://www.aljazeera.com/news/2027/1/1/rescues-continue-as-72-die-in-two-avalanches-in-indian-administered-kashmir?traffic_source=rss",
+      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2027/01/AP26365355706067-1798818687.jpg?resize=1920%2C1440",
+      "source": "Al Jazeera",
+      "category": "News & Media",
+      "published_at": "2027-01-01T17:33:51+00:00",
+      "dated": true,
+      "is_new": true,
+      "detected_at": "2027-01-01T19:03:37.797635+00:00",
+      "order_index": 2,
+      "priority_score": 0,
+      "is_priority": false,
+      "tags": []
+    },
+    {
       "heading": "Kwanini Marekani imepiga marufuku magari ya China?",
       "body": "Kwanini Marekani imepiga marufuku magari ya China?\n\nRais wa Marekani, Donald Trump, ametia saini moja ya sheria muhimu zaidi katika sekta ya magari kwa miongo kadhaa, inayopiga marufuku uuzaji wa magari ya China nchini Marekani hadi mwaka 2042.\n\nHatua hiyo imekuja baada ya miezi kadhaa ya kampeni zilizofanywa na wabunge wa Marekani, ambao wamesisitiza kuwa kampuni za ndani zinahitaji kulindwa dhidi ya kile walichokiita \"tishio kubwa linaloweza kuziangamiza\", linalotokana na wazalishaji wa magari wa China kama kampuni ya BYD.\n\nSheria hiyo pia inahusu magari kutoka Korea Kaskazini, Iran na Urusi, ingawa sekta ya magari ya China ndiyo kubwa...",
       "link": "https://www.bbc.com/swahili/articles/cxp88d1jqe85o?at_campaign=rss&at_medium=RSS",
@@ -421,66 +474,13 @@
       "category": "News & Media",
       "published_at": "2027-01-01T11:31:48+00:00",
       "dated": true,
-      "is_new": true,
-      "detected_at": "2027-01-01T11:42:00.094980+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 1,
       "priority_score": 10,
       "is_priority": true,
       "tags": [
         "rais"
-      ]
-    },
-    {
-      "heading": "Stolen cars, lost livelihoods: Sudanese pledge to recover losses from war",
-      "body": "Stolen cars, lost livelihoods: Sudanese pledge to recover losses from war\n\nWar-displaced owners face fraud and extortion while trying to recover stolen vehicles in Sudan.\n\nKhartoum, Sudan – When Sudan’s war broke out on April 15, 2023, and Rapid Support Forces (RSF) fighters launched their first terrifying attacks on civilian and military sites across the country, Ahmed Abdelmonem and his family were forced to flee their home in Khartoum’s northern al-Halfaya neighbourhood.\n\nBefore the war began, the family’s main asset – a minibus – served as a public transport vehicle which his brother drove to earn money by carrying passengers.\n\nThe...",
-      "link": "https://www.aljazeera.com/features/2027/1/1/stolen-cars-lost-livelihoods-sudanese-pledge-to-recover-losses-from-war?traffic_source=rss",
-      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2027/01/2-1-1798796426.jpeg?resize=1536%2C1080",
-      "source": "Al Jazeera",
-      "category": "News & Media",
-      "published_at": "2027-01-01T11:15:34+00:00",
-      "dated": true,
-      "is_new": true,
-      "detected_at": "2027-01-01T11:42:00.094980+00:00",
-      "order_index": 0,
-      "priority_score": 0,
-      "is_priority": false,
-      "tags": []
-    },
-    {
-      "heading": "Ukraine reports six civilians killed during new year truce with Russia",
-      "body": "Ukraine reports six civilians killed during new year truce with Russia\n\nWhile fighting continued on parts of the front line, the truce largely held for civilians in Ukrainian and Russian cities.\n\nRussian violations of the new year’s truce with Ukraine have killed six civilians, according to the Ukrainian army.\n\nAs a result of ceasefire violations, 15 people were also injured, the General Staff of the Armed Forces of Ukraine said in a post on Telegram.\n\nAmong those killed was a child who died after Russian drones struck the car they were in, in the Kharkiv region, according to a local official.\n\nThe army also said that Russia violated the...",
-      "link": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
-      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2027/01/afp_6b376c4f7484-1798794319.jpg?resize=1920%2C1440",
-      "source": "Al Jazeera",
-      "category": "News & Media",
-      "published_at": "2027-01-01T10:43:59+00:00",
-      "dated": true,
-      "is_new": true,
-      "detected_at": "2027-01-01T11:42:00.094980+00:00",
-      "order_index": 1,
-      "priority_score": 0,
-      "is_priority": false,
-      "tags": []
-    },
-    {
-      "heading": "Cuba ready for ‘serious’ US talks after attack: What do Havana, Trump want?",
-      "body": "Cuba ready for ‘serious’ US talks after attack: What do Havana, Trump want?\n\nCuba has stressed that the US should respect Havana’s sovereignty and international law.\n\nCuba’s Deputy Foreign Minister Carlos Fernandez de Cossio has said that there is a possibility of “serious and responsible dialogue” between Cuba and the United States.\n\nHis comments come days after US President Donald Trump’s “precision strike” that destroyed a military facility and naval shipyard in Cuba’s capital, Havana, and which the US president said aimed to eliminate the Caribbean island’s “offensive” drone and missile programme.\n\nCuba denies that it poses any sort of...",
-      "link": "https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want?traffic_source=rss",
-      "home_link": "https://www.aljazeera.com/xml/rss/all.xml",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2027/01/AFP__20261227__E3FP39E__v2__HighRes__ComboCubaUsDiplomacy-1798442919-1798793300.jpg?resize=1200%2C630&quality=80",
-      "source": "Al Jazeera",
-      "category": "News & Media",
-      "published_at": "2027-01-01T10:37:01+00:00",
-      "dated": true,
-      "is_new": true,
-      "detected_at": "2027-01-01T11:42:00.094980+00:00",
-      "order_index": 2,
-      "priority_score": 10,
-      "is_priority": true,
-      "tags": [
-        "president"
       ]
     },
     {
@@ -493,31 +493,12 @@
       "category": "News & Media",
       "published_at": "2027-01-01T03:57:18+00:00",
       "dated": true,
-      "is_new": true,
-      "detected_at": "2027-01-01T11:42:00.094980+00:00",
+      "is_new": false,
+      "detected_at": null,
       "order_index": 2,
       "priority_score": 0,
       "is_priority": false,
       "tags": []
-    },
-    {
-      "heading": "DR Congo na waasi wa Kabila wafikia makubaliano ya kusitisha mapigano",
-      "body": "Moja kwa moja , DR Congo na waasi wa Kabila wafikia makubaliano ya kusitisha mapigano\n\nKamati ya kufuatilia utekelezaji wa usitishaji mapigano, iliyoanzishwa chini ya makubaliano yaliyotiwa saini Doha, mji mkuu wa Qatar, Oktoba 2025, itasimamia utekelezaji wa makubaliano hayo.\n\n- Zaidi ya watu 30 wafaariki kufuatia maporomoko ya theluji Kashmir\n\n- Nigeria yamrejesha nyumbani mjumbe wake wa UN kisa kauli kuhusu Cuba\n\nRuto atetea uwajibikaji wa polisi chini ya serikali yake\n\n- Rais wa Kenya William Ruto ametetea juhudi za serikali yake katika kuhakikisha polisi wanawajibika kwa ukiukaji wa sheria, akisema maafisa 40 wa polisi wamehukumiwa na...",
-      "link": "https://www.bbc.co.uk/swahili/live/cmvgg7g0j9l1t?at_campaign=rss&at_medium=RSS",
-      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
-      "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/059c/live/22a4c050-05a2-11f2-83aa-1be806eb3ef7.jpg",
-      "source": "BBC News Swahili",
-      "category": "News & Media",
-      "published_at": null,
-      "dated": false,
-      "is_new": true,
-      "detected_at": "2027-01-01T11:42:00.094980+00:00",
-      "order_index": 0,
-      "priority_score": 10,
-      "is_priority": true,
-      "tags": [
-        "rais"
-      ]
     },
     {
       "heading": "Dec 23, 2026 09:52",
@@ -665,6 +646,25 @@
       "priority_score": 0,
       "is_priority": false,
       "tags": []
+    },
+    {
+      "heading": "DR Congo na waasi wa Kabila wafikia makubaliano ya kusitisha mapigano",
+      "body": "DR Congo na waasi wa Kabila wafikia makubaliano ya kusitisha mapigano\n\nKamati ya kufuatilia utekelezaji wa usitishaji mapigano, iliyoanzishwa chini ya makubaliano yaliyotiwa saini Doha, mji mkuu wa Qatar, Oktoba 2025, itasimamia utekelezaji wa makubaliano hayo.\n\n- Ruto atetea uwajibikaji wa polisi chini ya serikali yake\n\nRuto atetea uwajibikaji wa polisi chini ya serikali yake\n\n- Rais wa Kenya William Ruto ametetea juhudi za serikali yake katika kuhakikisha polisi wanawajibika kwa ukiukaji wa sheria, akisema maafisa 40 wa polisi wamehukumiwa na sasa wanatumikia vifungo gerezani.\n\n- Ruto amesema maafisa wengine 264 wamefikishwa mahakamani kwa...",
+      "link": "https://www.bbc.co.uk/swahili/live/cmvgg7g0j9l1t?at_campaign=rss&at_medium=RSS",
+      "home_link": "https://feeds.bbci.co.uk/swahili/rss.xml",
+      "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/059c/live/22a4c050-05a2-11f2-83aa-1be806eb3ef7.jpg",
+      "source": "BBC News Swahili",
+      "category": "News & Media",
+      "published_at": null,
+      "dated": false,
+      "is_new": false,
+      "detected_at": null,
+      "order_index": 0,
+      "priority_score": 10,
+      "is_priority": true,
+      "tags": [
+        "rais"
+      ]
     },
     {
       "heading": "Scores",
